@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
 <title>백수학 오늘 기록</title>
+<!-- 학생폰 v1.29b (11-29 비서): 아래 노란 「기출 틀린 이유 안 골랐어」 띠 끔 -->
 <!-- 학생폰 v1.29 (11-29 비서): 오늘 기록 6칸 = 출결·숙제 확인·오늘 할 것·교재 채점·📕 교재 오답·수업태도+하원 · 교재 오답 = 채점 모양(과정 탭→책→오답 남은 쪽→번호 ○✕❓, 다시 누르면 틀린 이유 칩) · 시험지 탭 6칸 = 시험지 풀기·시험지 오답·문제 요청·실수 노트·🎮 개념 게임(자리만)·학교 자료 -->
 <!-- 학생폰 v1.28 (11-28 비서): 교재 채점 버튼 모양·색 = 데일리와 같게(○ 파랑 · ✕ 빨강 · △ 초록 · ❓ 노랑 · ➖ 회색, 고르면 꽉 찬 색) -->
 <!-- 학생폰 v1.27 (11-28 비서): 기출 제출 결과 화면에서 바로 「✍️ 왜 틀렸어?」 창 — 문제마다 이유 톡톡(데일리 테스트 칩과 같은 6개) · ➖ 범위 밖(안 품) 누르면 그 문제 빼고 점수 다시 · 안 고른 것 남으면 아래 노란 띠(최근 14일) · DB stu_exam_why / stu_exam_why_todo / stu_exam_skip -->
@@ -1846,7 +1847,7 @@ html.fx #out{bottom:58px!important;padding-bottom:12px!important}/* v1.11 원장
       d.querySelectorAll('[data-xs]').forEach(function(b){b.onclick=function(){var no=b.getAttribute('data-xs'),on=b.getAttribute('data-xo')==='1';b.disabled=true;SB.rpc('stu_exam_skip',{p_code:CODE,p_sub:it.id,p_no:String(no),p_on:on}).then(function(r){var v=r&&r.data;if(r.error||!v||!v.ok){toast('저장 안 됨 — 다시 눌러 줘');b.disabled=false;return;}if(on){SK[no]=1;delete W[no];}else delete SK[no];it.sc=v.score;it.nc=v.n_correct;it.nt=v.n_total;it.chg=1;toast((on?'➖ '+no+'번 뺐어':'↩ '+no+'번 다시 넣었어')+' — '+Math.round(v.score)+'점');draw();});};});
       d.querySelector('#xwOk').onclick=function(){d.remove();it.why=W;if(done)done();setTimeout(xwBar,300);};};
     draw();document.body.appendChild(d);d.onclick=function(e){if(e.target===d){d.remove();setTimeout(xwBar,300);}};}
-  function xwBar(){if(!CODE||DEMO||XWB)return;XWB=1;SB.rpc('stu_exam_why_todo',{p_code:CODE}).then(function(r){XWB=0;XWT=(r&&!r.error&&Array.isArray(r.data))?r.data:[];var b=document.getElementById('xwBar');
+  function xwBar(){/* v1.29b 원장 11-29 14:39 「하단 노란 『기출 틀린 이유 안 골랐어』 띠 안 뜨게」 */var b0=document.getElementById('xwBar');if(b0)b0.remove();return;if(!CODE||DEMO||XWB)return;XWB=1;SB.rpc('stu_exam_why_todo',{p_code:CODE}).then(function(r){XWB=0;XWT=(r&&!r.error&&Array.isArray(r.data))?r.data:[];var b=document.getElementById('xwBar');
     var n=0;XWT.forEach(function(x){(x.wrong||[]).forEach(function(w){if(!((x.why||{})[w.no]&&(x.why||{})[w.no].length))n++;});});
     if(!n||document.getElementById('xwSh')){if(b)b.remove();return;}
     if(!b){b=document.createElement('div');b.id='xwBar';b.style.cssText='position:fixed;left:10px;right:10px;bottom:12px;z-index:60;max-width:500px;margin:0 auto;background:#f2b21b;color:#1c2163;border-radius:14px;padding:11px 14px;font-weight:800;font-size:15px;box-shadow:0 6px 18px rgba(0,0,0,.18);cursor:pointer;text-align:center';document.body.appendChild(b);b.onclick=function(){var x=XWT&&XWT[0];if(x)xwSheet(x);};}
