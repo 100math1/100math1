@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
 <title>백수학 오늘 기록</title>
+<!-- 학생폰 v1.29v (11-29 비서): 오늘 수업 목표 진도 탭 이름 = 과정 이름(📘 미적분1), 채점·오답과 같게 -->
 <!-- 학생폰 v1.29u (11-29 비서): 출결·오늘 수업 목표·하원 스크롤 막기 = 스크립트로(모든 폰) -->
 <!-- 학생폰 v1.29t (11-29 비서): 출결 화면 안내 두 줄 · 출결·수업태도+하원 화면은 스크롤 없음(보강 잡기 화면은 그대로 스크롤) -->
 <!-- 학생폰 v1.29s (11-29 비서): 하원 = 수업 태도 → 남아서 할 거 → 「다 끝났으면 하원」 세 가지만(정한 거 다 했어?·오늘 틀린 거 칸 뺌) -->
@@ -1218,7 +1219,7 @@ html.fx #out{bottom:58px!important;padding-bottom:12px!important}/* v1.11 원장
   function planScr(){SCBIG=false;setDoor('today');hmT('🤝 오늘 수업 목표');NAVBACK=null;if(PLT){clearInterval(PLT);PLT=null;}
     /* v0.94 원장 11-22 15:14 「오늘 할 것도 시험대비·진도1·진도2 탭이 먼저」 — 탭 바꿔도 적던 건 안 날아감(PLD) · 저장은 모든 탭 합쳐서 */
     var T=hmTracks(),m=CTX.mine||{},PL=m.plan&&!Array.isArray(m.plan)?m.plan:{},IT=PL.items||[],PLD=window.__plD=window.__plD||{};
-    var exOn=!!(CTX&&CTX.exm&&(CTX.exm.b1||CTX.exm.b2)),LNS=[];if(exOn)LNS.push(['ex','📝 시험대비']);if(T.length)T.forEach(function(t,i){LNS.push(['t'+i,stLn(t,i)]);});else LNS.push(['t0','📘 진도']);
+    var exOn=!!(CTX&&CTX.exm&&(CTX.exm.b1||CTX.exm.b2)),LNS=[];if(exOn)LNS.push(['ex','📝 시험대비']);if(T.length)T.forEach(function(t,i){LNS.push(['t'+i,pgTitle('t'+i)]);});else LNS.push(['t0',pgTitle('t0')]);/* v1.29v 원장 11-29 15:25 「진도 탭 이름 = 과정 이름(미적분1)」 */
     if(!LNS.some(function(x){return x[0]===window.__plLn;}))window.__plLn=(exOn&&CTX.exm.term)?'ex':(LNS.filter(function(x){return x[0]!=='ex';})[0]||LNS[0])[0];var LN=window.__plLn;
     if(LN!=='ex'&&T.length)HM.ti=Math.min(+LN.slice(1)||0,T.length-1);
     var G=hmGearX().filter(function(g){return g.book&&(LN==='ex'?/^ex/.test(String(g.k)):!/^ex/.test(String(g.k)));});
