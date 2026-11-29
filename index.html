@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
 <title>백수학 오늘 기록</title>
 <!-- 학생폰 v1.29z5 (11-29 비서): 채우기 = 화면 다 그려진 뒤 한 번 더(0.15초·0.6초) -->
+<!-- 학생폰 v1.29z12 (11-29 비서): 내 답 적기 — 윗줄 설명 = 「오른쪽 끝 ➖ = 시험 범위 아닌 문제만」 한 줄 · 「종이에 적은 걸린 시간」 칸 뺌 -->
 <!-- 학생폰 v1.29z11 (11-29 비서): 기출 목록 = 몇 장 풀었어 + 🔍 학교 이름 · 다른 학년(그 안에 중간·기말) 다시 · 시험지 시작 화면 = 버튼 작게 · 안내 글 뺌 · 한 화면 고정 -->
 <!-- 학생폰 v1.29z10 (11-29 비서): 기출 시험지 = 위 탭 두 개(해당 학기·진도)만 · 아래 = 연도 칩 + 시험지 목록만(제목·뒤로·푼 개수·중간/기말·검색·안내 글 뺌) -->
 <!-- 학생폰 v1.29z9 (11-29 비서): 기출 시험지 = 제목 「📄 기출 시험지」만 · 위 박스에 해당 학기 탭(📝 중2-2 기말) + 진도 탭(📘 미적분1) · 아래 목록만 스크롤 -->
@@ -1854,8 +1855,8 @@ html.fx #out{bottom:58px!important;padding-bottom:12px!important}/* v1.11 원장
   function xRenderOMR(){var I=X.info;
     var keys=[['7'],['8'],['9'],['√','f'],['/','f','▭⁄▭'],['1'],['2'],['3'],['x','f'],['^','f','x²'],['4'],['5'],['6'],['-','f','−'],['π','f'],['0'],['.'],['='],['(','f'],[')','f'],['⌫','f'],[',','f'],['y','f'],['닫기','f'],['확인 ✓','ok']];
     var h='<div class="card"><div style="display:flex;align-items:center;gap:10px"><div class="big" style="flex:1">내 답 적기</div>'+(X.elapsed!=null?'<div style="font-size:22px;font-weight:800;color:var(--navy)">'+xfmt(X.elapsed)+'</div>':'')+'</div>'+
-      '<div class="hint" style="margin-top:4px">'+esc(I.label)+' · 정답은 안 보여. 내가 쓴 답 그대로. 서술형은 칸 눌러서 키패드, 어려우면 📷 풀이 사진.</div><div id="xomr"></div>'+
-      '<div style="display:flex;gap:10px;align-items:center;margin-top:14px;font-size:15px"><span>종이에 적은 걸린 시간</span><input id="xpm" inputmode="numeric" placeholder="분" style="width:70px;font-size:18px;padding:8px;border:1.5px solid var(--line);border-radius:10px;text-align:center;font-family:inherit"><span class="hint">(안 적었으면 비워 둬)</span></div>'+
+      '<div class="hint" style="margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">오른쪽 끝 ➖ = 시험 범위 아닌 문제만 (채점에서 빠져)</div><div id="xomr"></div>'+/* v1.29z12 원장 17:11 「윗줄 설명 다 빼고 오른쪽 끝 막대 설명만 · 종이에 적은 시간 칸 빼」 */
+      
       '<button class="send" id="xSubmit">제출하고 채점 보기 →</button><div class="hint" style="text-align:center;margin-top:6px" id="xleft"></div><div style="text-align:center;margin-top:8px"><button class="back" id="xBack2" style="font-size:13px">← 목록 (답은 안 남아)</button></div></div>'+
       '<div class="kp" id="xkp"><div class="kprev"><span id="xkv" style="min-height:30px;display:flex;align-items:center"></span><span class="hint" id="xkl"></span></div><div class="kg">'+
       keys.map(function(k){return '<button class="'+(k[1]||'')+'" data-k="'+esc(k[0])+'">'+esc(k[2]||k[0])+'</button>';}).join('')+'</div></div>'+
@@ -1881,7 +1882,7 @@ html.fx #out{bottom:58px!important;padding-bottom:12px!important}/* v1.11 원장
   function xKpClose(){document.getElementById('xkp').classList.remove('on');}
   function xSubmit(){var I=X.info,ans={},n=0;for(var i=1;i<=I.n;i++){var a=X.ans[i];if(a!=null&&a!==''){ans[String(i)]=typeof a==='number'?'①②③④⑤'[a-1]:String(a);n++;}}
     X.sk=X.sk||{};var SKN=Object.keys(X.sk).filter(function(k){return X.sk[k];}),OUT0=(X.paper&&X.paper.out)||[];var left=I.n-n-Object.keys(X.ph).filter(function(k){return !ans[k];}).length-SKN.length-OUT0.filter(function(k){return !X.sk[k];}).length;if(left>0&&!confirm('안 쓴 문제가 '+left+'개 있어. 틀린 걸로 채점돼도 괜찮아?'))return;
-    var pm=parseInt(document.getElementById('xpm').value,10);var btn=document.getElementById('xSubmit');btn.disabled=true;btn.textContent='채점 중…';
+    var pmE=document.getElementById('xpm'),pm=pmE?parseInt(pmE.value,10):NaN;var btn=document.getElementById('xSubmit');btn.disabled=true;btn.textContent='채점 중…';
     var t0=+LS('bzs_xt0_'+X.paper.id)||null;
     SB.rpc('stu_exam_submit',{p_code:CODE,p_paper:X.paper.id,p_answers:ans,p_elapsed:X.elapsed,p_paper_min:isNaN(pm)?null:pm,p_started:t0?new Date(t0).toISOString():null,p_photos:X.ph,p_source:'phone-manual'}).then(function(r){
       if(r.error||!r.data||r.data.error){btn.disabled=false;btn.textContent='제출하고 채점 보기 →';toast('제출 실패: '+((r.error&&r.error.message)||(r.data&&r.data.error)));return;}
