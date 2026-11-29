@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
 <title>백수학 오늘 기록</title>
+<!-- 학생폰 v1.29p (11-29 비서): 교재 채점 첫 화면 「채점하러 가기」 버튼 숨김 — 책 칩 누르면 바로 쪽 고르기 -->
 <!-- 학생폰 v1.29o (11-29 비서): 채점 쪽마다 아래 일괄 버튼(다 ⭕·이 쪽 다 ➖·숙제 덜 함) 뺌 · 줄 간격 좁힘 · 맨 위 기호 설명 = 버튼 색과 같게(○파랑 △초록 ✕빨강 ?노랑 ➖회색) -->
 <!-- 학생폰 v1.29n (11-29 비서): 교재 채점 = 교재 오답과 같은 환경 — 과정 탭 아래 책 이름 칩(좌우로 밀기) · 칩 누르면 바로 쪽 고르기 → 답이 쪽마다 세로로 · 쪽 고르기·답 화면 위에도 같은 탭·칩 -->
 <!-- 학생폰 v1.29m (11-29 비서): 교재 오답 책 이름 = 과정·학기·중간/기말 뺀 이름(겹치면 원래 이름) -->
@@ -977,7 +978,7 @@ html.fx #out{bottom:58px!important;padding-bottom:12px!important}/* v1.11 원장
     var lab=NM.map(function(n){var k=bkNm(n);return NM.filter(function(x){return bkNm(x)===k;}).length>1?n:k;}),si=GRCH[key];if(si==null||si>=B.length){si=0;B.some(function(r,i){if(/fffbe9/.test(r.getAttribute('style')||'')){si=i;return true;}return false;});}
     var bar=document.createElement('div');bar.setAttribute('data-noswipe','1');bar.style.cssText='display:flex;gap:5px;overflow-x:auto;margin:0 0 6px;padding-bottom:2px';
     var draw=function(){bar.innerHTML=lab.map(function(l,i){var on=i===si;return '<button class="pc'+(on?' on':'')+'" data-grc="'+i+'" style="flex:none;padding:6px 11px;font-size:13px;border-radius:10px;white-space:nowrap">'+esc(l)+'</button>';}).join('');B.forEach(function(r,i){r.style.display=i===si?'':'none';r.style.borderTop='none';});bar.querySelectorAll('[data-grc]').forEach(function(b){b.onclick=function(){si=+b.getAttribute('data-grc');GRCH[key]=si;draw();var go=B[si].querySelector('[data-gq]');if(go){if(GRHD){GRHD.pick=null;GRHD.curL=key.charAt(0)==='p'?+key.slice(1):0;GRHD.curBook=NM[si];}go.click();}};});};
-    if(B.length>1){box.insertBefore(bar,B[0]);draw();}else{B[0].style.borderTop='none';}}
+    B.forEach(function(r){var q=r.querySelector('[data-gq]');if(q)q.style.display='none';});/* v1.29p 원장 11-29 15:06 「첫 화면에 『채점하러 가기』 파란 버튼 아직 뜸」 → 버튼 숨김 · 책 칩 누르면 바로 쪽 고르기(책 1권이어도 칩) */box.insertBefore(bar,B[0]);draw();}
   /* 채점 안(쪽 고르기·답 목록)에서도 위에 같은 과정 탭 + 책 칩 — 교재 오답과 같은 환경 */
   var GRHD=null;function grHeadIns(){var H=GRHD;if(!H||!H.L.length)return;var o=document.getElementById('grHd');if(o)o.remove();var ci=H.curL||0;if(H.curL==null)H.L.forEach(function(l,i){if(l.B.some(function(b){return b.book===GR.book;}))ci=i;});if(H.pick!=null)ci=H.pick;var L=H.L[ci]||H.L[0];
     var lab=function(b){var k=bkNm(b);return L.B.filter(function(x){return bkNm(x.book)===k;}).length>1?b:k;};
