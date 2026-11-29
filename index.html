@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
 <title>백수학 오늘 기록</title>
+<!-- 학생폰 v1.29h (11-29 비서): 「오늘 할 것」 → 「오늘 수업 목표」 -->
 <!-- 학생폰 v1.29g (11-29 비서): 「지난 수업 뒤 혼자 수학 공부한 시간」 + 아래 작은 글씨 -->
 <!-- 학생폰 v1.29f (11-29 비서): 숙제 확인 제목 옆 「솔직하게 — 쌤이 같이 확인해요」 뺌 -->
 <!-- 학생폰 v1.29e (11-29 비서): 출결 「언제 왔어?」 아래 작은 글씨 「꼭 하나는 골라 줘」 -->
@@ -803,8 +804,8 @@ html.fx #out{bottom:58px!important;padding-bottom:12px!important}/* v1.11 원장
   var HMK=[['concept','진도'],['type','유형서1'],['type2','유형서2'],['review','심화'],['recap','복습'],['','시험대비']];
   /* v0.82 원장 11-19 17시 「출결 안에 다음 시간 빠져? 같이 — 그 둘은 세트」 → 📅 빠지는 날 타일은 도착 안으로 */
   /* v1.29 원장 11-29 음성 「5번 = 교재 오답(채점 옆) · 수업 태도 고르고 바로 하원 = 한 칸」 */
-  var HMQS=[['arr','🏫','출결 · 다음일정'],['hw','📌','숙제 확인'],['plan','🤝','오늘 할 것'],['gr','✅','교재 채점'],['wr','📕','교재 오답'],['end','🏠','수업태도 · 하원']];
-  function hmT(t){var h=document.getElementById('hTtl');if(h){h.textContent=t;ttlFit();}try{var on0=/학원 도착|숙제 확인|오늘 할 것|하원|진도·숙제 기록/.test(String(t));out.classList.toggle('cmp',on0);var tt0=window.__cmpT;window.__cmpT=String(t);if(tt0!==String(t)){try{out.scrollTop=0;}catch(e){}}topH();var qp=document.getElementById('qhPop');if(qp)qp.remove();}catch(e){}}
+  var HMQS=[['arr','🏫','출결 · 다음일정'],['hw','📌','숙제 확인'],['plan','🤝','오늘 수업 목표'],['gr','✅','교재 채점'],['wr','📕','교재 오답'],['end','🏠','수업태도 · 하원']];
+  function hmT(t){var h=document.getElementById('hTtl');if(h){h.textContent=t;ttlFit();}try{var on0=/학원 도착|숙제 확인|오늘 할 것|오늘 수업 목표|하원|진도·숙제 기록/.test(String(t));out.classList.toggle('cmp',on0);var tt0=window.__cmpT;window.__cmpT=String(t);if(tt0!==String(t)){try{out.scrollTop=0;}catch(e){}}topH();var qp=document.getElementById('qhPop');if(qp)qp.remove();}catch(e){}}
   /* v1.04e 원장 11-22 16:15 「나의 수업태도·내 공부 현황 제목 잘림」 → 넘치면 글씨를 줄여서 다 보이게 */
   function ttlFit(){var h=document.getElementById('hTtl');if(!h)return;h.style.fontSize='';var sz=parseFloat(getComputedStyle(h).fontSize)||18;var go=function(){while(sz>12&&h.scrollWidth>h.clientWidth+1){sz-=0.5;h.style.setProperty('font-size',sz+'px','important');}};go();setTimeout(function(){sz=parseFloat(getComputedStyle(h).fontSize)||sz;go();},80);}
   window.addEventListener('resize',function(){try{ttlFit();}catch(e){}});
@@ -898,7 +899,7 @@ html.fx #out{bottom:58px!important;padding-bottom:12px!important}/* v1.11 원장
     if(k==='end'||k==='send'){leaveScr();return;}if(k==='arr'||k==='hw'||k==='sch'||k==='self')gGo(k);else if(k==='wr'){wbScr();return;}
     else if(k==='gr'){if(hwPrev().some(function(i){return i&&i.book;})){GPEND='hw';}gGo('grade');}
     else gGo('today');}
-  var HMB={arr:['🏫 도착 누르기','누르면 바로 저장돼 · 그다음 지난 숙제'],plan:['🤝 오늘 할 것','쌤하고 정해서 진도·숙제 쪽 적기'],hw:['📌 숙제 확인','책마다 얼마나 했는지 체크'],gr:['✅ 채점하기','정답 보고 ⭕❌'],wr:['📕 오답 다시 풀기','틀린 문제 다시 · 모르면 쌤께'],end:['🏠 하원','다 끝났으면 누르고 집에 가'],sch:['📅 학원 빠지는 날','다음 수업 못 오면 누르기'],self:['🙋 나의 수업 태도','오늘 어땠는지 하나 고르기'],send:['📤 쌤께 보내기','눌러야 쌤이 봐요']};
+  var HMB={arr:['🏫 도착 누르기','누르면 바로 저장돼 · 그다음 지난 숙제'],plan:['🤝 오늘 수업 목표','쌤하고 정해서 진도·숙제 쪽 적기'],hw:['📌 숙제 확인','책마다 얼마나 했는지 체크'],gr:['✅ 채점하기','정답 보고 ⭕❌'],wr:['📕 오답 다시 풀기','틀린 문제 다시 · 모르면 쌤께'],end:['🏠 하원','다 끝났으면 누르고 집에 가'],sch:['📅 학원 빠지는 날','다음 수업 못 오면 누르기'],self:['🙋 나의 수업 태도','오늘 어땠는지 하나 고르기'],send:['📤 쌤께 보내기','눌러야 쌤이 봐요']};
   function hmHtml(){var Q=hmQ(),cur=Q._cur,G=hmGear(),T=hmTracks(),ti=T.length?Math.min(HM.ti,T.length-1):0,fb=firstBooks();
     var bt=fb?['📚 처음이구나! 내 책부터 알려 줘','한 번만 하면 돼']:cur?[HMB[cur][0],(cur==='arr'||cur==='end'||cur==='send')?HMB[cur][1]:Q[cur].t+' · '+HMB[cur][1]]:['오늘 끝! 조심히 가~','쌤이 확인하고 부모님께 알림장 보내요'];
     var h='<div class="hm" id="hmRoot">';
@@ -1184,7 +1185,7 @@ html.fx #out{bottom:58px!important;padding-bottom:12px!important}/* v1.11 원장
   /* v0.82 원장 11-19 17시 「먼저 쌤이랑 정하고 출발」 — 🤝 오늘 할 것: 지금 책·쪽 보여 주고 「쌤 확인 요청」 → 쌤이 데일리 「🤝 확인 대기」에서 진도·숙제 쪽 정해 OK → 채점 열림 */
   /* v0.85 원장 11-19 18:41 「쌤이 데일리에서 OK 해야 넘어가게 → 그냥 「쌤하고 정해서 여기 적어요!」 설명만 · 학생이 직접 적음 · 채점 잠금 없음」 */
   var PLT=null;
-  function planScr(){SCBIG=false;setDoor('today');hmT('🤝 오늘 할 것');NAVBACK=null;if(PLT){clearInterval(PLT);PLT=null;}
+  function planScr(){SCBIG=false;setDoor('today');hmT('🤝 오늘 수업 목표');NAVBACK=null;if(PLT){clearInterval(PLT);PLT=null;}
     /* v0.94 원장 11-22 15:14 「오늘 할 것도 시험대비·진도1·진도2 탭이 먼저」 — 탭 바꿔도 적던 건 안 날아감(PLD) · 저장은 모든 탭 합쳐서 */
     var T=hmTracks(),m=CTX.mine||{},PL=m.plan&&!Array.isArray(m.plan)?m.plan:{},IT=PL.items||[],PLD=window.__plD=window.__plD||{};
     var exOn=!!(CTX&&CTX.exm&&(CTX.exm.b1||CTX.exm.b2)),LNS=[];if(exOn)LNS.push(['ex','📝 시험대비']);if(T.length)T.forEach(function(t,i){LNS.push(['t'+i,stLn(t,i)]);});else LNS.push(['t0','📘 진도']);
@@ -1207,7 +1208,7 @@ html.fx #out{bottom:58px!important;padding-bottom:12px!important}/* v1.11 원장
     [].forEach.call(out.querySelectorAll('[data-plln]'),function(b){b.onclick=function(){window.__plLn=b.getAttribute('data-plln');planScr();};});
     document.getElementById('plSave').onclick=function(){var b=this,I=G.map(function(g){var o={k:g.k,nm:g.nm,book:g.book},nb=out.querySelector('[data-plno="'+g.k+'"]');if(nb&&nb.classList.contains('on')){o.no=1;return o;}[].forEach.call(out.querySelectorAll('[data-plk="'+g.k+'"]'),function(x){var v=x.value.trim().slice(0,30);if(v)o[x.getAttribute('data-plf')]=v;});return o;});var KS=I.map(function(o){return o.k;});Object.keys(PLD).forEach(function(k){if(KS.indexOf(k)>=0)return;var d=PLD[k],o={k:k,nm:d.nm,book:d.book};if(d.no)o.no=1;else if(d.v&&d.f)o[d.f]=d.v;KS.push(k);I.push(o);});IT.forEach(function(o){if(KS.indexOf(o.k)<0){KS.push(o.k);I.push(o);}});var mm=(document.getElementById('plMemo').value||'').trim().slice(0,80);
       var pl={at:new Date().toISOString(),ok_at:new Date().toISOString(),ok_by:'학생',items:I,memo:mm,books:G.map(function(g){return {k:g.k,nm:g.nm,book:g.book,pg:g.pg};}).concat((PL.books||[]).filter(function(b){return !G.some(function(g){return g.k===b.k;});}))};b.disabled=true;
-      SB.rpc('stu_submit',{p_code:CODE,p_data:{plan:pl,dev:DEV}}).then(function(r){b.disabled=false;if(r.error||r.data!==true){toast('저장 안 됨 — 다시 눌러 줘');return;}CTX.mine=CTX.mine||{};CTX.mine.plan=pl;window.__plD={};toast('🤝 오늘 할 것 저장! 다 했으면 🏠 홈');planScr();},function(){b.disabled=false;toast('저장 안 됨 — 다시 눌러 줘');});};}
+      SB.rpc('stu_submit',{p_code:CODE,p_data:{plan:pl,dev:DEV}}).then(function(r){b.disabled=false;if(r.error||r.data!==true){toast('저장 안 됨 — 다시 눌러 줘');return;}CTX.mine=CTX.mine||{};CTX.mine.plan=pl;window.__plD={};toast('🤝 오늘 수업 목표 저장! 다 했으면 🏠 홈');planScr();},function(){b.disabled=false;toast('저장 안 됨 — 다시 눌러 줘');});};}
   /* v0.86 원장 11-19 18:45 「마지막 = 하원으로 바꾸기로 했잖아」 — 진도·숙제 쪽은 🤝 오늘 할 것에서 이미 적음 → 여기선 하원만(+남아서 한 거) · 알림장용 진도·숙제는 오늘 할 것에서 그대로 */
   function leaveScr(){SCBIG=false;setDoor('today');hmT('🏠 하원');NAVBACK=null;var m=CTX.mine||{},PL=(m.plan&&!Array.isArray(m.plan))?m.plan:{},IT=(PL.items||[]).filter(function(i){return i.learn||i.hw;}),done=!!m.at_end,STY=Array.isArray(m.stay)?m.stay:(m.stay?String(m.stay).split(','):[]);
     var h='<div class="hmband stat'+(done?' done':'')+'"><span class="f">'+(done?'✅':'🏠')+'</span><span><b>'+(done?hmHM(m.at_end)+'에 하원했어':'다 끝났으면 「하원」 누르기')+'</b><small>'+(done?'조심히 가~':'누르면 쌤한테 가')+'</small></span></div>';
@@ -1218,7 +1219,7 @@ html.fx #out{bottom:58px!important;padding-bottom:12px!important}/* v1.11 원장
     /* v0.95 원장 11-22 「교재 관련은 다 시험대비·진도1·진도2 탭이 기본」 — 하원 「정한 거 다 했어?」도 탭으로 나눠 보기 */
     var lvT=hmTracks(),lvL=function(x){var k=String(x.k||'');if(/^ex/.test(k))return 'ex';var mm=k.match(/@(\d+)/);return 't'+(mm?mm[1]:'0');},lvN={ex:'📝 시험대비'};lvT.forEach(function(t,i){lvN['t'+i]=stLn(t,i);});if(!lvT.length)lvN.t0='📘 진도';
     var lvO=['ex'].concat(Object.keys(lvN).filter(function(k){return k!=='ex';})),lvH={};IT.forEach(function(x){lvH[lvL(x)]=1;});var lvS=lvO.filter(function(k){return lvH[k];});if(pgOn())lvS=pgSort(pgAll().concat(lvS.filter(function(k){return pgAll().indexOf(k)<0;})));Object.keys(lvH).forEach(function(k){if(lvS.indexOf(k)<0)lvS.push(k);});var lvC=lvS.indexOf(window.__lvLn)>=0?window.__lvLn:lvS[0];
-    h+='<div class="card" style="padding:12px 14px"><h2 style="margin:0 0 2px;font-size:17px">🤝 정한 거 다 했어?</h2><div class="hint" style="margin-bottom:6px;word-break:keep-all;line-height:1.5">책마다 눌러 줘</div>'+(lvS.length>1?'<div class="hmtrk" data-noswipe="1" style="margin:0 0 4px">'+lvS.map(function(k){return '<button data-lvln="'+k+'"'+(k===lvC?' class="on"':'')+'>'+(lvN[k]||('📘 진도'+(+k.slice(1)+1)))+'</button>';}).join('')+'</div>':'')+(IT.length?IT.map(function(x){var o=DN[x.k]||{};return '<div data-lvlane="'+lvL(x)+'" style="padding:8px 0;border-bottom:1px solid #eef0f4'+(lvS.length>1&&lvL(x)!==lvC?';display:none':'')+'"><b>'+esc(x.nm||'')+'</b> '+esc(x.book||'')+'<div style="font-size:14px;margin-top:2px;color:#4a5068">정한 것: '+(x.learn?'🗺 진도 '+esc(x.learn)+(/쪽/.test(x.learn)?'':'쪽까지'):'')+(x.learn&&x.hw?' · ':'')+(x.hw?'📝 숙제 '+esc(x.hw)+(/쪽/.test(x.hw)?'':'쪽'):'')+'</div><div style="display:flex;gap:6px;margin-top:6px"><button class="bkc'+(o.ok===true?' on':'')+'" data-lvd="'+esc(x.k)+'|1" style="flex:1;padding:9px 2px;font-size:14px'+(o.ok===true?';background:#2fa35a;color:#fff;border-color:#2fa35a':'')+'">✅ 다 했어</button><button class="bkc'+(o.ok===false?' on':'')+'" data-lvd="'+esc(x.k)+'|0" style="flex:1;padding:9px 2px;font-size:14px'+(o.ok===false?';background:#c0392b;color:#fff;border-color:#c0392b':'')+'">덜 했어</button></div>'+(o.ok===false?'<input class="t w" data-lvt="'+esc(x.k)+'" value="'+esc(o.to||'')+'" placeholder="몇 쪽까지 했어?" style="margin-top:6px;padding:8px 10px;font-size:15px">':'')+'</div>';}).join('')+lvS.filter(function(k){return !lvH[k];}).map(function(k){return '<div data-lvlane="'+k+'" class="hint" style="padding:14px 0;text-align:center'+(k!==lvC?';display:none':'')+'">오늘 정한 거 없음</div>';}).join(''):'<div class="hint" style="word-break:keep-all;line-height:1.6">아직 안 적었어 → <a href="#" id="lvPlan" style="font-weight:800;white-space:nowrap">🤝 오늘 할 것 적기</a><br>진도·숙제 없는 날이면 그냥 하원</div>')+'</div>';
+    h+='<div class="card" style="padding:12px 14px"><h2 style="margin:0 0 2px;font-size:17px">🤝 정한 거 다 했어?</h2><div class="hint" style="margin-bottom:6px;word-break:keep-all;line-height:1.5">책마다 눌러 줘</div>'+(lvS.length>1?'<div class="hmtrk" data-noswipe="1" style="margin:0 0 4px">'+lvS.map(function(k){return '<button data-lvln="'+k+'"'+(k===lvC?' class="on"':'')+'>'+(lvN[k]||('📘 진도'+(+k.slice(1)+1)))+'</button>';}).join('')+'</div>':'')+(IT.length?IT.map(function(x){var o=DN[x.k]||{};return '<div data-lvlane="'+lvL(x)+'" style="padding:8px 0;border-bottom:1px solid #eef0f4'+(lvS.length>1&&lvL(x)!==lvC?';display:none':'')+'"><b>'+esc(x.nm||'')+'</b> '+esc(x.book||'')+'<div style="font-size:14px;margin-top:2px;color:#4a5068">정한 것: '+(x.learn?'🗺 진도 '+esc(x.learn)+(/쪽/.test(x.learn)?'':'쪽까지'):'')+(x.learn&&x.hw?' · ':'')+(x.hw?'📝 숙제 '+esc(x.hw)+(/쪽/.test(x.hw)?'':'쪽'):'')+'</div><div style="display:flex;gap:6px;margin-top:6px"><button class="bkc'+(o.ok===true?' on':'')+'" data-lvd="'+esc(x.k)+'|1" style="flex:1;padding:9px 2px;font-size:14px'+(o.ok===true?';background:#2fa35a;color:#fff;border-color:#2fa35a':'')+'">✅ 다 했어</button><button class="bkc'+(o.ok===false?' on':'')+'" data-lvd="'+esc(x.k)+'|0" style="flex:1;padding:9px 2px;font-size:14px'+(o.ok===false?';background:#c0392b;color:#fff;border-color:#c0392b':'')+'">덜 했어</button></div>'+(o.ok===false?'<input class="t w" data-lvt="'+esc(x.k)+'" value="'+esc(o.to||'')+'" placeholder="몇 쪽까지 했어?" style="margin-top:6px;padding:8px 10px;font-size:15px">':'')+'</div>';}).join('')+lvS.filter(function(k){return !lvH[k];}).map(function(k){return '<div data-lvlane="'+k+'" class="hint" style="padding:14px 0;text-align:center'+(k!==lvC?';display:none':'')+'">오늘 정한 거 없음</div>';}).join(''):'<div class="hint" style="word-break:keep-all;line-height:1.6">아직 안 적었어 → <a href="#" id="lvPlan" style="font-weight:800;white-space:nowrap">🤝 오늘 수업 목표 적기</a><br>진도·숙제 없는 날이면 그냥 하원</div>')+'</div>';
     /* v0.88 원장 11-21 03:5x 음성 「오답 다시 풀기 = 하원할 때 확인(②) · 다 안 푼 애는 밑에 「다시 풀었으면 맞힘 기록하러 가기」 · 찝찝한 것(△)도 학생이 다시 풀게, 그래도 안 되면 질문으로」 */
     var LW=window.__lvW;if((!LW||Date.now()-(window.__lvWt||0)>60000)&&SB&&CODE&&!window.__lvWL){window.__lvWL=1;SB.rpc('stu_wrongs',{p_code:CODE}).then(function(r){window.__lvWL=0;window.__lvWt=Date.now();window.__lvW=r.data||{open:[],tri:[]};if(STEP===''&&document.getElementById('lvGo'))leaveScr();},function(){window.__lvWL=0;});}
     var LO=((LW&&LW.open)||[]).filter(function(w){return !w.q;}),LTD=LO.filter(function(w){return (+w.days||0)===0;}),LOLD=LO.length-LTD.length,LTR=(LW&&LW.tri)||[],LN=LTD.length+LTR.length;
@@ -1680,7 +1681,7 @@ html.fx #out{bottom:58px!important;padding-bottom:12px!important}/* v1.11 원장
     var hd=(STV.hwh||[]).map(function(x){return x.d;});if(hd.length>=2){var g=(new Date(hd[hd.length-1])-new Date(hd[hd.length-2]))/864e5,ago=(new Date(td)-new Date(hd[hd.length-1]))/864e5;if(g>=14&&ago<=3)C.push(['E18','쉬었다가 다시 온 것도 대단한 거야. 오늘부터 다시 세자']);}
     if(+td.slice(8,10)<=3)C.push(['G25','새 달 시작이야. 이번 달 목표 하나만 정해 보자']);
     return C;}
-  var STV_F=[['F19','오늘 할 것 한 개만 끝내도 오늘은 성공이야'],['F20','모르는 건 물어보는 게 실력이야'],['F21','어제의 나보다 한 문제만 더'],['F22','수학은 손으로 푸는 만큼 늘어'],['F23','틀린 문제는 실력이 늘 자리야']];
+  var STV_F=[['F19','오늘 수업 목표 한 개만 끝내도 오늘은 성공이야'],['F20','모르는 건 물어보는 게 실력이야'],['F21','어제의 나보다 한 문제만 더'],['F22','수학은 손으로 푸는 만큼 늘어'],['F23','틀린 문제는 실력이 늘 자리야']];
   function stvPick(){var td=String(STV.today||'').slice(0,10),H=[];try{H=JSON.parse(LS('bzs_cheer')||'[]');}catch(e){H=[];}
     var t0=H.filter(function(x){return x.d===td;})[0];if(t0)return t0;/* 오늘 이미 고름 → 그대로 */
     var recent=H.filter(function(x){return x.d<td;}).slice(-2).map(function(x){return x.id;}),C=stvCheers().filter(function(c){return recent.indexOf(c[0])<0;}),pick=C[0];
@@ -1697,7 +1698,7 @@ html.fx #out{bottom:58px!important;padding-bottom:12px!important}/* v1.11 원장
     if(hp.length)b1+=hp.map(function(i){return '• '+esc(i.book)+' <b>'+esc(i.range||'')+'</b>';}).join('<br>');
     if(+wr.open>0)b1+=(b1?'<br>':'')+'• 안 고친 오답 '+wr.open+'개';
     if(nx)b1+=(b1?'<div class="hint" style="margin-top:6px">':'<div class="hint">')+'⏰ 다음 수업: '+esc(nx)+'</div>';
-    if(b1)cards.push(['todo','🎯 오늘 할 것',b1]);
+    if(b1)cards.push(['todo','🎯 오늘 수업 목표',b1]);
     /* 2 🔥 시험 */
     var ex=STV.exam;if(ex&&ex.dday!=null&&+ex.dday>=0&&+ex.dday<=60)cards.push(['exam','🔥 시험 '+(+ex.dday===0?'D-DAY':'D-'+ex.dday),esc(ex.title||'학교 시험')+' · '+esc(String(ex.d).slice(5).replace('-','/'))+(ex.end&&ex.end!==ex.d?' ~ '+esc(String(ex.end).slice(5).replace('-','/')):'')]);
     /* 3 ✏️ 숙제 기록+연속 */
