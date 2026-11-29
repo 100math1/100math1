@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
 <title>백수학 오늘 기록</title>
 <!-- 학생폰 v1.29z5 (11-29 비서): 채우기 = 화면 다 그려진 뒤 한 번 더(0.15초·0.6초) -->
+<!-- 학생폰 v1.29z26 (11-29 비서): 🧩 문제 요청 = 데일리 「시험지 뽑기」 방식 — 위 주 칩(이번 주·지난주·2주 전·3주 전, 여러 개 켜면 합쳐짐) + 출처 색(✕ 교재 오답 · 📄 시험지 오답 · ❓ 질문 · △ 헷갈림) · 줄 누르면 넣기/빼기 · 유사 −＋(0~5) · 난이도 ▼▲(하·중하·중·상·최상) · 바닥 = 요청 버튼 · 위 고정 아래만 스크롤 · DB stu_req_items에 날짜(at) 더함 -->
 <!-- 학생폰 v1.29z25 (11-29 비서): 틀린 이유·막힌 곳 칩 = 늘 한 줄(글씨를 칸에 맞춰 자동으로 줄임, 같은 화면 칩은 같은 크기) -->
 <!-- 학생폰 v1.29z24 (11-29 비서): 막힌 곳 12개(「답 모양·단위를 모름」 뺌) · 칩 글씨 조금 작게 -->
 <!-- 학생폰 v1.29z23 (11-29 비서): 틀린 이유 칩 글씨 안 잘리게(줄 바꿈 허용 · 왼쪽 들여쓰기 없애 칸 넓힘) -->
@@ -1981,10 +1982,41 @@ html.fx #out{bottom:58px!important;padding-bottom:12px!important}/* v1.11 원장
     if(!SHOT)try{shotLoad();}catch(e){}}
   /* 🧩 문제 요청 — 어디서 온 오답인지 탭 + 📸 사진으로 요청(곧) */
   var RQT='tri',RQS={},RQPH=null,RQL=null;
-  function wrReq(){wrSub('🧩 문제 요청');if(!RQL){out.innerHTML='<div class="card">🧩 불러오는 중…</div>';SB.rpc('stu_req_items',{p_code:CODE}).then(function(r){RQL=r.data||{tri:[],ask:[]};if(QM==='wr_req')wrReq();});return;}
-    var T=[['tri','🔺 실수 연습','채점 때 △(맞았는데 헷갈림) 누른 문제 — 실수 줄이는 연습'],['ask','❓ 이해 연습','❓로 쌤한테 물어본 문제 — 이해 못 한 거 다시 연습']],cur=T.filter(function(t){return t[0]===RQT;})[0]||T[0];
-    out.innerHTML='<div class="card" style="padding:9px 12px;background:#f6f7fb"><div style="display:grid;grid-template-columns:1fr 1fr;gap:5px">'+T.map(function(t){var n=(RQL[t[0]]||[]).length;return '<button class="pc'+(RQT===t[0]?' on':'')+'" data-rq="'+t[0]+'" style="min-width:0;padding:8px 0;font-size:14px">'+t[1]+' <b>'+n+'</b></button>';}).join('')+'</div><div class="hint" style="margin-top:6px">'+cur[2]+' · 고르고 보내면 쌤이 비슷한 문제를 종이로 뽑아 줘 → 「✏️ 시험지 풀기 → 맞춤 시험지」에도 떠</div></div><div id="prBox"></div><div style="height:30px"></div>';
-    PR.sel={};prRender();out.querySelectorAll('[data-rq]').forEach(function(b){b.onclick=function(){RQT=b.getAttribute('data-rq');wrReq();};});}
+  function wrReq(){wrSub('🧩 문제 요청');/* v1.29z26 원장 11-29 17:51 「데일리 🩺 시험지 뽑기 방식 따라가게 — 위 주 칩 · 줄마다 넣기/빼기 · 유사 개수 ＋− · 난이도 ▲▼」(미리보기는 없음) */
+    var need=0,again=function(){need--;if(need<=0&&QM==='wr_req')wrReq();};
+    if(!RQL){need++;SB.rpc('stu_req_items',{p_code:CODE}).then(function(r){RQL=r.data||{tri:[],ask:[]};again();});}
+    if(!WR){need++;SB.rpc('stu_wrongs',{p_code:CODE}).then(function(r){WR=(r.data&&r.data.open)?r.data:{open:[],done_recent:[]};again();});}
+    if(!EXH){need++;SB.rpc('stu_exam_history',{p_code:CODE}).then(function(r){EXH=Array.isArray(r.data)?r.data:[];again();});}
+    if(PR.list==null&&!PR.ld){PR.ld=1;SB.rpc('stu_practice_list',{p_code:CODE}).then(function(r2){PR.list=r2.data||[];PR.ld=0;if(QM==='wr_req'&&RQL&&WR&&EXH)wrReq();});}
+    if(need){out.innerHTML='<div class="card">🧩 불러오는 중…</div>';return;}
+    var RQ=window.__RQ=window.__RQ||{wk:{0:1},st:{}},LV5=['하','중하','중','상','최상'],SRC={x:['✕','교재 오답','#c0392b','#fdecea'],e:['📄','시험지 오답','#c0392b','#fdecea'],q:['❓','질문','#b7860b','#fff4d1'],t:['△','헷갈림','#1e8a4c','#eaf7ef']};
+    var td=new Date(String(CTX.today||new Date().toISOString()).slice(0,10)+'T12:00:00'),dow=(td.getDay()+6)%7,ws=new Date(td.getTime()-dow*864e5);
+    var wkOf=function(d){var x=new Date(String(d).slice(0,10)+'T12:00:00');if(isNaN(x))return 9;return Math.max(0,Math.ceil((ws-x)/864e5/7));},wkOfDays=function(n){return Math.max(0,Math.ceil(((+n||0)-dow)/7));};
+    var md=function(t){return (t.getMonth()+1)+'/'+t.getDate();},WN=['이번 주','지난주','2주 전','3주 전'],wr=function(i){var a=new Date(ws.getTime()-i*7*864e5),b=new Date(a.getTime()+6*864e5);return md(a)+'~'+md(b);};
+    var A=[],seen={};var add=function(it){if(seen[it.k])return;seen[it.k]=1;if(it.wk>3)return;A.push(it);};
+    (WR.open||[]).forEach(function(w){var wk=wkOfDays(w.days);add({k:'g'+w.id,src:w.q?'q':'x',wk:wk,at:-(+w.days||0),lb:bkNm(w.book)+' '+String(w.page||'').replace(/^P\./,'')+'쪽 '+w.no+(w.sub||'')+'번',j:{id:w.id,book:w.book,page:String(w.page||'').replace(/^P\./,''),no:w.no,sub:w.sub||''}});});
+    (RQL.ask||[]).forEach(function(x){add({k:'g'+x.id,src:'q',wk:wkOf(x.at),at:new Date(x.at).getTime()/864e5,lb:bkNm(x.book)+' '+x.page+'쪽 '+x.no+'번',j:{id:x.id,book:x.book,page:x.page,no:x.no,sub:''}});});
+    (RQL.tri||[]).forEach(function(x){add({k:'g'+x.id,src:'t',wk:wkOf(x.at),at:new Date(x.at).getTime()/864e5,lb:bkNm(x.book)+' '+x.page+'쪽 '+x.no+'번',j:{id:x.id,book:x.book,page:x.page,no:x.no,sub:''}});});
+    exWrongs().forEach(function(w){var wk=wkOfDays(w.days);add({k:'e'+w.sid+'|'+w.no,src:'e',wk:wk,at:-(+w.days||0),lb:w.label+' '+w.no+'번',j:{book:w.label,page:'',no:w.no,sub:'',exam:w.sid}});});
+    var cnt={x:0,e:0,q:0,t:0};A.forEach(function(it){if(RQ.wk[it.wk])cnt[it.src]++;});
+    var L=A.filter(function(it){return RQ.wk[it.wk];}).sort(function(a,b){return b.at-a.at;}),st=function(it){return RQ.st[it.k]=RQ.st[it.k]||{on:false,n:1,d:2};};
+    var on=L.filter(function(it){return st(it).on&&st(it).n>0;}),N=on.reduce(function(a,it){return a+st(it).n;},0);
+    var hd='<div class="card" id="rqHd" style="padding:8px 10px"><div style="display:grid;grid-template-columns:repeat(4,1fr);gap:4px">'+WN.map(function(w,i){var o=!!RQ.wk[i];return '<button class="bkc'+(o?' on':'')+'" data-rqw="'+i+'" style="margin:0;min-width:0;padding:5px 2px;font-size:13px;font-weight:800;line-height:1.2'+(o?';background:#1c2163;color:#fff;border-color:#1c2163':'')+'">'+w+'<br><small style="font-weight:400;font-size:10.5px">'+wr(i)+'</small></button>';}).join('')+'</div><div style="display:flex;gap:4px;margin-top:6px;flex-wrap:wrap">'+['x','e','q','t'].map(function(k){var c=SRC[k];return '<span style="font-size:11.5px;font-weight:800;padding:2px 7px;border-radius:99px;background:'+c[3]+';color:'+c[2]+'">'+c[0]+' '+c[1]+' '+cnt[k]+'</span>';}).join('')+'</div></div>';
+    var li='<div class="card" style="padding:6px 10px">';
+    if(!L.length)li+='<div class="hint" style="padding:16px 0;text-align:center">켠 주에는 오답·질문이 없어</div>';
+    li+=L.map(function(it){var o=st(it),c=SRC[it.src],off=!o.on;return '<div style="padding:6px 6px;margin:4px 0;border-radius:10px;background:'+(off?'#f6f7fa':c[3])+';box-shadow:inset 4px 0 0 '+(off?'#c9cdd8':c[2])+(off?';opacity:.7':'')+'"><div data-rqt="'+esc(it.k)+'" style="display:flex;align-items:center;gap:8px;cursor:pointer"><b style="flex:none;width:24px;height:24px;border-radius:7px;display:inline-flex;align-items:center;justify-content:center;font-size:14px;'+(off?'border:1.5px solid #c9cdd8;color:#9aa1b0':'background:'+c[2]+';color:#fff')+'">'+(off?'＋':'✓')+'</b><span style="flex:1;min-width:0;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:'+c[2]+'"><b>'+c[0]+'</b> '+esc(it.lb)+'</span></div>'+
+      (off?'':'<div style="display:flex;align-items:center;gap:6px;margin-top:5px;padding-left:32px;font-size:13px"><button class="bkc" data-rqn="'+esc(it.k)+'" data-v="-1" style="margin:0;padding:3px 10px"'+(o.n<=0?' disabled':'')+'>−</button><b style="min-width:42px;text-align:center">유사 '+o.n+'</b><button class="bkc" data-rqn="'+esc(it.k)+'" data-v="1" style="margin:0;padding:3px 10px"'+(o.n>=5?' disabled':'')+'>＋</button><span style="flex:1"></span><button class="bkc" data-rqd="'+esc(it.k)+'" data-v="-1" style="margin:0;padding:3px 9px"'+(o.d<=0?' disabled':'')+'>▼</button><b style="min-width:34px;text-align:center">'+LV5[o.d]+'</b><button class="bkc" data-rqd="'+esc(it.k)+'" data-v="1" style="margin:0;padding:3px 9px"'+(o.d>=4?' disabled':'')+'>▲</button></div>')+'</div>';}).join('');
+    var PL=PR.list||[];if(PL.length)li+='<div style="margin-top:12px;font-weight:800;color:#1c2163">📮 내 요청 <small style="font-weight:400;color:#6b7280">'+PL.filter(function(r){return r.status==='요청'||r.status==='준비중';}).length+'개 기다리는 중</small></div>'+PL.slice(0,6).map(function(r){var s2=r.status==='전달'?'📄 받았어':r.status==='준비중'?'쌤이 준비 중':r.status==='취소'?'취소됨':'요청함';return '<div class="hint" style="margin-top:3px">'+esc(r.d)+' · '+(r.items||[]).length+'문제 · '+s2+'</div>';}).join('');
+    li+='<div style="height:8px"></div></div>';
+    var ft='<div class="sbRow"><button class="send" id="rqGo"'+(on.length?'':' disabled style="opacity:.5"')+'>'+(on.length?'🧩 '+on.length+'문제 → 유사 '+N+'문제 요청'+(N>20?' ⚠':''):'넣을 문제를 골라 줘')+'</button><button class="qh" data-qh="위 주 칩 = 기간(여러 개 켜면 합쳐짐)\n줄 누르면 넣기/빼기\n＋− = 비슷한 문제 몇 개 · ▲▼ = 난이도\n'+(N>20?'지금 '+N+'문제 — 20문제 안쪽이 좋아':'')+'">❓</button></div>';
+    var y=window.scrollY;out.innerHTML=hd+li+ft;try{scAWrap(document.getElementById('rqHd'));}catch(e){}window.scrollTo(0,y);
+    out.querySelectorAll('[data-rqw]').forEach(function(b){b.onclick=function(){var i=+b.getAttribute('data-rqw');if(RQ.wk[i])delete RQ.wk[i];else RQ.wk[i]=1;wrReq();};});
+    var F=function(k){return A.filter(function(x){return x.k===k;})[0];};
+    out.querySelectorAll('[data-rqt]').forEach(function(b){b.onclick=function(){var it=F(b.getAttribute('data-rqt'));if(!it)return;var o=st(it);if(!o.on&&on.length>=20){toast('한 번에 20문제까지야');return;}o.on=!o.on;if(o.on&&o.n<1)o.n=1;wrReq();};});
+    out.querySelectorAll('[data-rqn]').forEach(function(b){b.onclick=function(){var it=F(b.getAttribute('data-rqn'));if(!it)return;var o=st(it);o.n=Math.max(0,Math.min(5,o.n+(+b.getAttribute('data-v'))));if(o.n===0)o.on=false;wrReq();};});
+    out.querySelectorAll('[data-rqd]').forEach(function(b){b.onclick=function(){var it=F(b.getAttribute('data-rqd'));if(!it)return;var o=st(it);o.d=Math.max(0,Math.min(4,o.d+(+b.getAttribute('data-v'))));wrReq();};});
+    var g=document.getElementById('rqGo');if(g&&on.length)g.onclick=function(){var items=on.map(function(it){var o=st(it),j=JSON.parse(JSON.stringify(it.j));j.src=it.src;j.n=o.n;j.lv=LV5[o.d];return j;});g.disabled=true;g.textContent='보내는 중…';
+      SB.rpc('stu_practice_req',{p_code:CODE,p_items:items,p_mult:1,p_level:'같'}).then(function(r){if(r.error||!r.data||r.data.error){toast('못 보냈어 — '+((r.data&&r.data.error)||'다시'));wrReq();return;}toast('요청했어! 쌤이 종이로 줄 거야 🧩');RQ.st={};SB.rpc('stu_practice_list',{p_code:CODE}).then(function(r2){PR.list=r2.data||[];wrReq();});});};}
   /* 📸 학교 자료 — 수행평가·시험 범위·시험에 잘 나온대 사진 보관 → 쌤 화면에 모임 (원장 08:0x) */
   var DOCK='시험 범위',DOCPH=null,DOCL=null;
   function wrGame(){wrSub('🎮 개념 게임');out.innerHTML='<div class="card done-scr"><div class="e">🎮</div><div class="m">곧 열려요</div></div>';}
