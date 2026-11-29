@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
 <title>백수학 오늘 기록</title>
 <!-- 학생폰 v1.29z5 (11-29 비서): 채우기 = 화면 다 그려진 뒤 한 번 더(0.15초·0.6초) -->
+<!-- 학생폰 v1.29z13 (11-29 비서): 「📕 오답·시험지」 → 「📝 테스트」(맨 위 제목·현관 문·안내) -->
 <!-- 학생폰 v1.29z12 (11-29 비서): 내 답 적기 — 윗줄 설명 = 「오른쪽 끝 ➖ = 시험 범위 아닌 문제만」 한 줄 · 「종이에 적은 걸린 시간」 칸 뺌 -->
 <!-- 학생폰 v1.29z11 (11-29 비서): 기출 목록 = 몇 장 풀었어 + 🔍 학교 이름 · 다른 학년(그 안에 중간·기말) 다시 · 시험지 시작 화면 = 버튼 작게 · 안내 글 뺌 · 한 화면 고정 -->
 <!-- 학생폰 v1.29z10 (11-29 비서): 기출 시험지 = 위 탭 두 개(해당 학기·진도)만 · 아래 = 연도 칩 + 시험지 목록만(제목·뒤로·푼 개수·중간/기말·검색·안내 글 뺌) -->
@@ -821,7 +822,7 @@ html.fx #out{bottom:58px!important;padding-bottom:12px!important}/* v1.11 원장
   window.__bzGo=function(m){gGo(m);};function gGo(m){try{if(F&&MODE&&document.getElementById('send')&&!document.getElementById('again')){FDRAFT={mode:MODE,day:String((CTX&&CTX.today)||''),code:CODE,F:F};FDR[MODE]=FDRAFT;}}catch(e){}QM=m;try{history.replaceState(null,'',location.pathname+(m?'?m='+m:''));}catch(e){}load();}
 
   /* ===== v0.32 현관·문 3개 (원장 11-10 00:00 「카톡 메뉴 윗줄 3개 중 왼쪽만 쓰게 됨 → 재설계」 · 「서로 막아놔야」 · 카톡 없는 애도 같은 문 3개) ===== */
-  var DOORS={today:'✅ 교재 채점',me:'🎮 내 현황',wrong:'📕 오답·시험지',notice:'📢 공지·일정',lobby:'🙋 백수학',parent:'👪 백수학 학부모',help:'❓ 사용법'};
+  var DOORS={today:'✅ 교재 채점',me:'🎮 내 현황',wrong:'📝 테스트',notice:'📢 공지·일정',lobby:'🙋 백수학',parent:'👪 백수학 학부모',help:'❓ 사용법'};
   function doorOf(m){if(!m)return 'lobby';if(m==='me'||String(m).indexOf('me_')===0)return 'me';if(m==='notice'||m==='wrong')return m;if(m==='exam'||m==='ask'||String(m).indexOf('wr_')===0)return 'wrong';return 'today';}
   function setDoor(d){var h=document.getElementById('hTtl'),b=document.getElementById('hBack');if(h&&DOORS[d]){h.textContent=DOORS[d];try{ttlFit();out.classList.remove('cmp');if(window.__cmpT!==String(DOORS[d])){window.__cmpT=String(DOORS[d]);out.scrollTop=0;}}catch(e){}}if(b){b.style.display=(d==='lobby'||d==='parent'||d==='help'||!CODE)?'none':'inline-block';var wsub=d==='wrong'&&QM&&QM!=='wrong';b.textContent=(d==='today'||wsub)?'🏠 홈':'🚪 현관';b.onclick=function(){gGo(d==='today'?'today':wsub?'wrong':'');};}var fb=document.getElementById('qFb');if(fb)fb.style.display=(CODE&&d!=='parent')?'block':'none';try{ddayDraw(d);}catch(e){}var hn=document.getElementById('hNot');if(hn)hn.style.display=(d==='lobby'&&CODE&&!PUB)?'inline-block':'none';if(d!=='lobby')out.classList.remove('hmw');}
   function isKakao(){return /KAKAOTALK/i.test(navigator.userAgent||'');}
@@ -1329,7 +1330,7 @@ html.fx #out{bottom:58px!important;padding-bottom:12px!important}/* v1.11 원장
       '<div class="lob">'+
       '<button class="lobt" data-d="today"><span class="ic">📱</span><span><b>오늘 기록</b><small>학원 도착 · 숙제 확인 · 교재 채점 · 집에 가기 전 · 보내기</small></span></button>'+
       '<button class="lobt" data-d="me"><span class="ic">🎮</span><span><b>내 현황</b><small>레벨 · 채점 기록 · 목표 · 내 책 · 공지</small></span></button>'+
-      '<button class="lobt" data-d="wrong"><span class="ic">📕</span><span><b>오답·시험지</b><small>틀린 문제 다시 · 연습문제 요청 · 기출 시험지 · 수업 때 물어볼 것</small></span><span class="bd" id="wrBd" style="display:none"></span></button>'+
+      '<button class="lobt" data-d="wrong"><span class="ic">📝</span><span><b>테스트</b><small>틀린 문제 다시 · 연습문제 요청 · 기출 시험지 · 수업 때 물어볼 것</small></span><span class="bd" id="wrBd" style="display:none"></span></button>'+
       '</div>'+
       '<button class="lobt" data-d="notice" id="ntCard" style="margin-top:12px;padding:12px 16px"><span class="ic" style="font-size:26px;width:36px">📢</span><span style="min-width:0"><b style="font-size:16px">공지·일정</b><small id="ntSum">불러오는 중…</small></span></button>'+
       (showA2?'<div class="card" style="margin-top:14px;background:#fffbe9;border-color:#f2d98a"><b>📲 홈 화면에 추가하면 앱처럼 바로 열려요</b><div class="hint" style="margin-top:6px;line-height:1.7">'+(ios?'아래 <b>공유(⬆︎)</b> 버튼 → <b>「홈 화면에 추가」</b>':'오른쪽 위 <b>⋮</b> → <b>「홈 화면에 추가」</b>(또는 「앱 설치」)')+'<br>카톡 있으면 채팅방 아래 메뉴로 열어도 돼요</div><div style="text-align:right;margin-top:8px"><button class="back" id="a2ok" style="font-size:13px;padding:6px 12px">알겠어</button></div></div>':'')+
@@ -1419,10 +1420,10 @@ html.fx #out{bottom:58px!important;padding-bottom:12px!important}/* v1.11 원장
       d.querySelector('#fbNo').onclick=function(){d.remove();};d.onclick=function(e){if(e.target===d)d.remove();};
       d.querySelector('#fbOk').onclick=function(){var tx=(d.querySelector('#fbTx').value||'').trim();if(tx.length<2){toast('한 줄만 적어 줘');return;}this.disabled=true;SB.rpc('stu_feedback',{p_code:CODE,p_screen:(QM||'lobby'),p_body:tx}).then(function(r){d.remove();toast(r.data===true?'고마워! 원장쌤한테 갔어 💡':'못 보냈어 — 다시');});};};
     document.body.appendChild(b);}catch(e){}})();
-  var G_MAP='<div style="margin:16px auto 0;max-width:330px;text-align:left;font-size:15px;line-height:1.75;background:#f6f7fb;border-radius:12px;padding:10px 14px"><b>카톡 채팅방 아래 메뉴</b><br>윗줄 📱 오늘 기록 · 🎮 내 현황 · 📕 오답·시험지 → <b>학생</b><br>아랫줄 📋 학부모설문 · 📈 학습리포트 · ✉️ 상담요청 → <b>부모님</b></div>';
+  var G_MAP='<div style="margin:16px auto 0;max-width:330px;text-align:left;font-size:15px;line-height:1.75;background:#f6f7fb;border-radius:12px;padding:10px 14px"><b>카톡 채팅방 아래 메뉴</b><br>윗줄 📱 오늘 기록 · 🎮 내 현황 · 📝 테스트 → <b>학생</b><br>아랫줄 📋 학부모설문 · 📈 학습리포트 · ✉️ 상담요청 → <b>부모님</b></div>';
   function gStu(){out.innerHTML='<div class="card done-scr"><div class="e">👪</div><div class="m">여기는 부모님이 쓰시는 메뉴예요</div>'+
       '<div class="hint" style="margin-top:10px;line-height:1.7">학부모설문 · 학습리포트 · 상담요청은 부모님이 직접 적고 보시는 곳이라<br>학생 코드로는 열리지 않아.<br><b>내 기록은 윗줄 메뉴</b>에서 해 줘!</div>'+G_MAP+
-      '<div class="row" style="justify-content:center;margin-top:18px;gap:8px"><button class="send" style="width:auto;padding:13px 20px" id="gS1">📱 오늘 기록</button><button class="send" style="width:auto;padding:13px 20px" id="gS2">📕 오답·시험지</button></div>'+
+      '<div class="row" style="justify-content:center;margin-top:18px;gap:8px"><button class="send" style="width:auto;padding:13px 20px" id="gS1">📱 오늘 기록</button><button class="send" style="width:auto;padding:13px 20px" id="gS2">📝 테스트</button></div>'+
       '</div>';
     window.scrollTo(0,0);document.getElementById('gS1').onclick=function(){gGo('today');};document.getElementById('gS2').onclick=function(){gGo('wrong');};}
   function gPar(){pHead();out.innerHTML='<div class="card done-scr"><div class="e">🙋</div><div class="m">여기는 학생용 메뉴입니다</div>'+
@@ -1778,7 +1779,7 @@ html.fx #out{bottom:58px!important;padding-bottom:12px!important}/* v1.11 원장
     if(!shut)h+=cards.map(function(c,i){return stvCard(c[0],c[1],c[2],i<3);}).join('');
     return h;}
   function stvBind(){var t=document.getElementById('stvT');if(t)t.onclick=function(){LS('bzs_stv_shut',LS('bzs_stv_shut')==='1'?null:'1');var el=document.getElementById('stv');if(el)el.innerHTML=stvHtml();stvBind();};
-    var w=document.getElementById('stvWr');if(w)w.onclick=function(){toast('📕 오답은 현관의 「오답·시험지」에서!');};}
+    var w=document.getElementById('stvWr');if(w)w.onclick=function(){toast('📕 오답은 현관의 「테스트」에서!');};}
   /* ===== v0.27 📝 시험지 (설계 §HT · 2026-11-09) ===== */
   var X={trk:null,list:null,q:'',g:null,t:null,paper:null,info:null,ans:{},ph:{},cur:null,buf:'',tick:null,res:null,elapsed:null,phFor:null};
   function xfmt(s){s=Math.max(0,Math.floor(s||0));return ('0'+Math.floor(s/60)).slice(-2)+':'+('0'+(s%60)).slice(-2);}
@@ -1952,7 +1953,7 @@ html.fx #out{bottom:58px!important;padding-bottom:12px!important}/* v1.11 원장
   function wrSub(t){var same=(document.getElementById('hTtl')||{}).textContent===t&&!out.classList.contains('hmw');setDoor('wrong');hmT(t);out.classList.remove('hmw');if(!same)window.scrollTo(0,0);}
   /* 칸 안에서 쓸데없는 것 숨기기 — 칸마다 한 가지 일만 */
   function wrModeFix(){if(!WRMODE)return;out.querySelectorAll('button.back').forEach(function(b){if(/^←\s*현관/.test((b.textContent||'').trim()))b.style.display='none';});hmT(WRMODE==='book'?'📕 교재 오답':WRMODE==='exam'?'📄 시험지 오답':'🧩 문제 요청');var x=document.getElementById('wExam');if(x&&x.parentNode)x.parentNode.style.display='none';var c=out.querySelector('[data-wf2]');if(c&&c.parentNode&&WRMODE==='book')c.parentNode.style.display='none';if(c&&WRMODE==='exam'){out.querySelectorAll('[data-wf2]').forEach(function(b){if(b.getAttribute('data-wf2')==='book')b.style.display='none';});c.parentNode.style.gridTemplateColumns='repeat(4,1fr)';}var wb=document.getElementById('wBack');if(wb){wb.style.display='none';var cd=wb.closest('.card');if(cd){cd.style.padding='8px 12px';var bg=cd.querySelector('.big');if(bg){bg.style.fontSize='17px';bg.style.whiteSpace='nowrap';}var hn=cd.querySelector('.hint[style*="margin-top:10px"]');if(hn)hn.style.display='none';if(hn&&hn.nextElementSibling)hn.nextElementSibling.style.display='none';}}if(WRMODE!=='req'){var pb=document.getElementById('prBox');if(pb)pb.style.display='none';}}
-  function wrHome(){setDoor('wrong');hmT('📕 오답·시험지');NAVBACK=null;var b=document.getElementById('hBack');if(b){b.style.display='inline-block';b.textContent='🚪 현관';b.onclick=function(){gGo('');};}
+  function wrHome(){setDoor('wrong');hmT('📝 테스트')/* v1.29z13 원장 17:13 「오답·시험지 제목 → 테스트」 */;NAVBACK=null;var b=document.getElementById('hBack');if(b){b.style.display='inline-block';b.textContent='🚪 현관';b.onclick=function(){gGo('');};}
     var sub={},ex=STV&&STV.exam,band='';if(WR){var n=(WR.open||[]).filter(function(w){return !w.q;}).length,t=(WR.todo||[]).length;sub.book=n?'고칠 것 '+n+'개'+(t?' · 덜 한 숙제 '+t+'개':''):'다 고침 👍'+(t?' · 덜 한 숙제 '+t+'개':'');}if(EXH){var e=exWrongs().length;sub.exam=e?'틀린 것 '+e+'개':'틀린 것 없어';}if(REV){sub.rev=REV.rev&&REV.rev.length?'오늘 다시 볼 것 '+REV.rev.length+'개':'오늘은 없어';}
     if(ex&&ex.dday!=null&&ex.dday>=0&&ex.dday<=28){var G=(MS&&MS.goals)||{},eg=+G.exam_ex||0,dn=(STV.exams||[]).filter(function(x){return !G.exam_ex_at||String(x.d).slice(0,10)>=G.exam_ex_at;}).length;band='<div style="flex:none;border-radius:12px;padding:7px 12px;margin:0 0 6px;background:'+(ex.dday<=14?'#fdeeee':'#eef2ff')+';font-size:14px;font-weight:700;color:'+(ex.dday<=14?'#c0392b':'#1c2163')+';white-space:nowrap;overflow:hidden;text-overflow:ellipsis">📝 '+(ex.math?'수학 시험':esc(ex.title||'시험'))+' D-'+ex.dday+(eg?' · 기출 목표 '+Math.min(dn,eg)+'/'+eg+'회':'')+'</div>';}
     band='';/* v1.29z7 원장 11-29 15:47 「6칸 위 시험 D-day 띠 = 위 빨간 칸 오른쪽 끝과 중복」 → 뺌 */out.classList.add('hmw');out.innerHTML='<div class="hm" id="hmRoot">'+band+'<div id="shotBan" style="display:none"></div><div class="hmtiles">'+WRQ.map(function(q,i){return '<button class="hmtl" data-wr="'+q[0]+'" style="background:#fff"><span class="n">'+(i+1)+'</span><span class="i">'+q[1]+'</span><span class="hmBody"><b class="hmTt">'+hmTtl(q[2])+'</b><small>'+hmSub(q,sub[q[0]])+'</small></span></button>';}).join('')+'</div></div>';hmFit();
