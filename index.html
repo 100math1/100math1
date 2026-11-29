@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
 <title>백수학 오늘 기록</title>
 <!-- 학생폰 v1.29z5 (11-29 비서): 채우기 = 화면 다 그려진 뒤 한 번 더(0.15초·0.6초) -->
+<!-- 학생폰 v1.29z14 (11-29 비서): 시간 재는 화면 = 카드가 화면 꽉 · 시계 크게 · 아래 노란 안내 「채점 끝나면 시험지 오답에서 틀린 이유 골라 줘」 -->
 <!-- 학생폰 v1.29z13 (11-29 비서): 「📕 오답·시험지」 → 「📝 테스트」(맨 위 제목·현관 문·안내) -->
 <!-- 학생폰 v1.29z12 (11-29 비서): 내 답 적기 — 윗줄 설명 = 「오른쪽 끝 ➖ = 시험 범위 아닌 문제만」 한 줄 · 「종이에 적은 걸린 시간」 칸 뺌 -->
 <!-- 학생폰 v1.29z11 (11-29 비서): 기출 목록 = 몇 장 풀었어 + 🔍 학교 이름 · 다른 학년(그 안에 중간·기말) 다시 · 시험지 시작 화면 = 버튼 작게 · 안내 글 뺌 · 한 화면 고정 -->
@@ -1836,12 +1837,12 @@ html.fx #out{bottom:58px!important;padding-bottom:12px!important}/* v1.11 원장
     out.querySelectorAll('.chipx[data-g]').forEach(function(c){c.onclick=function(){X.g=+c.getAttribute('data-g');X.t=+c.getAttribute('data-t');X.q='';examScr();};});
     out.querySelectorAll('.xpaper').forEach(function(el){el.onclick=function(){var p=P.filter(function(x){return x.id===el.getAttribute('data-p');})[0];if(!p.has_answers){toast('이 시험지는 정답이 아직 준비 안 됐어');return;}X.paper=p;xSolve();};});}
   function xSolve(){var p=X.paper,k='bzs_xt0_'+p.id,t0=+LS(k)||0;
-    var h='<div class="card" style="text-align:center"><div style="text-align:left"><button class="back" id="xCancel" style="font-size:13px;padding:5px 12px">← 목록</button></div><div class="big" style="margin-top:6px">'+esc(p.label)+'</div><div class="hint">기준 '+p.limit+'분 · '+p.n+'문제'+(p.my?' · 전에 '+p.my.n_correct+'/'+p.my.n_total:'')+'</div><div class="xtimer" id="xtm">'+xfmt(t0?(Date.now()-t0)/1000:0)+'</div>'+
+    var h='<div class="card" data-fill="1" style="text-align:center;display:flex;flex-direction:column;margin:0"><div style="text-align:left"><button class="back" id="xCancel" style="font-size:13px;padding:5px 12px">← 목록</button></div><div class="big" style="margin-top:6px">'+esc(p.label)+'</div><div class="hint">기준 '+p.limit+'분 · '+p.n+'문제'+(p.my?' · 전에 '+p.my.n_correct+'/'+p.my.n_total:'')+'</div><div class="xtimer" id="xtm" style="flex:1;display:flex;align-items:center;justify-content:center;font-size:min(17vw,72px)">'+xfmt(t0?(Date.now()-t0)/1000:0)+'</div>'+
       '<div class="hint" id="xth" style="display:none"></div>'+
       (t0?'':'<button class="send" id="xStart" style="background:var(--yel);color:#1d2430;margin-top:10px;padding:10px;font-size:16px">▶ 시작</button>')+
       '<button class="send" id="xDone" style="margin-top:10px;padding:10px;font-size:16px'+(t0?'':';display:none')+'">✅ 다 풀었어 — 답 입력하기</button>'+
       '<button class="back" id="xStop" style="display:'+(t0?'block':'none')+';width:100%;margin-top:10px;padding:9px;font-size:14px;color:#c0392b;border-color:#f0c4c0">⏹ 시작 취소 <small style="font-weight:400;color:#8a90a0">잘못 눌렀으면 — 시간 지우고 목록으로</small></button>'+
-      '<button class="back" id="xSkip" style="display:block;width:100%;margin-top:8px;padding:7px;font-size:14px">📝 바로 답 입력 <small style="font-size:11.5px;color:#8a90a0;font-weight:400">종이로 이미 풀었으면</small></button></div>';/* v1.29z11 원장 16:5x 「시작·바로 답 입력 버튼 작게 · 『시간은 자동으로 재』 글 빼고 · 한 화면 고정」 */
+      '<button class="back" id="xSkip" style="display:block;width:100%;margin-top:8px;padding:7px;font-size:14px">📝 바로 답 입력 <small style="font-size:11.5px;color:#8a90a0;font-weight:400">종이로 이미 풀었으면</small></button>'+'<div style="margin-top:10px;padding:10px 12px;border-radius:12px;background:#fff6dc;border:1.5px solid #f2d98a;text-align:left;font-size:14px;line-height:1.55;color:#4a4020"><b>✍️ 채점 끝나면 꼭!</b><br>📝 테스트 → 📄 시험지 오답에서<br>틀린 번호 누르고 <b>왜 틀렸는지</b> 골라 줘</div></div>';/* v1.29z14 원장 17:15 「시간 재는 화면 아래 빈 공간에 — 오답란 가서 틀린 이유 적는 안내」 *//* v1.29z11 원장 16:5x 「시작·바로 답 입력 버튼 작게 · 『시간은 자동으로 재』 글 빼고 · 한 화면 고정」 */
     out.innerHTML=h;window.scrollTo(0,0);clearInterval(X.tick);
     function run(){X.tick=setInterval(function(){var s=(Date.now()-(+LS(k)))/1000;var e=document.getElementById('xtm');if(e)e.textContent=xfmt(s);else clearInterval(X.tick);},1000);}
     if(t0)run();
