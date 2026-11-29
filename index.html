@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
 <title>백수학 오늘 기록</title>
+<!-- 학생폰 v1.29d (11-29 비서): 기출 답 쓰는 줄 오른쪽 끝 ➖ 패스(시험 범위 아님) — 제출 뒤 그 번호 빼고 점수 다시 -->
 <!-- 학생폰 v1.29c (11-29 비서): 「기출 틀린 이유 안 골랐어」 = 화면 아래 띠 끄고 📄 시험지 오답 칸 맨 위 노란 버튼으로 -->
 <!-- 학생폰 v1.29 (11-29 비서): 오늘 기록 6칸 = 출결·숙제 확인·오늘 할 것·교재 채점·📕 교재 오답·수업태도+하원 · 교재 오답 = 채점 모양(과정 탭→책→오답 남은 쪽→번호 ○✕❓, 다시 누르면 틀린 이유 칩) · 시험지 탭 6칸 = 시험지 풀기·시험지 오답·문제 요청·실수 노트·🎮 개념 게임(자리만)·학교 자료 -->
 <!-- 학생폰 v1.28 (11-28 비서): 교재 채점 버튼 모양·색 = 데일리와 같게(○ 파랑 · ✕ 빨강 · △ 초록 · ❓ 노랑 · ➖ 회색, 고르면 꽉 찬 색) -->
@@ -98,13 +99,13 @@ input.w{width:100%;max-width:520px}
 .toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#1d2430;color:#fff;padding:12px 18px;border-radius:12px;font-size:16px;opacity:0;transition:.3s;pointer-events:none;z-index:9999}.toast.on{opacity:1}
 
 /* v0.27 📝 시험지 */
-.xrow{display:grid;grid-template-columns:38px repeat(5,1fr) 34px;align-items:center;gap:5px;padding:5px 6px;border-radius:10px;background:#fafbfd;margin-top:6px}
+.xrow{display:grid;grid-template-columns:38px repeat(5,1fr) 40px;align-items:center;gap:5px;padding:5px 6px;border-radius:10px;background:#fafbfd;margin-top:6px}
 .xrow.ans{background:#fffdf3}.xrow .n{font-weight:700;color:var(--navy);text-align:right;padding-right:4px}
 .bub{height:40px;border-radius:50%;border:2px solid #9aa3b5;background:#fff;font-size:17px;display:flex;align-items:center;justify-content:center;color:#5a6476;font-family:inherit;padding:0}
 .bub.on{background:var(--navy);border-color:var(--navy);color:#fff}
-.subj{grid-column:2/7;min-height:40px;border:2px solid #9aa3b5;border-radius:10px;background:#fff;display:flex;align-items:center;padding:0 12px;font-size:19px}
+.subj{grid-column:2/6;min-height:40px;border:2px solid #9aa3b5;border-radius:10px;background:#fff;display:flex;align-items:center;padding:0 12px;font-size:19px}
 .subj.empty{color:#9aa3b5;font-size:14px}
-.cam{height:40px;border-radius:10px;border:1.5px dashed #9aa3b5;background:#fff;font-size:17px;padding:0}.cam.has{border-style:solid;border-color:var(--ok);background:#eefaf1}
+.cam{height:40px;border-radius:10px;border:1.5px dashed #9aa3b5;background:#fff;font-size:17px;padding:0}.xpas{height:40px;border-radius:10px;border:1.5px solid #c3c7d3;background:#f1f2f6;font-size:16px;padding:0;color:#8a90a2;font-family:inherit}.xpas.on{background:#8a90a2;border-color:#8a90a2;color:#fff}.cam.has{border-style:solid;border-color:var(--ok);background:#eefaf1}
 .kp{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:2px solid var(--line);padding:10px 12px 18px;box-shadow:0 -4px 16px #0002;display:none;z-index:99}.kp.on{display:block}
 .kp .kprev{min-height:48px;border:2px solid var(--yel);border-radius:12px;display:flex;align-items:center;padding:4px 14px;font-size:24px;background:#fffdf3;margin-bottom:8px;justify-content:space-between}
 .kg{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}.kg button{height:46px;border-radius:10px;border:1.5px solid var(--line);background:#fff;font-size:20px;font-family:inherit;color:#1d2430;padding:0}
@@ -1799,7 +1800,7 @@ html.fx #out{bottom:58px!important;padding-bottom:12px!important}/* v1.11 원장
     document.getElementById('xCancel').onclick=function(){clearInterval(X.tick);xBack();};
     /* v0.80e 원장 11-15 12:3x 「중간 시험지 시작 잘못 눌렀는데 취소도 안 되고」 → ⏹ 시작 취소 = 이 폰 시간 기록만 지움(서버엔 원래 안 남음) */
     document.getElementById('xStop').onclick=function(){if(!confirm('시작을 취소할까? 잰 시간이 지워져.'))return;clearInterval(X.tick);LS(k,null);toast('취소했어 — 다른 시험지를 골라');xBack();};}
-  function xOMR(elapsed){X.elapsed=elapsed;X.ans={};X.ph={};out.innerHTML='<div class="card">시험지 정보 불러오는 중…</div>';
+  function xOMR(elapsed){X.elapsed=elapsed;X.ans={};X.ph={};X.sk={};out.innerHTML='<div class="card">시험지 정보 불러오는 중…</div>';
     SB.rpc('stu_exam_paper',{p_code:CODE,p_paper:X.paper.id}).then(function(r){if(r.error||!r.data||r.data.error){toast('시험지 정보를 못 가져왔어');xBack();return;}X.info=r.data;xRenderOMR();});}
   function xRenderOMR(){var I=X.info;
     var keys=[['7'],['8'],['9'],['√','f'],['/','f','▭⁄▭'],['1'],['2'],['3'],['x','f'],['^','f','x²'],['4'],['5'],['6'],['-','f','−'],['π','f'],['0'],['.'],['='],['(','f'],[')','f'],['⌫','f'],[',','f'],['y','f'],['닫기','f'],['확인 ✓','ok']];
@@ -1816,24 +1817,27 @@ html.fx #out{bottom:58px!important;padding-bottom:12px!important}/* v1.11 원장
     document.getElementById('xfile').onchange=function(e){var f=e.target.files[0],no=X.phFor;if(!f||!no)return;var img=new Image(),rd=new FileReader();rd.onload=function(){img.onload=function(){var c=document.createElement('canvas'),s=Math.min(1,900/Math.max(img.width,img.height));c.width=img.width*s;c.height=img.height*s;c.getContext('2d').drawImage(img,0,0,c.width,c.height);X.ph[no]=c.toDataURL('image/jpeg',.7);toast(no+'번 풀이 사진 붙였어 — 쌤이 확인해 줄 거야');xDrawRows();};img.src=rd.result;};rd.readAsDataURL(f);e.target.value='';};}
   function xDrawRows(){var I=X.info,N=I.n,S=(I.subj||[]).map(Number),h='';
     var OUT=(X.paper&&X.paper.out)||[];
-    for(var i=1;i<=N;i++){var isS=S.indexOf(i)>=0,a=X.ans[i];if(OUT.indexOf(i)>=0){h+='<div class="xrow" style="opacity:.45"><span class="n">'+i+'</span><span class="hint" style="flex:1">범위 밖 — 안 풀어도 돼 (채점 제외)</span></div>';continue;}h+='<div class="xrow'+(a||X.ph[i]?' ans':'')+'"><span class="n">'+i+'</span>';
-      if(isS&&DEMO){h+='<div style="grid-column:2/-1;padding:8px 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-radius:10px;background:#f5f7fb;font-size:13px;color:#4a5060">✍️ 서술형 · <b>제출 뒤 내가 채점</b></div>';}else if(isS){h+='<div class="subj'+(a?'':' empty')+'" data-s="'+i+'">'+(a?xpretty(a):'서술형 — 눌러서 답 쓰기')+'</div><button class="cam'+(X.ph[i]?' has':'')+'" data-c="'+i+'">📷</button>';}
-      else{for(var c=1;c<=5;c++)h+='<button class="bub'+(a===c?' on':'')+'" data-b="'+i+'-'+c+'">'+'①②③④⑤'[c-1]+'</button>';h+='<span></span>';}
+    for(var i=1;i<=N;i++){var isS=S.indexOf(i)>=0,a=X.ans[i];if(OUT.indexOf(i)>=0){h+='<div class="xrow" style="opacity:.45"><span class="n">'+i+'</span><span class="hint" style="flex:1">범위 밖 — 안 풀어도 돼 (채점 제외)</span></div>';continue;}X.sk=X.sk||{};var sk=!!X.sk[i],PB='<button class="xpas'+(sk?' on':'')+'" data-pas="'+i+'" title="시험 범위 아니라 패스">➖</button>';/* v1.29d 원장 11-29 14:43 「5지선다 5칸 오른쪽 끝에 한 칸 더 — 시험 범위 아닌 문제 그냥 패스하는 기록란」 */
+      if(sk){h+='<div class="xrow" style="opacity:.6"><span class="n">'+i+'</span><div style="grid-column:2/7;font-size:13.5px;color:#6a7080;padding-left:6px">➖ 패스 — 시험 범위 아님 (채점 제외)</div>'+PB+'</div>';continue;}
+      h+='<div class="xrow'+(a||X.ph[i]?' ans':'')+'"><span class="n">'+i+'</span>';
+      if(isS&&DEMO){h+='<div style="grid-column:2/-1;padding:8px 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-radius:10px;background:#f5f7fb;font-size:13px;color:#4a5060">✍️ 서술형 · <b>제출 뒤 내가 채점</b></div>';}else if(isS){h+='<div class="subj'+(a?'':' empty')+'" data-s="'+i+'">'+(a?xpretty(a):'서술형 — 눌러서 답 쓰기')+'</div><button class="cam'+(X.ph[i]?' has':'')+'" data-c="'+i+'">📷</button>'+PB;}
+      else{for(var c=1;c<=5;c++)h+='<button class="bub'+(a===c?' on':'')+'" data-b="'+i+'-'+c+'">'+'①②③④⑤'[c-1]+'</button>';h+=PB;}
       h+='</div>';}
-    var box=document.getElementById('xomr');box.innerHTML=h;var left=0;for(var j=1;j<=N;j++)if(!X.ans[j]&&!X.ph[j])left++;document.getElementById('xleft').textContent=left?'안 쓴 문제 '+left+'개 (안 쓴 건 틀린 걸로 채점돼)':'다 썼어! 제출해도 돼 👍';
+    var box=document.getElementById('xomr');box.innerHTML=h;var left=0;for(var j=1;j<=N;j++)if(!X.ans[j]&&!X.ph[j]&&!X.sk[j]&&OUT.indexOf(j)<0)left++;document.getElementById('xleft').textContent=left?'안 쓴 문제 '+left+'개 (안 쓴 건 틀린 걸로 채점돼)':'다 썼어! 제출해도 돼 👍';
     box.querySelectorAll('.bub').forEach(function(b){b.onclick=function(){var p=b.getAttribute('data-b').split('-'),i=+p[0],c=+p[1];X.ans[i]=X.ans[i]===c?null:c;xDrawRows();};});
-    box.querySelectorAll('.subj').forEach(function(d){d.onclick=function(){xKpOpen(+d.getAttribute('data-s'));};});
+    box.querySelectorAll('.subj').forEach(function(d){d.onclick=function(){xKpOpen(+d.getAttribute('data-s'));};});box.querySelectorAll('[data-pas]').forEach(function(b){b.onclick=function(){var i=+b.getAttribute('data-pas');if(X.sk[i])delete X.sk[i];else{X.sk[i]=1;X.ans[i]=null;delete X.ph[i];}xDrawRows();};});
     box.querySelectorAll('.cam').forEach(function(b){b.onclick=function(){var no=+b.getAttribute('data-c');if(X.ph[no]&&confirm(no+'번 사진을 뺄까?')){delete X.ph[no];xDrawRows();return;}X.phFor=no;document.getElementById('xfile').click();};});}
   function xKpOpen(i){X.cur=i;X.buf=X.ans[i]||'';document.getElementById('xkl').textContent=i+'번';xKpShow();document.getElementById('xkp').classList.add('on');}
   function xKpShow(){document.getElementById('xkv').innerHTML=xpretty(X.buf)||'<span class="hint">답을 눌러 써 (√ 3 / 2 → √3⁄2)</span>';}
   function xKpClose(){document.getElementById('xkp').classList.remove('on');}
   function xSubmit(){var I=X.info,ans={},n=0;for(var i=1;i<=I.n;i++){var a=X.ans[i];if(a!=null&&a!==''){ans[String(i)]=typeof a==='number'?'①②③④⑤'[a-1]:String(a);n++;}}
-    var left=I.n-n-Object.keys(X.ph).filter(function(k){return !ans[k];}).length;if(left>0&&!confirm('안 쓴 문제가 '+left+'개 있어. 틀린 걸로 채점돼도 괜찮아?'))return;
+    X.sk=X.sk||{};var SKN=Object.keys(X.sk).filter(function(k){return X.sk[k];}),OUT0=(X.paper&&X.paper.out)||[];var left=I.n-n-Object.keys(X.ph).filter(function(k){return !ans[k];}).length-SKN.length-OUT0.filter(function(k){return !X.sk[k];}).length;if(left>0&&!confirm('안 쓴 문제가 '+left+'개 있어. 틀린 걸로 채점돼도 괜찮아?'))return;
     var pm=parseInt(document.getElementById('xpm').value,10);var btn=document.getElementById('xSubmit');btn.disabled=true;btn.textContent='채점 중…';
     var t0=+LS('bzs_xt0_'+X.paper.id)||null;
     SB.rpc('stu_exam_submit',{p_code:CODE,p_paper:X.paper.id,p_answers:ans,p_elapsed:X.elapsed,p_paper_min:isNaN(pm)?null:pm,p_started:t0?new Date(t0).toISOString():null,p_photos:X.ph,p_source:'phone-manual'}).then(function(r){
       if(r.error||!r.data||r.data.error){btn.disabled=false;btn.textContent='제출하고 채점 보기 →';toast('제출 실패: '+((r.error&&r.error.message)||(r.data&&r.data.error)));return;}
-      LS('bzs_xt0_'+X.paper.id,null);X.res=r.data;xResult();});}
+      LS('bzs_xt0_'+X.paper.id,null);X.res=r.data;var R0=r.data;if(!SKN.length||!R0.id){xResult();return;}
+      var go=function(k){if(k>=SKN.length){xResult();return;}var no=SKN[k];SB.rpc('stu_exam_skip',{p_code:CODE,p_sub:R0.id,p_no:String(no),p_on:true}).then(function(r2){var v=r2&&r2.data;if(v&&v.ok){R0.score=v.score;R0.n_correct=v.n_correct;R0.n_total=v.n_total;R0.wrong=(R0.wrong||[]).filter(function(w){return String(w.no)!==String(no);});}go(k+1);},function(){go(k+1);});};go(0);});}
   /* v1.27 원장 11-28 13:3x 「시험범위 아니라 안 푼 문제 고르면 빼고 남은 문제로 점수 다시」 → 줄마다 ➖ 범위 밖(안 품) · 누르면 그 문제 빼고 점수 다시(stu_exam_skip, 데일리 스킵과 같은 값)
      v1.27 원장 11-28 13:2x 「기출 풀고 나서 틀린 이유 적으러 가는 동선이 안 좋아 — 그래서 잘 안 감」 → 제출 결과 화면에서 바로 창이 뜨고 틀린 문제마다 이유 톡톡(여러 개) · 안 고른 게 남으면 아래 노란 띠(최근 14일) · 데일리 테스트 칩과 같은 글자로 저장(exam_submissions.wrong_why) */
   var XWHY=['계산 실수','문제 잘못 읽음','개념을 몰랐음','풀이를 못 떠올림','시간이 부족했음','찍었음'],XWT=null,XWB=0;
