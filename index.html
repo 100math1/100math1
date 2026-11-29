@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
 <title>백수학 오늘 기록</title>
+<!-- 학생폰 v1.29w (11-29 비서): 숙제 확인도 화면 고정 · 탭 아래 교재 목록만 따로 스크롤 -->
 <!-- 학생폰 v1.29v (11-29 비서): 오늘 수업 목표 진도 탭 이름 = 과정 이름(📘 미적분1), 채점·오답과 같게 -->
 <!-- 학생폰 v1.29u (11-29 비서): 출결·오늘 수업 목표·하원 스크롤 막기 = 스크립트로(모든 폰) -->
 <!-- 학생폰 v1.29t (11-29 비서): 출결 화면 안내 두 줄 · 출결·수업태도+하원 화면은 스크롤 없음(보강 잡기 화면은 그대로 스크롤) -->
@@ -819,7 +820,9 @@ html.fx #out{bottom:58px!important;padding-bottom:12px!important}/* v1.11 원장
   /* v0.82 원장 11-19 17시 「출결 안에 다음 시간 빠져? 같이 — 그 둘은 세트」 → 📅 빠지는 날 타일은 도착 안으로 */
   /* v1.29 원장 11-29 음성 「5번 = 교재 오답(채점 옆) · 수업 태도 고르고 바로 하원 = 한 칸」 */
   var HMQS=[['arr','🏫','출결 · 다음일정'],['hw','📌','숙제 확인'],['plan','🤝','오늘 수업 목표'],['gr','✅','교재 채점'],['wr','📕','교재 오답'],['end','🏠','수업태도 · 하원']];
-  /* v1.29u 출결·하원 화면 스크롤 막기(:has 안 되는 폰도) */try{(function(){var o=document.getElementById('out');if(!o||!window.MutationObserver)return;var f=function(){var lk=!!(document.getElementById('arrDone')||document.getElementById('lvGo')||document.getElementById('plSave'));if(lk){o.style.setProperty('overflow-y','hidden','important');o.style.setProperty('padding-top','4px','important');var fc=o.firstElementChild;if(fc)fc.style.marginTop='0';o.scrollTop=0;}else{o.style.removeProperty('overflow-y');o.style.removeProperty('padding-top');}};new MutationObserver(f).observe(o,{childList:true});})();}catch(e){}
+  /* v1.29u 출결·하원 화면 스크롤 막기(:has 안 되는 폰도) */try{(function(){var o=document.getElementById('out');if(!o||!window.MutationObserver)return;var fit=function(){var hb=document.getElementById('hwBox');if(!hb)return;var L=hb.querySelector('.pgW')||hb;L.style.maxHeight='';L.style.overflowY='';var ex=o.scrollHeight-o.clientHeight;if(ex>0){L.style.maxHeight=Math.max(120,L.offsetHeight-ex-4)+'px';L.style.overflowY='auto';L.style.webkitOverflowScrolling='touch';}};/* v1.29w 원장 11-29 15:26 「숙제 확인도 화면 고정 — 대신 탭 아래 교재 목록만 따로 위아래 스크롤」 */
+      window.addEventListener('resize',function(){try{fit();}catch(e){}});
+      var f=function(){var lk=!!(document.getElementById('arrDone')||document.getElementById('lvGo')||document.getElementById('plSave')||document.getElementById('hwBox'));if(lk){o.style.setProperty('overflow-y','hidden','important');o.style.setProperty('padding-top','4px','important');var fc=o.firstElementChild;if(fc)fc.style.marginTop='0';o.scrollTop=0;try{fit();}catch(e){}}else{o.style.removeProperty('overflow-y');o.style.removeProperty('padding-top');}};new MutationObserver(f).observe(o,{childList:true});})();}catch(e){}
   function hmT(t){var h=document.getElementById('hTtl');if(h){h.textContent=t;ttlFit();}try{var on0=/학원 도착|숙제 확인|오늘 할 것|오늘 수업 목표|하원|진도·숙제 기록/.test(String(t));out.classList.toggle('cmp',on0);var tt0=window.__cmpT;window.__cmpT=String(t);if(tt0!==String(t)){try{out.scrollTop=0;}catch(e){}}topH();var qp=document.getElementById('qhPop');if(qp)qp.remove();}catch(e){}}
   /* v1.04e 원장 11-22 16:15 「나의 수업태도·내 공부 현황 제목 잘림」 → 넘치면 글씨를 줄여서 다 보이게 */
   function ttlFit(){var h=document.getElementById('hTtl');if(!h)return;h.style.fontSize='';var sz=parseFloat(getComputedStyle(h).fontSize)||18;var go=function(){while(sz>12&&h.scrollWidth>h.clientWidth+1){sz-=0.5;h.style.setProperty('font-size',sz+'px','important');}};go();setTimeout(function(){sz=parseFloat(getComputedStyle(h).fontSize)||sz;go();},80);}
