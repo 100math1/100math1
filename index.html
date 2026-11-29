@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
 <title>백수학 오늘 기록</title>
 <!-- 학생폰 v1.29z5 (11-29 비서): 채우기 = 화면 다 그려진 뒤 한 번 더(0.15초·0.6초) -->
+<!-- 학생폰 v1.29z7 (11-29 비서): 시험지 6칸 위 시험 D-day 띠 뺌(위 빨간 칸과 중복) -->
 <!-- 학생폰 v1.29z4 (11-29 비서): 숙제 확인·학원 도착 「남는 공간 채우기」 계산 고침 — 위 박스가 실제로 늘어나고 아래 칸이 바닥까지 내려감 -->
 <!-- 학생폰 v1.29z2 (11-29 비서): 6칸 홈 화면(오늘 기록·내 현황·시험지)도 스크롤 없음 · 6칸이 남는 높이에 딱 맞게 -->
 <!-- 학생폰 v1.29z (11-29 비서): 학원 도착 = 「언제 왔어?」·「다음 시간에 그대로 와?」 박스 둘로 · 화면 아래까지 꽉 채움 -->
@@ -1950,7 +1951,7 @@ html.fx #out{bottom:58px!important;padding-bottom:12px!important}/* v1.11 원장
   function wrHome(){setDoor('wrong');hmT('📕 오답·시험지');NAVBACK=null;var b=document.getElementById('hBack');if(b){b.style.display='inline-block';b.textContent='🚪 현관';b.onclick=function(){gGo('');};}
     var sub={},ex=STV&&STV.exam,band='';if(WR){var n=(WR.open||[]).filter(function(w){return !w.q;}).length,t=(WR.todo||[]).length;sub.book=n?'고칠 것 '+n+'개'+(t?' · 덜 한 숙제 '+t+'개':''):'다 고침 👍'+(t?' · 덜 한 숙제 '+t+'개':'');}if(EXH){var e=exWrongs().length;sub.exam=e?'틀린 것 '+e+'개':'틀린 것 없어';}if(REV){sub.rev=REV.rev&&REV.rev.length?'오늘 다시 볼 것 '+REV.rev.length+'개':'오늘은 없어';}
     if(ex&&ex.dday!=null&&ex.dday>=0&&ex.dday<=28){var G=(MS&&MS.goals)||{},eg=+G.exam_ex||0,dn=(STV.exams||[]).filter(function(x){return !G.exam_ex_at||String(x.d).slice(0,10)>=G.exam_ex_at;}).length;band='<div style="flex:none;border-radius:12px;padding:7px 12px;margin:0 0 6px;background:'+(ex.dday<=14?'#fdeeee':'#eef2ff')+';font-size:14px;font-weight:700;color:'+(ex.dday<=14?'#c0392b':'#1c2163')+';white-space:nowrap;overflow:hidden;text-overflow:ellipsis">📝 '+(ex.math?'수학 시험':esc(ex.title||'시험'))+' D-'+ex.dday+(eg?' · 기출 목표 '+Math.min(dn,eg)+'/'+eg+'회':'')+'</div>';}
-    out.classList.add('hmw');out.innerHTML='<div class="hm" id="hmRoot">'+band+'<div id="shotBan" style="flex:none">'+shotBan()+'</div><div class="hmtiles">'+WRQ.map(function(q,i){return '<button class="hmtl" data-wr="'+q[0]+'" style="background:#fff"><span class="n">'+(i+1)+'</span><span class="i">'+q[1]+'</span><span class="hmBody"><b class="hmTt">'+hmTtl(q[2])+'</b><small>'+hmSub(q,sub[q[0]])+'</small></span></button>';}).join('')+'</div></div>';hmFit();
+    band='';/* v1.29z7 원장 11-29 15:47 「6칸 위 시험 D-day 띠 = 위 빨간 칸 오른쪽 끝과 중복」 → 뺌 */out.classList.add('hmw');out.innerHTML='<div class="hm" id="hmRoot">'+band+'<div id="shotBan" style="flex:none">'+shotBan()+'</div><div class="hmtiles">'+WRQ.map(function(q,i){return '<button class="hmtl" data-wr="'+q[0]+'" style="background:#fff"><span class="n">'+(i+1)+'</span><span class="i">'+q[1]+'</span><span class="hmBody"><b class="hmTt">'+hmTtl(q[2])+'</b><small>'+hmSub(q,sub[q[0]])+'</small></span></button>';}).join('')+'</div></div>';hmFit();
     out.querySelectorAll('[data-wr]').forEach(function(x){x.onclick=function(){gGo('wr_'+x.getAttribute('data-wr'));};});try{shotBind(document.getElementById('shotBan'));}catch(e){}
     var again=function(){if(QM==='wrong'&&document.getElementById('hmRoot'))wrHome();};
     if(!WR)SB.rpc('stu_wrongs',{p_code:CODE}).then(function(r){WR=(r.data&&r.data.open)?r.data:{open:[],done_recent:[]};again();});
