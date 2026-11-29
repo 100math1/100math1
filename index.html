@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
 <title>백수학 오늘 기록</title>
 <!-- 학생폰 v1.29z5 (11-29 비서): 채우기 = 화면 다 그려진 뒤 한 번 더(0.15초·0.6초) -->
+<!-- 학생폰 v1.29z33 (11-29 비서): 내 현황 6칸 아래 「💬 쌤한테 한마디」 뺌 → 📢 학원 일정·공지 안 「내 수업 시간」 칸으로 · 6칸이 화면 꽉 -->
 <!-- 학생폰 v1.29z32 (11-29 비서): 현관 = 스크롤 없음 · 이름 칸 얇게 · 이름 + 문 세 개(오늘 기록·내 현황·테스트)가 같은 크기로 화면 꽉 · 공지·일정 문 뺌(내 현황 안에 있음) · 문 아래 작은 글 새 이름으로 -->
 <!-- 학생폰 v1.29z31 (11-29 비서): 실수 노트 이유 하나만 펼침·그 목록만 스크롤 · 학교 자료 = 위(종류·사진 찍기) 아래(내가 올린 것) 두 박스로 화면 꽉 · 고정 · 안내 글 뺌 -->
 <!-- 학생폰 v1.29z29 (11-29 비서): 실수 노트 화면 고정 — 위 「내가 틀리는 이유 TOP 3」 · 아래 「자주 틀리는 단원 TOP 3」 반반 고정(이유 줄 누르면 그 문제들, 그 칸 안에서만 스크롤) · 이유 이름 = 새 10개 -->
@@ -1079,9 +1080,8 @@ html.fx #out{bottom:58px!important;padding-bottom:12px!important}/* v1.11 원장
     if(k==='game')return meGame();if(k==='rank')return meRank();if(k==='log')return meLog();if(k==='goal')return meGoal();if(k==='stat')return meStat();if(k==='book')return meBook();if(k==='notice'){noticeScr();hmT('📢 학원 일정·공지');var b=document.getElementById('hBack');if(b){b.style.display='inline-block';b.textContent='🏠 홈';b.onclick=function(){gGo('me');};}return;}meHome();}
   function meHome(){pgOff();setDoor('me');hmT('🎮 내 현황');NAVBACK=null;var b=document.getElementById('hBack');if(b){b.style.display='inline-block';b.textContent='🚪 현관';b.onclick=function(){gGo('');};}
     var nb=hmGear().filter(function(g){return g.book;}).length,sub={book:nb?nb+'권 · 교재 바꾸기':'교재 고르기'};if(GM&&GM.xp!=null){var T0=rkTier(+GM.xp||0);sub.game=T0.nm+' · 🔥 '+(+GM.streak||0)+'일 연속';}
-    out.classList.add('hmw');out.innerHTML='<div class="hm" id="hmRoot"><div class="hmtiles">'+MEQ.map(function(q,i){return '<button class="hmtl" data-me="'+q[0]+'" style="background:#fff"><span class="n">'+(i+1)+'</span><span class="i">'+q[1]+'</span><span class="hmBody"><b class="hmTt">'+hmTtl(q[2])+'</b><small>'+hmSub(q,sub[q[0]])+'</small></span></button>';}).join('')+'</div>'+
-      '<button class="back" id="meSay" style="flex:none;font-size:14px;padding:9px;margin:0 56px">💬 쌤한테 한마디</button></div>';hmFit();
-    out.querySelectorAll('[data-me]').forEach(function(x){x.onclick=function(){gGo('me_'+x.getAttribute('data-me'));};});document.getElementById('meSay').onclick=meSay;
+    out.classList.add('hmw');out.innerHTML='<div class="hm" id="hmRoot"><div class="hmtiles">'+MEQ.map(function(q,i){return '<button class="hmtl" data-me="'+q[0]+'" style="background:#fff"><span class="n">'+(i+1)+'</span><span class="i">'+q[1]+'</span><span class="hmBody"><b class="hmTt">'+hmTtl(q[2])+'</b><small>'+hmSub(q,sub[q[0]])+'</small></span></button>';}).join('')+'</div></div>';hmFit();/* v1.29z33 원장 18:18 「쌤한테 한마디는 안으로 · 6칸 꽉」 → 📢 학원 일정·공지 안 「내 수업 시간」 칸 아래로 */
+    out.querySelectorAll('[data-me]').forEach(function(x){x.onclick=function(){gGo('me_'+x.getAttribute('data-me'));};});var ms0=document.getElementById('meSay');if(ms0)ms0.onclick=meSay;
     if(!GM)gLoad(true);
     SB.rpc('stu_notice',{p_code:CODE}).then(function(r){var D=r.data;if(!D||D.error)return;var N=(D.notices||[]).filter(function(x){return !x.until||x.until>=D.today;}).map(function(x){return x.title;}).join('|');if(N&&N!==LS('bzs_nt_seen')){var t=out.querySelector('[data-me="notice"]');if(t&&!t.querySelector('.ntdot')){t.style.position='relative';t.insertAdjacentHTML('beforeend','<i class="ntdot" style="position:absolute;top:8px;right:26px;width:10px;height:10px;border-radius:50%;background:#e5484d"></i>');}}});}
   function meSay(){var d=document.createElement('div');d.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:60;display:flex;align-items:flex-end;justify-content:center';
@@ -1385,6 +1385,7 @@ html.fx #out{bottom:58px!important;padding-bottom:12px!important}/* v1.11 원장
   /* 📢 공지·일정 — 내 지점·내 학교 60일 + 고정 휴원 + 공지(app_settings.notices) */
   var EVK={'수학시험':'📝','학교시험':'📝','시험대비보강':'📚','전국모의고사':'🧪','방학':'🏖️','쉬는날':'🚫','휴원':'🚫','공휴일':'🚫','보강':'📚','특강':'⭐','행사':'🎉'};
   var NTD=null,NTP=0,NTS=null;
+  document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-mesay]');if(b){e.preventDefault();try{meSay();}catch(x){}}});
   function noticeScr(){var ME=QM==='me_notice';setDoor(ME?'me':'notice');navTo(function(){gGo(ME?'me':'');});if(ME){pgOff();hmT('📢 학원 일정·공지');var hb=document.getElementById('hBack');if(hb){hb.style.display='inline-block';hb.textContent='🏠 홈';hb.onclick=function(){gGo('me');};}}try{history.replaceState(null,'',location.pathname+'?m='+(QM==='me_notice'?'me_notice':'notice'));}catch(e){}
     if(!NTD){out.innerHTML='<div class="card">📢 불러오는 중…</div>';SB.rpc('stu_notice',{p_code:CODE}).then(function(r){if(r.error||!r.data||r.data.error){out.innerHTML='<div class="card">잠깐 문제가 있어 — 다시 열어 줘</div>';return;}NTD=r.data;noticeScr();});return;}
     var D=NTD,td=D.today,W=['일','월','화','수','목','금','토'];
@@ -1397,7 +1398,7 @@ html.fx #out{bottom:58px!important;padding-bottom:12px!important}/* v1.11 원장
     var MATH=E2.filter(function(e){return e.k==='수학시험';})[0],SCH=E2.filter(function(e){return e.k==='학교시험';})[0];
     var SKL={bo:'➕ 보강',ab:'🚫 결석',tm:'⏰ 시간 바뀜',etc:'📌 다른 일정'};
     var h=pgHead(['다가오는 일','이번 달 달력'],NTP);
-    /* v0.83d 원장 11-19 18:31 「수업 시간 정하는 건 쌤 권한 — 내 현황 어딘가에 보기만」 */if(NTP===0){try{var SL=schedRows();h+='<div class="card" style="padding:10px 14px"><div style="font-weight:800;color:#1c2163">🗓 내 수업 시간</div><div style="font-size:15px;font-weight:700;margin-top:4px;word-break:keep-all">'+(SL.length?esc(schedTxt(SL)):'아직 안 정해졌어')+'</div><div class="hint" style="margin-top:4px">바꾸고 싶으면 쌤한테 말해 줘 — 쌤이 바꿔 줘</div></div>';}catch(e){}}
+    /* v0.83d 원장 11-19 18:31 「수업 시간 정하는 건 쌤 권한 — 내 현황 어딘가에 보기만」 */if(NTP===0){try{var SL=schedRows();h+='<div class="card" style="padding:10px 14px"><div style="font-weight:800;color:#1c2163">🗓 내 수업 시간</div><div style="font-size:15px;font-weight:700;margin-top:4px;word-break:keep-all">'+(SL.length?esc(schedTxt(SL)):'아직 안 정해졌어')+'</div><div class="hint" style="margin-top:4px">바꾸고 싶으면 쌤한테 말해 줘 — 쌤이 바꿔 줘</div><button class="back" data-mesay="1" style="display:block;width:100%;margin-top:8px;font-size:14px;padding:9px">💬 쌤한테 한마디</button></div>';}catch(e){}}
     if(NTP===0){var up=[];E2.forEach(function(e){if(e.k==='학교시험')return;up.push({d:e.d,t:(EVK[e.k]||'📌')+' '+(e.k==='수학시험'?'우리 학교 수학 시험':e.t)});});MI.forEach(function(x){up.push({d:x.d,t:'🙋 내 '+(SKL[x.k]||'일정').replace(/^\S+\s/,'')+(x.t?' '+x.t:'')});});up.sort(function(a,b){return a.d<b.d?-1:1;});
       if(up.length){var u=up[0],q=dd(u.d);h+='<div style="border-radius:14px;padding:10px 14px;margin-bottom:8px;background:linear-gradient(135deg,#1c2163,#3a2f8f);color:#fff;display:flex;align-items:center;gap:10px"><b style="font-size:20px;color:#ffd84d;white-space:nowrap">'+(q.n<=0?'오늘':'D-'+q.n)+'</b><div style="flex:1;min-width:0"><div style="font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+esc(u.t)+'</div><div style="font-size:12px;opacity:.85">'+q.m+' ('+q.w+') · 제일 가까운 일정</div></div></div>';}
       E2.filter(function(e){return /행사|특강|대결|이벤트/.test(e.k||'')&&dd(e.d).n<=14;}).forEach(function(e){h+='<div style="border-radius:12px;padding:8px 12px;margin-bottom:8px;background:#fff1f6;border:1px solid #f5bcd2;font-weight:700">🎉 '+esc(e.t)+' <small style="font-weight:400">'+dd(e.d).m+'</small></div>';});
