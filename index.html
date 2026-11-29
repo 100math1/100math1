@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
 <title>백수학 오늘 기록</title>
+<!-- 학생폰 v1.29m (11-29 비서): 교재 오답 책 이름 = 과정·학기·중간/기말 뺀 이름(겹치면 원래 이름) -->
 <!-- 학생폰 v1.29l (11-29 비서): 교재 오답 책 칩 = 책 이름만(과정 이름 뺌) -->
 <!-- 학생폰 v1.29k (11-29 비서): 교재 오답 탭 제목 = 교재 채점과 같게(📝 시험대비 · 📘 미적분1 …) -->
 <!-- 학생폰 v1.29j (11-29 비서): 오늘 수업 목표 「쌤이 따로 한 말」 칸 없앰 -->
@@ -976,12 +977,12 @@ html.fx #out{bottom:58px!important;padding-bottom:12px!important}/* v1.11 원장
     var LON=LNS.filter(function(x){return lc[x[0]]||(x[0]==='ex'?!!(CTX&&CTX.exm):true);});if(!LON.some(function(x){return x[0]===WB.ln;}))WB.ln=(LON.filter(function(x){return lc[x[0]];})[0]||LON[0]||['t0'])[0];
     var IN=A.filter(function(w){return lnOf(w)===WB.ln;}),GO=[];try{grBooks().forEach(function(x){var b=trkB(x.book);if(GO.indexOf(b)<0)GO.push(b);});}catch(e){}var bi=function(b){var i=GO.indexOf(trkB(b));return i<0?99:i;};
     var BK=[];IN.slice().sort(function(a,b){return bi(a.book)-bi(b.book)||String(a.book||'').localeCompare(String(b.book||''),'ko');}).forEach(function(w){if(BK.indexOf(w.book)<0)BK.push(w.book);});if(BK.indexOf(WB.bk)<0)WB.bk=BK[0]||'';
-    var left=function(L){return L.filter(function(w){return WB.st[w.id]!=='o';}).length;};
+    var left=function(L){return L.filter(function(w){return WB.st[w.id]!=='o';}).length;};/* v1.29m 책 칩 이름 = 과정·학기 뺀 책 이름 · 같은 탭에 짧은 이름이 겹치면(쎈 3-1·쎈 3-2) 그 둘만 원래 이름 */var nb0=function(b){b=String(b||'');var m=b.match(/^(.+?) [1-3]-[12] ?(중간|기말)?$/)||b.match(/^(.+?) (중|고)?[1-3]-[12]$/);return m?m[1]:trkB(b);},NB=function(b){var k=nb0(b),dup=BK.filter(function(x){return nb0(x)===k;}).length>1;return dup?String(b):k;};
     var h=(LON.length>1?'<div class="pgT" data-noswipe="1" style="display:flex;gap:4px;margin:0 0 6px">'+LON.map(function(x){var L=A.filter(function(w){return lnOf(w)===x[0];}),on=WB.ln===x[0];return '<button class="bkc pgB'+(on?' on':'')+'" data-wbl="'+x[0]+'" style="flex:1;min-width:0;padding:7px 2px;font-size:14px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis'+(on?';background:#1c2163;color:#fff;border-color:#1c2163':'')+'">'+esc(x[1])+' <small>'+left(L)+'</small></button>';}).join('')+'</div>':'');
     h+='<div class="card" style="padding:10px 12px">';
     if(!IN.length)h+='<div class="hint" style="padding:14px 0;text-align:center">'+(A.length?'이 과정엔 고칠 오답 없음 👍':'고칠 오답 없음 👍')+'</div>';
-    else{if(BK.length>1)h+='<div data-noswipe="1" style="display:flex;gap:5px;overflow-x:auto;margin:0 0 8px;padding-bottom:2px">'+BK.map(function(b){var L=IN.filter(function(w){return w.book===b;});return '<button class="pc'+(WB.bk===b?' on':'')+'" data-wbb="'+esc(b)+'" style="flex:none;padding:6px 11px;font-size:13px;border-radius:10px;white-space:nowrap">'+esc(trkB(b))+' <b>'+left(L)+'</b></button>';}).join('')+'</div>';
-      else h+='<div style="font-size:16px;font-weight:800;color:#1c2163;margin-bottom:4px">'+esc(trkB(BK[0]))+'</div>';/* v1.29l 원장 11-29 14:57 「책 칩 = 『개념원리 미적분1』 말고 『개념원리』만 — 과정은 위 탭에」 */
+    else{if(BK.length>1)h+='<div data-noswipe="1" style="display:flex;gap:5px;overflow-x:auto;margin:0 0 8px;padding-bottom:2px">'+BK.map(function(b){var L=IN.filter(function(w){return w.book===b;});return '<button class="pc'+(WB.bk===b?' on':'')+'" data-wbb="'+esc(b)+'" style="flex:none;padding:6px 11px;font-size:13px;border-radius:10px;white-space:nowrap">'+esc(NB(b))+' <b>'+left(L)+'</b></button>';}).join('')+'</div>';
+      else h+='<div style="font-size:16px;font-weight:800;color:#1c2163;margin-bottom:4px">'+esc(NB(BK[0]))+'</div>';/* v1.29l 원장 11-29 14:57 「책 칩 = 『개념원리 미적분1』 말고 『개념원리』만 — 과정은 위 탭에」 */
       var X=IN.filter(function(w){return w.book===WB.bk;}).sort(function(a,b){return pn(a.page)-pn(b.page)||pn(a.no)-pn(b.no);}),PG=[],PM={};X.forEach(function(w){var k=String(w.page);if(!PM[k]){PM[k]=[];PG.push(k);}PM[k].push(w);});
       var C=function(id,v,c,m){var on=m===v;return '<button class="pc" data-wbm="'+esc(id)+'" data-v="'+v+'" style="flex:1 1 0;min-width:0;padding:7px 0;font-size:16px;font-weight:900'+(on?';background:'+c+';border-color:'+c+';color:#fff':';color:'+c)+'">'+({o:'○',x:'✕',q:'❓'})[v]+'</button>';};
       h+=PG.map(function(pg){return '<h2 style="margin:10px 0 2px;font-size:16px">'+esc(String(pg).replace(/^P\./,''))+'쪽</h2>'+PM[pg].map(function(w){var m=WB.st[w.id]||(w.q?'q':''),n=+w.tries||0,ans=(w.ans==null||w.ans==='')?'':String(w.ans),wy=WB.why[w.id]||{};
