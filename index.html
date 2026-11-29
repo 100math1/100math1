@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
 <title>백수학 오늘 기록</title>
 <!-- 학생폰 v1.29z5 (11-29 비서): 채우기 = 화면 다 그려진 뒤 한 번 더(0.15초·0.6초) -->
+<!-- 학생폰 v1.29z32 (11-29 비서): 현관 = 스크롤 없음 · 이름 칸 얇게 · 문 네 개(오늘 기록·내 현황·테스트·공지·일정)가 같은 크기로 화면 꽉 · 문 아래 작은 글 새 이름으로 -->
 <!-- 학생폰 v1.29z31 (11-29 비서): 실수 노트 이유 하나만 펼침·그 목록만 스크롤 · 학교 자료 = 위(종류·사진 찍기) 아래(내가 올린 것) 두 박스로 화면 꽉 · 고정 · 안내 글 뺌 -->
 <!-- 학생폰 v1.29z29 (11-29 비서): 실수 노트 화면 고정 — 위 「내가 틀리는 이유 TOP 3」 · 아래 「자주 틀리는 단원 TOP 3」 반반 고정(이유 줄 누르면 그 문제들, 그 칸 안에서만 스크롤) · 이유 이름 = 새 10개 -->
 <!-- 학생폰 v1.29z28 (11-29 비서): 문제 요청 줄 아래 「− 유사 ＋ / ▼ 난이도 ▲」 = 반반 칸으로 나눠 안 삐져나오게 · 위 출처 여섯 칸 글씨 자동 맞춤(숫자 안 잘림) -->
@@ -1338,16 +1339,16 @@ html.fx #out{bottom:58px!important;padding-bottom:12px!important}/* v1.11 원장
     h+='<button class="send" id="send">📤 쌤께 보내기</button><div class="row" style="justify-content:center;margin-top:14px"><button class="back" id="sdFix">✏️ 고치기 (집에 가기 전)</button></div><div style="height:30px"></div>';
     out.innerHTML=h;window.scrollTo(0,0);document.getElementById('send').onclick=send;document.getElementById('sdFix').onclick=function(){gGo('end');};out.querySelectorAll('[data-sty]').forEach(function(b){b.onclick=function(){var v=b.getAttribute('data-sty');if(CTX.mine&&CTX.mine.stay===v)v=null;/* 한 번 더 누르면 취소 */SB.rpc('stu_submit',{p_code:CODE,p_data:{stay:v}}).then(function(r){if(!r.error&&r.data){CTX.mine=CTX.mine||{};if(v==null)delete CTX.mine.stay;else CTX.mine.stay=v;sendScr();}});};});tdLoad();}
   function lobby(){out.classList.remove('hmw');var hb0=document.getElementById('hBack');if(hb0)hb0.textContent='🏠 홈';setDoor('lobby');NAVBACK=null;var showA2=!isKakao()&&!isStandalone()&&LS('bzs_a2hs')!=='1',ios=/iPhone|iPad/i.test(navigator.userAgent||'');
-    out.innerHTML='<div class="card" style="text-align:center;padding:18px 14px"><div class="big" style="margin:0">'+esc(CTX.name)+'</div><div class="hint">'+esc(CTX.class_name||'')+'</div></div>'+
+    /* v1.29z32 원장 18:16 「현관도 스크롤 생김 → 고정 · 네 문이 화면 꽉」 */out.innerHTML='<div data-fill="1" style="display:flex;flex-direction:column;gap:8px"><div class="card" style="text-align:center;padding:10px 14px;margin:0;flex:none"><div class="big" style="margin:0">'+esc(CTX.name)+'</div><div class="hint" style="margin:0">'+esc(CTX.class_name||'')+'</div></div>'+
       ((function(){try{return svDue();}catch(e){return false;}})()?'<button data-mesv="1" style="display:flex;align-items:center;gap:8px;width:100%;text-align:left;font:inherit;margin:0 0 10px;padding:11px 14px;border-radius:14px;border:2px solid #f2b21b;background:#fff6dc"><span style="font-size:22px">📝</span><span style="flex:1"><b style="color:#1c2163">'+(CTX.survey_last?'새 학기야 — 나 소개 다시 해 줘':'나 소개 먼저 해 줘')+'</b><span style="display:block;font-size:12.5px;color:#8a5a00">3~5분 · 쌤들이 나한테 맞게 가르치려고 물어보는 거야</span></span><span style="color:#b8860b;font-size:18px">›</span></button>':'')+
-      '<div class="lob">'+
-      '<button class="lobt" data-d="today"><span class="ic">📱</span><span><b>오늘 기록</b><small>학원 도착 · 숙제 확인 · 교재 채점 · 집에 가기 전 · 보내기</small></span></button>'+
+      '<div class="lob" style="flex:1 1 0;min-height:0;grid-template-rows:repeat(4,1fr);gap:8px;margin:0">'+
+      '<button class="lobt" data-d="today"><span class="ic">📱</span><span><b>오늘 기록</b><small>출결 · 숙제 확인 · 수업 목표 · 채점 · 오답 · 하원</small></span></button>'+
       '<button class="lobt" data-d="me"><span class="ic">🎮</span><span><b>내 현황</b><small>레벨 · 채점 기록 · 목표 · 내 책 · 공지</small></span></button>'+
-      '<button class="lobt" data-d="wrong"><span class="ic">📝</span><span><b>테스트</b><small>틀린 문제 다시 · 연습문제 요청 · 기출 시험지 · 수업 때 물어볼 것</small></span><span class="bd" id="wrBd" style="display:none"></span></button>'+
+      '<button class="lobt" data-d="wrong"><span class="ic">📝</span><span><b>테스트</b><small>시험지 풀기 · 시험지 오답 · 문제 요청 · 실수 노트</small></span><span class="bd" id="wrBd" style="display:none"></span></button>'+
+      '<button class="lobt" data-d="notice" id="ntCard"><span class="ic">📢</span><span style="min-width:0"><b>공지·일정</b><small id="ntSum">불러오는 중…</small></span></button>'+
       '</div>'+
-      '<button class="lobt" data-d="notice" id="ntCard" style="margin-top:12px;padding:12px 16px"><span class="ic" style="font-size:26px;width:36px">📢</span><span style="min-width:0"><b style="font-size:16px">공지·일정</b><small id="ntSum">불러오는 중…</small></span></button>'+
-      (showA2?'<div class="card" style="margin-top:14px;background:#fffbe9;border-color:#f2d98a"><b>📲 홈 화면에 추가하면 앱처럼 바로 열려요</b><div class="hint" style="margin-top:6px;line-height:1.7">'+(ios?'아래 <b>공유(⬆︎)</b> 버튼 → <b>「홈 화면에 추가」</b>':'오른쪽 위 <b>⋮</b> → <b>「홈 화면에 추가」</b>(또는 「앱 설치」)')+'<br>카톡 있으면 채팅방 아래 메뉴로 열어도 돼요</div><div style="text-align:right;margin-top:8px"><button class="back" id="a2ok" style="font-size:13px;padding:6px 12px">알겠어</button></div></div>':'')+
-      '<div style="height:30px"></div>';
+      (showA2?'<div class="card" style="margin:0;flex:none;padding:8px 12px;background:#fffbe9;border-color:#f2d98a"><b>📲 홈 화면에 추가하면 앱처럼 바로 열려요</b><div class="hint" style="margin-top:6px;line-height:1.7">'+(ios?'아래 <b>공유(⬆︎)</b> 버튼 → <b>「홈 화면에 추가」</b>':'오른쪽 위 <b>⋮</b> → <b>「홈 화면에 추가」</b>(또는 「앱 설치」)')+'<br>카톡 있으면 채팅방 아래 메뉴로 열어도 돼요</div><div style="text-align:right;margin-top:8px"><button class="back" id="a2ok" style="font-size:13px;padding:6px 12px">알겠어</button></div></div>':'')+
+      '</div>';
     window.scrollTo(0,0);out.querySelectorAll('[data-d]').forEach(function(b){b.onclick=function(){gGo(b.getAttribute('data-d'));};});var a2=document.getElementById('a2ok');if(a2)a2.onclick=function(){LS('bzs_a2hs','1');lobby();};
     if(SB){var wo=STV&&STV.wr?+STV.wr.open:null;var wb=document.getElementById('wrBd');if(wb&&wo){wb.style.display='inline-block';wb.textContent='오답 '+wo;}
       if(wo==null)SB.rpc('stu_status',{p_code:CODE}).then(function(r){if(r.data&&!r.data.err){STV=r.data;var o=STV.wr?+STV.wr.open:0;var b=document.getElementById('wrBd');if(b&&o){b.style.display='inline-block';b.textContent='오답 '+o;}}});
