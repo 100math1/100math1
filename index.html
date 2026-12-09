@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
 <title>백수학 오늘 기록</title>
-<!-- 학생폰 v1.35 (12-09 비서): 📄 시험지 오답 = 교재 오답과 같은 틀 — 시험지 제목 → 번호 줄(정답 안 보임) · ✏️ 다시 풀기(①~⑤ → 맞았는지만, 서술형 = 다 풀었어 → 쌤 확인) · ❓ 질문 · 📷 틀린 풀이 · 이유 안 고른 번호 노랑 + 칩 펼침 · DB exam_submissions.retry · stu_exam_retry / stu_exam_photo / stu_exam_retry_list --> <!-- 학생폰 v1.34 (12-09 비서): 📕 교재 오답 — 채점 때 틀린 이유 안 고른 번호 = 번호 노랑 + 줄 아래 「왜 틀렸어?」 칩 바로 펼침(stu_why_need 읽기만 · 저장은 원래 stu_wrong_why) --> <!-- 학생폰 v1.33 (12-09 비서): 📕 교재 오답 줄 = ○ ✕ ❓ 📷 네 칸(📷 = 틀린 풀이 사진 바로 올림) · v1.31·v1.32의 채점 화면 📷(틀린 이유 상자·저장 끝 화면·저장된 오답 줄)는 뺌(형 「항 더 늘리지 말고」) --> <!-- 학생폰 v1.29z5 (11-29 비서): 채우기 = 화면 다 그려진 뒤 한 번 더(0.15초·0.6초) -->
+<!-- 학생폰 v1.36 (12-09 비서): 퀘스트 「교재 채점」 — 지난 숙제 책이 하나여도 내 책이 여러 권이면 바로 그 책으로 안 가고 책 목록부터(숙제 책 맨 위) --> <!-- 학생폰 v1.35 (12-09 비서): 📄 시험지 오답 = 교재 오답과 같은 틀 — 시험지 제목 → 번호 줄(정답 안 보임) · ✏️ 다시 풀기(①~⑤ → 맞았는지만, 서술형 = 다 풀었어 → 쌤 확인) · ❓ 질문 · 📷 틀린 풀이 · 이유 안 고른 번호 노랑 + 칩 펼침 · DB exam_submissions.retry · stu_exam_retry / stu_exam_photo / stu_exam_retry_list --> <!-- 학생폰 v1.34 (12-09 비서): 📕 교재 오답 — 채점 때 틀린 이유 안 고른 번호 = 번호 노랑 + 줄 아래 「왜 틀렸어?」 칩 바로 펼침(stu_why_need 읽기만 · 저장은 원래 stu_wrong_why) --> <!-- 학생폰 v1.33 (12-09 비서): 📕 교재 오답 줄 = ○ ✕ ❓ 📷 네 칸(📷 = 틀린 풀이 사진 바로 올림) · v1.31·v1.32의 채점 화면 📷(틀린 이유 상자·저장 끝 화면·저장된 오답 줄)는 뺌(형 「항 더 늘리지 말고」) --> <!-- 학생폰 v1.29z5 (11-29 비서): 채우기 = 화면 다 그려진 뒤 한 번 더(0.15초·0.6초) -->
 <!-- 학생폰 v1.29z37 (11-29 비서): 순위표 = 위(탭·시즌 띠) · 가운데 순위 박스가 남는 높이 꽉(줄 균등) · 아래 「나」 박스 · 안내 글 뺌 · 스크롤 없음 -->
 <!-- 학생폰 v1.29z36 (11-29 비서): 순위표 시즌 띠 두 줄(🍁 2학기 시즌 (8/21~12/23) / 24일 남음) -->
 <!-- 학생폰 v1.29z35 (11-29 비서): 순위표 = 한 번 못 받아 오면 빈 채로 굳던 것 고침(들어올 때마다 1분 지나면 새로) · 기록 없어도 1~10등(우리 학년 1~5등) 칸 틀 그대로 -->
@@ -1601,7 +1601,7 @@ html.fx #out{bottom:58px!important;padding-bottom:12px!important}/* v1.11 원장
       if(!rg&&GR.term&&GR.from&&GR.to)grLoad();else grRange();});}/* rg = 시작 쪽·끝 쪽 화면부터(값은 채워 둠) */
   /* 퀘스트 「숙제 채점하기」 → 지난 숙제 책·범위 */
   function grHw(){var seen={},B=[];hwPrev().forEach(function(i){if(i&&i.book&&!seen[i.book]){seen[i.book]=1;B.push(i);}});
-    if(B.length===1){var i=B[0],to=(i.to!=null&&i.to!=='')?+i.to:lastNum(i.range),fr=(i.from!=null&&i.from!=='')?+i.from:pgNum(i.range);if(to){if(!fr||fr>to)fr=to;if(to-fr>39)fr=to-39;grJump(i.book,'',fr,to,1);return;}}/* v1.29z91 원장 23:00 「채점된 상태 말고 시작 쪽·끝 쪽 입력이 첫 화면」 */
+    var nb=0;try{nb=grBooks().length;}catch(e){}/* v1.36 원장 12-09 20:30 「교재 채점에서 교재 목록 고르는 거 없이 라이트 하나만」 — 숙제 책이 하나여도 내 책이 여러 권이면 목록부터(숙제 책이 맨 위) · 책이 한 권뿐일 때만 바로 들어감 */if(B.length===1&&nb<=1){var i=B[0],to=(i.to!=null&&i.to!=='')?+i.to:lastNum(i.range),fr=(i.from!=null&&i.from!=='')?+i.from:pgNum(i.range);if(to){if(!fr||fr>to)fr=to;if(to-fr>39)fr=to-39;grJump(i.book,'',fr,to,1);return;}}/* v1.29z91 원장 23:00 「채점된 상태 말고 시작 쪽·끝 쪽 입력이 첫 화면」 */
     GR_HW=B.map(function(i){return i.book;});grScr();}
   function qGo(k){if(k==='study'){gGo('hw');return;}if(k==='gr'){GPEND='hw';gGo('grade');}else if(k==='wr')qfOpen();else if(k==='ex')gGo('exam');else if(k==='end')leaveScr();}
   function grScr(book,to){if(book)LS('bzs_grbk',book);var q0=trkSplit(book);if(q0)return grJump(q0.b,q0.t,'',to||'');GR={book:book||'',to:to||'',terms:null,term:'',from:'',data:null,marks:{},all:GR_ALL};GR_ALL=0;
