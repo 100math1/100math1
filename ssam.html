@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>백수학 쌤 대화함</title>
+<!-- 쌤 대화함 v0.3 (12-23 본부): 단톡방 — 형 「방은 쌤만 만들고 애들은 들어가서 대화만」 · ＋ 단톡방(종류 반/팀/학교/기타 → 이름 → 우리 지점 학생 고르기) · 목록 맨 위 「단톡방」 · 표(chat_rooms)가 아직 없으면 단톡방 칸·버튼 숨김 -->
 <!-- 쌤 대화함 v0.2 (12-23 본부): 🔔 새 대화 알림 받기 — 로그인 뒤 단추 → sw.js 등록·구독 → rpc t_push_subscribe(표 teacher_push_subs) · 학부모·학생 글 오면 Edge Function push-teacher 가 그 지점 쌤 + 원장에게 알림 -->
 <!-- 쌤 대화함 v0.1 (12-22 본부 견본): 학생·학부모가 앱에서 보낸 말 보고 답하기. 로그인 = 데일리와 같은 쌤 계정(이메일·비밀번호는 쌤이 직접).
      원장 = 전체, 나머지 쌤 = 같은 지점 학생만(rpc _t_can). 답하면 그 집 앱으로 알림. 나중에 데일리 탭으로 옮기는 건 비서 몫. -->
@@ -31,11 +32,21 @@ header button{background:transparent;border:1px solid rgba(255,255,255,.5);color
 #login input{width:100%;font-size:16px;padding:10px;margin:6px 0;border:1px solid #cfd5e2;border-radius:10px}
 #login button{width:100%;font-size:16px;padding:12px;margin-top:8px;background:var(--n);color:#fff;border:0;border-radius:10px;font-weight:800}
 .hint{font-size:12.5px;color:#6b7280}
+.sec{padding:8px 14px 4px;font-size:12.5px;color:#6b7280;background:#f7f8fb;font-weight:700}
+.it .k{display:inline-block;font-size:11.5px;color:#fff;background:#2f5a8f;border-radius:8px;padding:0 6px;margin-right:4px}
+#mk{position:fixed;inset:0;background:rgba(15,25,40,.45);display:none;align-items:flex-end;justify-content:center;z-index:50}
+#mk .bx{background:#fff;width:100%;max-width:560px;max-height:90vh;border-radius:16px 16px 0 0;padding:16px;display:flex;flex-direction:column;gap:10px;box-sizing:border-box}
+#mk .kd{display:flex;gap:6px}#mk .kd button{flex:1;padding:10px 0;border:1px solid #cfd5e2;border-radius:10px;background:#fff;font-size:15px}#mk .kd button.on{background:var(--n);color:#fff;border-color:var(--n)}
+#mk input{font-size:16px;padding:10px;border:1px solid #cfd5e2;border-radius:10px}
+#mkL{overflow-y:auto;flex:1;min-height:120px;border:1px solid #eef0f5;border-radius:10px}
+#mkL .g{padding:6px 10px;font-size:12.5px;color:#6b7280;background:#f7f8fb;display:flex;justify-content:space-between}
+#mkL label{display:flex;align-items:center;gap:8px;padding:8px 10px;border-bottom:1px solid #f0f2f6;font-size:15px}
+#mk .ft{display:flex;gap:8px}#mk .ft button{flex:1;padding:12px;border-radius:10px;font-size:16px;font-weight:800;border:0}
 @media(max-width:700px){#inbox{width:100%}#room{display:none}body.open #inbox{display:none}body.open #room{display:flex}}
 </style>
 </head>
 <body>
-<header><b>💬 쌤 대화함 <span class="hint" style="color:#cdd8ea">견본</span></b><button id="pushT" style="display:none">🔔 새 대화 알림 받기</button><button id="back" style="display:none">← 목록</button><button id="out" style="display:none">로그아웃</button></header>
+<header><b>💬 쌤 대화함 <span class="hint" style="color:#cdd8ea">견본</span></b><button id="mkB" style="display:none">＋ 단톡방</button><button id="pushT" style="display:none">🔔 새 대화 알림 받기</button><button id="back" style="display:none">← 목록</button><button id="out" style="display:none">로그아웃</button></header>
 <div id="login" style="display:none">
  <div style="font-weight:800;font-size:18px;margin-bottom:8px">쌤 로그인</div>
  <div class="hint">데일리와 같은 계정이에요</div>
@@ -48,20 +59,36 @@ header button{background:transparent;border:1px solid rgba(255,255,255,.5);color
  <div id="room"><div id="rHd">왼쪽에서 대화를 골라 주세요</div><div id="rList"></div>
   <div id="rFt"><textarea id="rIn" placeholder="답장 (보내면 그 집 앱으로 알림이 가요)"></textarea><button id="rGo">보내기</button></div></div>
 </div>
+<div id="mk"><div class="bx">
+ <div style="font-weight:800;font-size:18px">단톡방 만들기</div>
+ <div class="kd" id="mkK"><button data-k="반" class="on">🏫 반</button><button data-k="팀">🏆 팀</button><button data-k="학교">🎒 학교</button><button data-k="기타">👥 기타</button></div>
+ <input id="mkN" placeholder="방 이름 (예: 중2 A반)" maxlength="40">
+ <input id="mkQ" placeholder="학생·반·학교 찾기">
+ <div id="mkL"><div class="hint" style="padding:12px">불러오는 중…</div></div>
+ <div class="hint" id="mkC">0명 골랐어요 · 학생은 방을 만들거나 초대할 수 없어요</div>
+ <div class="ft"><button id="mkX" style="background:#eef1f6;color:#333">닫기</button><button id="mkGo" style="background:var(--n);color:#fff">만들기</button></div>
+</div></div>
 <script>
 var SB=supabase.createClient('https://abjhmwvnnrnhlobxabat.supabase.co','sb_publishable_w0dHCw-JObpIn6U_Sjbjlg_OQcMdUAr');
 var CUR=null,T1=null,T2=null,last='';
 var $=function(i){return document.getElementById(i)};
 var esc=function(t){return String(t==null?'':t).replace(/[&<>]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})};
 var tm=function(t){var d=new Date(t);return (d.getMonth()+1)+'/'+d.getDate()+' '+('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2)};
-function inbox(){SB.rpc('t_chat_inbox').then(function(r){var a=(r&&r.data)||[];
-  $('inbox').innerHTML=a.length?a.map(function(x){var on=CUR&&CUR.sid===x.sid&&CUR.side===x.side;return '<div class="it'+(on?' on':'')+'" data-s="'+x.sid+'" data-d="'+x.side+'" data-n="'+esc(x.name)+'">'+(x.unread>0?'<span class="u">'+x.unread+'</span>':'')+'<span class="n">'+esc(x.name)+'</span><span class="s">'+(x.side==='parent'?'학부모':'학생')+' · '+tm(x.t)+'</span><div class="l">'+esc(x.last)+'</div></div>';}).join(''):'<div style="padding:20px" class="hint">아직 온 대화가 없어요</div>';
-  Array.prototype.forEach.call(document.querySelectorAll('.it'),function(e){e.onclick=function(){CUR={sid:e.dataset.s,side:e.dataset.d,name:e.dataset.n};last='';document.body.classList.add('open');$('back').style.display='';room();inbox();};});});}
-function room(){if(!CUR)return;SB.rpc('t_chat_list',{p_sid:CUR.sid,p_side:CUR.side}).then(function(r){var d=r&&r.data;if(!d)return;
+var RM=null,KAV={'반':'🏫','팀':'🏆','학교':'🎒'};
+function inbox(){Promise.all([SB.rpc('t_chat_inbox'),SB.rpc('t_rooms').then(function(x){return x;},function(){return {error:1};})]).then(function(rr){var r=rr[0],x=rr[1];RM=(x&&!x.error&&Array.isArray(x.data))?x.data:null;$('mkB').style.display=RM?'':'none';var a=(r&&r.data)||[];
+  var rh=RM?'<div class="sec">단톡방</div>'+(RM.length?RM.map(function(m){var on=CUR&&CUR.room===m.id;return '<div class="it'+(on?' on':'')+'" data-r="'+m.id+'">'+(m.unread>0?'<span class="u">'+m.unread+'</span>':'')+'<span class="n">'+(KAV[m.kind]||'👥')+' '+esc(m.name)+'</span><span class="s">'+esc(m.kind)+' · '+(+m.n||0)+'명'+(m.t?' · '+tm(m.t):'')+'</span><div class="l">'+esc(m.last||'아직 대화 없음')+'</div></div>';}).join(''):'<div class="hint" style="padding:10px 14px">위 「＋ 단톡방」으로 만들어요</div>')+'<div class="sec">1:1</div>':'';
+  $('inbox').innerHTML=rh+(a.length?a.map(function(x){var on=CUR&&CUR.sid===x.sid&&CUR.side===x.side;return '<div class="it'+(on?' on':'')+'" data-s="'+x.sid+'" data-d="'+x.side+'" data-n="'+esc(x.name)+'">'+(x.unread>0?'<span class="u">'+x.unread+'</span>':'')+'<span class="n">'+esc(x.name)+'</span><span class="s">'+(x.side==='parent'?'학부모':'학생')+' · '+tm(x.t)+'</span><div class="l">'+esc(x.last)+'</div></div>';}).join(''):'<div style="padding:20px" class="hint">아직 온 대화가 없어요</div>');
+  Array.prototype.forEach.call(document.querySelectorAll('.it[data-r]'),function(e){e.onclick=function(){CUR={room:+e.dataset.r};last='';document.body.classList.add('open');$('back').style.display='';room();inbox();};});
+  Array.prototype.forEach.call(document.querySelectorAll('.it[data-s]'),function(e){e.onclick=function(){CUR={sid:e.dataset.s,side:e.dataset.d,name:e.dataset.n};last='';document.body.classList.add('open');$('back').style.display='';room();inbox();};});});}
+function room(){if(!CUR)return;if(CUR.room){SB.rpc('t_room_msgs',{p_room:CUR.room}).then(function(r){var d=r&&r.data;if(!d)return;
+  $('rHd').innerHTML=esc((KAV[d.kind]||'👥')+' '+(d.name||''))+' <span class="hint">· '+(d.members||[]).length+'명: '+esc((d.members||[]).map(function(x){return x.name;}).join(', ')).slice(0,120)+'</span>';
+  var h='',pw='';(d.msgs||[]).forEach(function(m){if(!m.me&&m.who!==pw)h+='<div class="w">'+esc(m.who)+'</div>';pw=m.me?'':m.who;h+='<div class="m '+(m.me?'me':'you')+'">'+esc(m.b)+'<div class="t">'+tm(m.t)+'</div></div>';});
+  if(!h)h='<div class="hint" style="padding:20px;text-align:center">아직 대화가 없어요 — 첫 말을 남겨 보세요</div>';if(h!==last){$('rList').innerHTML=h;last=h;$('rList').scrollTop=1e9;}});return;}
+ SB.rpc('t_chat_list',{p_sid:CUR.sid,p_side:CUR.side}).then(function(r){var d=r&&r.data;if(!d)return;
   $('rHd').textContent=(d.name||'')+' · '+(CUR.side==='parent'?'학부모방':'학생방');
   var h='',pw='';(d.msgs||[]).forEach(function(m){if(!m.me&&m.who!==pw)h+='<div class="w">'+esc(m.who)+'</div>';pw=m.me?'':m.who;h+='<div class="m '+(m.me?'me':'you')+'">'+(m.me?'<div class="w" style="margin:0 0 2px">'+esc(m.who)+'</div>':'')+esc(m.b)+'<div class="t">'+tm(m.t)+(m.me&&m.rd?' · 읽음':'')+'</div></div>';});
   if(h!==last){$('rList').innerHTML=h;last=h;$('rList').scrollTop=1e9;}});}
-$('rGo').onclick=function(){var t=$('rIn').value.trim();if(!CUR||!t)return;$('rIn').value='';SB.rpc('t_chat_send',{p_sid:CUR.sid,p_side:CUR.side,p_body:t}).then(function(r){if(!(r&&r.data===true)){$('rIn').value=t;alert('안 보내졌어요(권한 또는 연결)');}last='';room();inbox();});};
+$('rGo').onclick=function(){var t=$('rIn').value.trim();if(!CUR||!t)return;$('rIn').value='';if(CUR.room){SB.rpc('t_room_send',{p_room:CUR.room,p_body:t}).then(function(r){if(!(r&&r.data===true)){$('rIn').value=t;alert('안 보내졌어요(권한 또는 연결)');}last='';room();inbox();});return;}SB.rpc('t_chat_send',{p_sid:CUR.sid,p_side:CUR.side,p_body:t}).then(function(r){if(!(r&&r.data===true)){$('rIn').value=t;alert('안 보내졌어요(권한 또는 연결)');}last='';room();inbox();});};
 $('back').onclick=function(){document.body.classList.remove('open');$('back').style.display='none';};
 $('out').onclick=function(){SB.auth.signOut().then(function(){location.reload()})};
 $('go').onclick=function(){$('lgMsg').textContent='';SB.auth.signInWithPassword({email:$('em').value.trim(),password:$('pw').value}).then(function(r){if(r.error){$('lgMsg').textContent='로그인이 안 됐어요 — 이메일·비밀번호 확인';return;}start();});};
@@ -75,6 +102,18 @@ function pushT(){var b=$('pushT');if(!('serviceWorker' in navigator)||!('PushMan
    .then(function(r){if(r&&r.data===true){b.textContent='✅ 새 대화 알림 켜짐';try{localStorage.setItem('bz_tpush','1')}catch(e){}}else b.textContent='🔔 저장 안 됨 — 다시 누르기';});
  }).catch(function(e){b.textContent='🔔 안 됨: '+String(e&&e.message||e).slice(0,40);});}
 $('pushT').onclick=pushT;
+var MK={k:'반',sel:{},L:[]};
+function mkDraw(){var q=$('mkQ').value.trim(),G={},O=[];MK.L.forEach(function(s){var t=s.name+' '+(s.cls||'')+' '+(s.school||'');if(q&&t.indexOf(q)<0)return;var g=s.cls||'반 없음';if(!G[g]){G[g]=[];O.push(g);}G[g].push(s);});
+ $('mkL').innerHTML=O.length?O.map(function(g){return '<div class="g"><span>'+esc(g)+'</span><a href="#" data-ga="'+esc(g)+'">반 전체</a></div>'+G[g].map(function(s){return '<label><input type="checkbox" data-id="'+s.id+'"'+(MK.sel[s.id]?' checked':'')+'> '+esc(s.name)+' <span class="hint">'+esc((s.school||'')+' '+(s.grade||''))+'</span></label>';}).join('');}).join(''):'<div class="hint" style="padding:12px">학생이 없어요</div>';
+ Array.prototype.forEach.call($('mkL').querySelectorAll('input[data-id]'),function(c){c.onchange=function(){if(c.checked)MK.sel[c.dataset.id]=1;else delete MK.sel[c.dataset.id];mkCnt();};});
+ Array.prototype.forEach.call($('mkL').querySelectorAll('[data-ga]'),function(a){a.onclick=function(e){e.preventDefault();var g=a.dataset.ga;(G[g]||[]).forEach(function(s){MK.sel[s.id]=1;});if(MK.k==='반'&&!$('mkN').value.trim()&&g!=='반 없음')$('mkN').value=g;mkDraw();mkCnt();};});}
+function mkCnt(){$('mkC').textContent=Object.keys(MK.sel).length+'명 골랐어요 · 학생은 방을 만들거나 초대할 수 없어요';}
+$('mkB').onclick=function(){MK.sel={};$('mkN').value='';$('mkQ').value='';mkCnt();$('mk').style.display='flex';SB.rpc('t_room_pick').then(function(r){MK.L=(r&&r.data)||[];mkDraw();});};
+$('mkX').onclick=function(){$('mk').style.display='none';};
+$('mkQ').oninput=mkDraw;
+Array.prototype.forEach.call(document.querySelectorAll('#mkK button'),function(b){b.onclick=function(){MK.k=b.dataset.k;Array.prototype.forEach.call(document.querySelectorAll('#mkK button'),function(x){x.classList.toggle('on',x===b);});};});
+$('mkGo').onclick=function(){var nm=$('mkN').value.trim(),ids=Object.keys(MK.sel);if(!nm){alert('방 이름을 적어 주세요');return;}if(!ids.length&&!confirm('학생 없이 만들까요? (나중에 넣을 수 있어요)'))return;var b=$('mkGo');b.disabled=true;
+ SB.rpc('t_room_create',{p_kind:MK.k,p_name:nm,p_sids:ids}).then(function(r){b.disabled=false;if(!r||r.error||!r.data){alert('못 만들었어요 — 다른 지점 학생이 섞였거나 권한이 없어요');return;}$('mk').style.display='none';CUR={room:r.data};last='';document.body.classList.add('open');$('back').style.display='';room();inbox();});};
 function start(){$('pushT').style.display='';try{if(localStorage.getItem('bz_tpush')==='1'&&window.Notification&&Notification.permission==='granted')$('pushT').textContent='✅ 새 대화 알림 켜짐';}catch(e){}$('login').style.display='none';$('wrap').style.display='flex';$('out').style.display='';inbox();clearInterval(T1);clearInterval(T2);T1=setInterval(inbox,15000);T2=setInterval(room,8000);}
 SB.auth.getSession().then(function(r){if(r&&r.data&&r.data.session)start();else $('login').style.display='block';});
 </script>

@@ -95,6 +95,28 @@
  /* 지점 — 코드의 학생 지점을 찾아 BZCFG.branches 값을 C.cur 에 둠(없으면 brand 이름) */
  var BR=null;
  function branch(o){if(BR)return Promise.resolve(BR);return o.rpc('app_branch',{p_role:o.role,p_code:o.code}).then(function(r){var b=r&&r.data,m=(b&&C.branches&&C.branches[b.id])||{};BR={id:b&&b.id,name:m.name||(b&&b.name)||B.name||'',short:m.short||'',phone:m.phone||'',address:m.address||''};C.cur=BR;return BR;},function(){BR={name:B.name||''};return BR;});}
+ /* ---------- 공통 대화 부품(쌤 앱 등 — 데이터는 부르는 쪽이 넘김) ----------
+    listView(el,{title, sec:[{name, items:[{k,av,avBg,name,tag,last,t,unread,soon}]}], onOpen(k), right:html, onRight})
+    roomView(el,{title, sub, load()→Promise({msgs:[{me,who,b,t,rd}]}), send(text)→Promise(bool), back(), placeholder}) */
+ function listView(el,o){var h='<div class="bzu bzu-in"><div class="bzu-h"><h2>'+esc(o.title||'대화')+'</h2>'+(o.right?'<span style="margin-left:auto">'+o.right+'</span>':'')+'</div>';
+  (o.sec||[]).forEach(function(S){if(S.name)h+='<div class="bzr-sec">'+esc(S.name)+'</div>';
+   if(!S.items.length&&S.empty)h+='<div class="bzc-empty" style="margin:20px 0">'+esc(S.empty)+'</div>';
+   S.items.forEach(function(x){h+='<button class="bzr'+(x.soon?' soon':'')+'" data-k="'+esc(x.k)+'"><span class="av" style="background:'+(x.avBg||'var(--bzN)')+';color:#fff">'+esc(x.av||'💬')+'</span><span class="tx"><b>'+esc(x.name)+(x.tag?' <span style="font-size:13px;color:#6b7280">'+esc(x.tag)+'</span>':'')+'</b><small>'+esc(x.last||'')+'</small></span><span class="rt">'+(x.soon?'곧 열려요':(x.t?md(x.t)+' '+hm(x.t)+'<br>':'')+(x.unread>0?'<i>'+x.unread+'</i>':''))+'</span></button>';});});
+  el.innerHTML=h+'</div>';el.querySelectorAll('[data-k]').forEach(function(b){b.onclick=function(){if(b.classList.contains('soon')){toast(T.groupSoon||'곧 열려요');return;}o.onOpen&&o.onOpen(b.getAttribute('data-k'));};});
+  if(o.onRight){var r=el.querySelector('.bzu-h span');if(r)r.onclick=o.onRight;}}
+ function roomView(el,o){clearInterval(CT);var last='';
+  el.innerHTML='<div class="bzu bzu-sl"><div class="bzu-h"><button class="bk">‹</button><h2 style="font-size:20px;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+esc(o.title||'')+(o.sub?' <span style="font-size:14px;color:#6b7280">'+esc(o.sub)+'</span>':'')+'</h2></div><div class="bzc"><div class="bzc-list"></div><div class="bzc-in"><textarea rows="1" placeholder="'+esc(o.placeholder||'메시지 쓰기')+'"></textarea><button disabled>➤</button></div></div></div>';
+  var L=el.querySelector('.bzc-list'),I=el.querySelector('textarea'),S=el.querySelector('.bzc-in button');
+  el.querySelector('.bk').onclick=function(){clearInterval(CT);o.back&&o.back();};
+  function draw(d){var h='',pd='',pw='';(d.msgs||[]).forEach(function(m){var dd=md(m.t);if(dd!==pd){h+='<div class="bzc-day"><span>'+dd+'</span></div>';pd=dd;pw='';}
+    if(!m.me&&m.who!==pw)h+='<div class="bzc-who">'+esc(m.who)+'</div>';pw=m.me?'':m.who;
+    h+='<div class="bzc-row '+(m.me?'me':'you')+'"><div class="bzc-b">'+esc(m.b)+'</div><div class="bzc-t">'+(m.me&&m.rd?'읽음<br>':'')+hm(m.t)+'</div></div>';});
+   if(!h)h='<div class="bzc-empty">'+esc(o.empty||'아직 대화가 없어요\n먼저 말을 걸어 보세요')+'</div>';if(h!==last){var bot=!last||L.scrollHeight-L.scrollTop-L.clientHeight<60;L.innerHTML=h;last=h;if(bot)L.scrollTop=L.scrollHeight;}}
+  function load(){o.load().then(function(d){if(d)draw(d);},function(){});}
+  I.oninput=function(){S.disabled=!I.value.trim();I.style.height='auto';I.style.height=Math.min(96,I.scrollHeight)+'px';};
+  S.onclick=function(){var t=I.value.trim();if(!t)return;S.disabled=true;I.value='';I.style.height='auto';
+   o.send(t).then(function(ok){if(!ok){I.value=t;S.disabled=false;toast('안 보내졌어요 — 잠시 뒤 다시');return;}load();},function(){I.value=t;S.disabled=false;toast('인터넷이 안 돼요');});};
+  load();CT=setInterval(function(){if(!document.body.contains(L)){clearInterval(CT);return;}load();},8000);}
  function chat(el,o,direct){if(direct)room(el,o);else rooms(el,o);}
- window.BZUI={cfg:C,esc:esc,hm:hm,md:md,toast:toast,settings:settings,branch:branch,tabs:tabs,setTab:setTab,badge:badge,chat:chat};
+ window.BZUI={cfg:C,esc:esc,hm:hm,md:md,toast:toast,listView:listView,roomView:roomView,settings:settings,branch:branch,tabs:tabs,setTab:setTab,badge:badge,chat:chat};
 }catch(e){}})();
