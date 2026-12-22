@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>백수학 쌤 대화함</title>
+<!-- 쌤 대화함 v0.2 (12-23 본부): 🔔 새 대화 알림 받기 — 로그인 뒤 단추 → sw.js 등록·구독 → rpc t_push_subscribe(표 teacher_push_subs) · 학부모·학생 글 오면 Edge Function push-teacher 가 그 지점 쌤 + 원장에게 알림 -->
 <!-- 쌤 대화함 v0.1 (12-22 본부 견본): 학생·학부모가 앱에서 보낸 말 보고 답하기. 로그인 = 데일리와 같은 쌤 계정(이메일·비밀번호는 쌤이 직접).
      원장 = 전체, 나머지 쌤 = 같은 지점 학생만(rpc _t_can). 답하면 그 집 앱으로 알림. 나중에 데일리 탭으로 옮기는 건 비서 몫. -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -34,7 +35,7 @@ header button{background:transparent;border:1px solid rgba(255,255,255,.5);color
 </style>
 </head>
 <body>
-<header><b>💬 쌤 대화함 <span class="hint" style="color:#cdd8ea">견본</span></b><button id="back" style="display:none">← 목록</button><button id="out" style="display:none">로그아웃</button></header>
+<header><b>💬 쌤 대화함 <span class="hint" style="color:#cdd8ea">견본</span></b><button id="pushT" style="display:none">🔔 새 대화 알림 받기</button><button id="back" style="display:none">← 목록</button><button id="out" style="display:none">로그아웃</button></header>
 <div id="login" style="display:none">
  <div style="font-weight:800;font-size:18px;margin-bottom:8px">쌤 로그인</div>
  <div class="hint">데일리와 같은 계정이에요</div>
@@ -64,7 +65,17 @@ $('rGo').onclick=function(){var t=$('rIn').value.trim();if(!CUR||!t)return;$('rI
 $('back').onclick=function(){document.body.classList.remove('open');$('back').style.display='none';};
 $('out').onclick=function(){SB.auth.signOut().then(function(){location.reload()})};
 $('go').onclick=function(){$('lgMsg').textContent='';SB.auth.signInWithPassword({email:$('em').value.trim(),password:$('pw').value}).then(function(r){if(r.error){$('lgMsg').textContent='로그인이 안 됐어요 — 이메일·비밀번호 확인';return;}start();});};
-function start(){$('login').style.display='none';$('wrap').style.display='flex';$('out').style.display='';inbox();clearInterval(T1);clearInterval(T2);T1=setInterval(inbox,15000);T2=setInterval(room,8000);}
+function b64u(x){x=x.replace(/-/g,'+').replace(/_/g,'/');while(x.length%4)x+='=';var r=atob(x),a=new Uint8Array(r.length);for(var i=0;i<r.length;i++)a[i]=r.charCodeAt(i);return a;}
+function pushT(){var b=$('pushT');if(!('serviceWorker' in navigator)||!('PushManager' in window)||!('Notification' in window)){alert('이 브라우저는 알림을 못 받아요 (아이폰은 홈 화면에 추가한 뒤 열어야 해요)');return;}
+ b.textContent='켜는 중…';
+ navigator.serviceWorker.register('sw.js').then(function(){return Notification.requestPermission();}).then(function(pm){
+  if(pm!=='granted'){b.textContent='🔔 알림 꺼짐 — 브라우저 설정에서 허용';return;}
+  return SB.rpc('push_pubkey').then(function(k){return navigator.serviceWorker.ready.then(function(reg){return reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64u(k.data)});});})
+   .then(function(sub){return SB.rpc('t_push_subscribe',{p_sub:JSON.parse(JSON.stringify(sub)),p_ua:navigator.userAgent});})
+   .then(function(r){if(r&&r.data===true){b.textContent='✅ 새 대화 알림 켜짐';try{localStorage.setItem('bz_tpush','1')}catch(e){}}else b.textContent='🔔 저장 안 됨 — 다시 누르기';});
+ }).catch(function(e){b.textContent='🔔 안 됨: '+String(e&&e.message||e).slice(0,40);});}
+$('pushT').onclick=pushT;
+function start(){$('pushT').style.display='';try{if(localStorage.getItem('bz_tpush')==='1'&&window.Notification&&Notification.permission==='granted')$('pushT').textContent='✅ 새 대화 알림 켜짐';}catch(e){}$('login').style.display='none';$('wrap').style.display='flex';$('out').style.display='';inbox();clearInterval(T1);clearInterval(T2);T1=setInterval(inbox,15000);T2=setInterval(room,8000);}
 SB.auth.getSession().then(function(r){if(r&&r.data&&r.data.session)start();else $('login').style.display='block';});
 </script>
 </body>
