@@ -55,7 +55,7 @@
   '.as-li{display:flex;align-items:center;gap:10px;padding:11px 0;border-top:1px solid #f0f2f7;font-size:15.5px}.as-li:first-of-type{border-top:0}.as-li .d{font-size:13px;color:#9aa3b5;width:42px;flex:none}.as-li .t{flex:1;color:#1c2033}.as-li .s{font-size:18px;color:var(--bzN)}'+
   '.as-empty{text-align:center;color:#9aa3b5;font-size:15px;padding:18px 0}'+
   '.as-sk{height:120px;border-radius:22px;margin:0 0 12px;background:linear-gradient(90deg,#eef1f6 0,#f7f8fb 50%,#eef1f6 100%);background-size:400px 100%;animation:asSk 1.2s infinite linear}'+
-  '.as-legacy{display:block;width:100%;border:0;background:none;color:#9aa3b5;font-family:var(--bzF);font-size:14px;padding:6px 0 14px;text-decoration:underline}';
+  '.as-hc{padding:14px 16px;margin-bottom:12px}.as-hc .hi{font-size:22px;margin-top:2px}'+'.as-hc .att{margin-top:10px;background:rgba(255,255,255,.13);border-radius:14px;padding:8px 12px;font-size:15.5px}.as-hc .att b{font-weight:400}.as-hc .as-bar{margin-top:12px;height:8px}'+'.as-in{position:relative;display:flex;flex-direction:column;align-items:center;width:100%;border:0;border-radius:26px;padding:22px 14px 18px;margin:0 0 14px;background:var(--bzN);color:#fff;font-family:var(--bzF);box-shadow:0 8px 24px rgba(30,58,95,.28)}'+'.as-in .i{font-size:40px;width:76px;height:76px;line-height:76px;border-radius:50%;background:var(--bzA);margin-bottom:8px;animation:asPulse 2.2s infinite}.as-in b{font-size:30px;font-weight:400;letter-spacing:2px}.as-in small{font-size:14px;opacity:.8;margin-top:6px}'+'.as-in.done{background:#1f9d55}.as-in .ck{font-size:40px;width:76px;height:76px;line-height:76px;border-radius:50%;background:#fff;color:#1f9d55;margin-bottom:8px;animation:asChk .4s ease both}'+'.as-one .as-now{padding:16px}.as-one .as-fin{padding:18px}'+'.as-chips{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 14px}.as-chips button{border:2px solid transparent;background:#fff;border-radius:18px;padding:10px 4px 9px;font-family:var(--bzF);font-size:14.5px;color:#1c2033;box-shadow:0 2px 8px rgba(30,58,95,.06);display:flex;flex-direction:column;align-items:center;gap:3px}'+'.as-chips .i{font-size:22px;width:38px;height:38px;line-height:38px;border-radius:50%;background:#f2f5fb}.as-chips .ok{color:#1f7a45}.as-chips .ok .i{background:#1f9d55;color:#fff;font-size:18px}.as-chips .cur{border-color:var(--bzA)}.as-chips .cur .i{background:var(--bzA)}'+'.as-legacy{display:block;width:100%;border:0;background:none;color:#9aa3b5;font-family:var(--bzF);font-size:14px;padding:6px 0 14px;text-decoration:underline}';
  document.head.appendChild(st);
  function ani(){var c=V().CODE||'';return {e:ANI[hs(c)%ANI.length],c:COL[hs(c+'c')%COL.length]};}
  function mine(){var X=V().CTX;if(!X)return {};X.mine=X.mine||{};return X.mine;}
@@ -63,7 +63,7 @@
   rpc('stu_submit',{p_code:V().CODE,p_data:d}).then(function(r){if(btn)btn.disabled=false;if(r.error||r.data!==true){toast('저장이 안 됐어요 — 다시 눌러 주세요');return;}var m=mine();Object.keys(data).forEach(function(k){if(data[k]===null)delete m[k];else m[k]=data[k];});ok&&ok();},function(){if(btn)btn.disabled=false;toast('인터넷이 안 돼요 — 다시 눌러 주세요');});}
  var arrived=function(){var a=mine().arr;return !!(a&&a.at&&!(+a.late<0));};
  /* 단계 — 형 순서: 등원 → 목표 → 숙제 → 채점 → 오답 → 하원 */
- var STEPS=[['arr','🏫','등원','내 동물 한 번 누르기'],['plan','🤝','오늘 수업 목표','쌤하고 정해서 적어요'],['hw','📌','숙제 했는지','책마다 몇 % 했는지 골라요'],['gr','✅','교재 채점','정답 보고 ⭕❌'],['wr','📕','오답 다시 풀기','틀린 문제 다시 풀어요'],['end','🏠','하원','오늘 태도 고르고 집에 가요']];
+ var STEPS=[['arr','🏫','출석','학원 오면 「출석」 한 번 누르기'],['plan','🤝','오늘 수업 목표','쌤하고 정해서 적어요'],['hw','📌','숙제 했는지','책마다 몇 % 했는지 골라요'],['gr','✅','교재 채점','정답 보고 ⭕❌'],['wr','📕','오답 다시 풀기','틀린 문제 다시 풀어요'],['end','🏠','하원','오늘 태도 고르고 집에 가요']];
  function status(){var Q={};try{Q=H().hmQ()||{};}catch(e){Q={};}var m=mine();
   Q.arr=arrived()?{c:'ok',t:hm(m.arr.at)+' 등원'+(+m.arr.late>0?' · '+m.arr.late+'분 늦음':'')}:{c:'',t:''};
   if(!Q.hw)Q.hw=m.hwc?{c:'ok',t:'확인 끝'}:{c:'',t:''};
@@ -88,29 +88,25 @@
    '<div class="as-bar"><i style="width:'+pct+'%"></i></div><div class="pg"><span>오늘 할 것</span><span>'+S.n+' / '+STEPS.length+'</span></div></div>';}
  /* ---------- 아이콘 등원 ---------- */
  var LATE=(C.features&&C.features.lateChips)||[0,5,10,15,20];
- function tapArr(btn){var a={late:0,at:new Date().toISOString(),src:'app'};save({arr:a},function(){
-   var ic=document.querySelector('.as-ic');if(ic){ic.classList.add('done');ic.insertAdjacentHTML('beforeend','<div class="ck">✓</div>');}
-   toast('🏫 '+hm(a.at)+' 등원! 부모님께 알림이 가요');setTimeout(today,1200);},btn);}
+ function tapArr(btn){var a={late:0,at:new Date().toISOString(),src:'app'};save({arr:a},function(){if(btn){btn.classList.add('done');btn.innerHTML='<span class="ck">✓</span><b>'+hm(a.at)+' 출석 완료</b>';}
+   toast('🏫 '+hm(a.at)+' 출석! 부모님께 알림이 가요');setTimeout(today,1100);},btn);}
  function lateRow(){var m=mine(),cur=+((m.arr&&m.arr.late)||0);return '<div class="as-late">'+LATE.map(function(x){return '<button data-late="'+x+'" class="'+(cur===x?'on':'')+'">'+(x?x+(x>=20?'분+':'분'):'정시')+'</button>';}).join('')+'</div>';}
  function bindLate(root){root.querySelectorAll('[data-late]').forEach(function(b){b.onclick=function(){var m=mine();if(!m.arr)return;var a=Object.assign({},m.arr,{late:+b.getAttribute('data-late')});save({arr:a},function(){toast(a.late?a.late+'분 늦음으로 고쳤어요':'정시 도착으로 고쳤어요');root.querySelectorAll('[data-late]').forEach(function(x){x.classList.toggle('on',x===b);});});};});}
  function bind(root){root.querySelectorAll('[data-as]').forEach(function(b){b.onclick=function(){var g=b.getAttribute('data-as');if(g==='flow')return flow();if(g==='arr'&&!arrived())return tapArr(b);if(g==='legacy')return legacy();go(g);};});}
  /* ---------- 탭: 오늘 ---------- */
- function today(){var o=out();if(!o)return;TAB='today';U.setTab('today');leave();top('🏠 오늘');var m=mine(),S=status(),a=ani(),h='<div class="bzu bzu-in as">'+hero(S);
-  if(!arrived()){
-   h+='<button class="as-ic" data-as="arr"><div class="em" style="background:'+a.c+'">'+a.e+'</div><b>눌러서 등원하기</b><small>학원에 오자마자 내 동물을 한 번 눌러 주세요<br>누른 시간이 출결로 기록되고 부모님께 알림이 가요</small></button>';
-  }else{
-   h+='<div class="as-mini"><div class="em" style="background:'+a.c+'">'+a.e+'</div><div style="flex:1;min-width:0"><b>'+hm(m.arr.at)+' 등원 ✔'+(m.at_end?' · '+hm(m.at_end)+' 하원':'')+'</b>'+(m.at_end?'<small>오늘 기록이 다 저장됐어요</small>':'<small>늦었으면 하나 골라요</small>'+lateRow())+'</div></div>';
-   var s=STEPS.filter(function(x){return x[0]===S.cur;})[0];
-   h+=s?'<button class="as-now" data-as="'+s[0]+'"><span class="i">'+s[1]+'</span><span><span class="k">지금 할 것</span><b>'+s[2]+'</b><small>'+E((S.Q[s[0]]&&S.Q[s[0]].t)||s[3])+'</small></span><span class="go">›</span></button>'
-    :'<div class="as-fin"><div class="e">🎉</div><b>오늘 다 했어요!</b><small>쌤이 확인하고 부모님께 알림장을 보내요 · 조심히 가요</small></div>';
-  }
-  h+='<div class="as-sec"><span>오늘 순서</span><span>'+S.n+' / '+STEPS.length+'</span></div><div class="as-tl">';
-  STEPS.forEach(function(s,i){var q=S.Q[s[0]]||{},ok=q.c==='ok'||q.c==='skip',cur=S.cur===s[0];
-   h+='<button class="as-st'+(ok?' ok':'')+(cur?' cur':'')+'" data-as="'+s[0]+'"><span class="n">'+(ok?'✓':i+1)+'</span><span class="i">'+s[1]+'</span><span><b>'+s[2]+'</b><small>'+E(q.t||s[3])+'</small></span><span class="go">›</span></button>';});
-  h+='</div><div class="as-sec"><span>바로 가기</span></div><div class="as-qk">'+
-   '<button data-as="exam"><span class="i">📝</span>시험지 풀기</button><button data-as="wr"><span class="i">📕</span>오답 노트</button><button data-as="gr"><span class="i">✅</span>교재 채점</button></div>'+
-   '<button class="as-legacy" data-as="legacy">📂 예전 화면(전체 메뉴) 열기</button></div>';
-  o.innerHTML=h;window.scrollTo(0,0);bind(o);bindLate(o);}
+ function today(){var o=out();if(!o)return;TAB='today';U.setTab('today');leave();top('🏠 오늘');var m=mine(),S=status(),X=V().CTX||{},d=new Date(),wd='일월화수목금토'[d.getDay()],pct=Math.round(S.n/STEPS.length*100),br=brName();
+  var h='<div class="bzu bzu-in as as-one">'+
+   '<div class="as-hero as-hc"><div class="br">'+E(br)+' · '+(d.getMonth()+1)+'월 '+d.getDate()+'일 '+wd+'요일</div><div class="hi">'+E(X.name||'')+(m.at_end?', 수고했어요 🌙':arrived()?', 화이팅! 💪':', 어서 와요 👋')+'</div>'+
+   (arrived()?'<div class="att">🏫 <b>출석 '+hm(m.arr.at)+' ✓</b>'+(m.at_end?' · 하원 '+hm(m.at_end)+' ✓':'')+'</div>':'')+
+   '<div class="as-bar"><i style="width:'+pct+'%"></i></div></div>';
+  var s=STEPS.filter(function(x){return x[0]===S.cur;})[0];
+  if(!arrived())h+='<button class="as-in" data-as="arr"><span class="i">🏫</span><b>출석</b><small>학원에 오면 한 번 눌러 주세요 · 부모님께 알림이 가요</small></button>';
+  else h+=(m.at_end?'<div class="as-fin"><div class="e">🎉</div><b>오늘 다 했어요!</b><small>쌤이 확인하고 부모님께 알림장을 보내요</small></div>'
+    :s?'<button class="as-now" data-as="'+s[0]+'"><span class="i">'+s[1]+'</span><span><span class="k">지금 할 것</span><b>'+s[2]+'</b><small>'+E((S.Q[s[0]]&&S.Q[s[0]].t)||s[3])+'</small></span><span class="go">›</span></button>':'');
+  h+='<div class="as-sec"><span>오늘 순서</span><span>'+S.n+' / '+STEPS.length+'</span></div><div class="as-chips">';
+  STEPS.forEach(function(x){var q=S.Q[x[0]]||{},ok=q.c==='ok'||q.c==='skip',cur=S.cur===x[0];h+='<button class="'+(ok?'ok':'')+(cur?' cur':'')+'" data-as="'+x[0]+'"><span class="i">'+(ok?'✓':x[1])+'</span>'+x[2].replace('오늘 수업 ','').replace(' 다시 풀기','').replace(' 했는지','').replace('교재 ','')+'</button>';});
+  h+='</div><div class="as-qk"><button data-as="exam"><span class="i">📝</span>시험지 풀기</button><button data-as="wr"><span class="i">📕</span>오답 노트</button><button data-as="legacy"><span class="i">📂</span>전체 메뉴</button></div></div>';
+  o.innerHTML=h;window.scrollTo(0,0);bind(o);}
  function flow(){var o=out();if(!o)return;leave();var S=status(),m=mine();
   var h='<div class="bzu bzu-sl as"><div class="bzu-h"><button class="bk" data-back>‹ 오늘</button><h2>오늘 할 것</h2></div>'+hero(S)+'<div class="as-tl">';
   STEPS.forEach(function(s,i){var q=S.Q[s[0]]||{},ok=q.c==='ok'||q.c==='skip',cur=S.cur===s[0];
