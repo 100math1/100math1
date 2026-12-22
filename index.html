@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
 <title>백수학 오늘 기록</title>
 <link rel="manifest" href="manifest.json"><meta name="theme-color" content="#1e3a5f"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="백수학"><link rel="apple-touch-icon" href="apple-touch-icon.png">
-<!-- 학생폰 v1.38 (12-22 본부): 🔔 알림 켜기 막대·sw.js · 학부모 코드도 &app=1 이면 주소 유지 --> <!-- 학생폰 v1.37 (12-22 본부): 홈 화면 앱(웹앱) — manifest·아이콘 추가 · 주소에 &app=1 이 있으면 k 를 주소에 남겨 둠(홈 화면에 추가할 때 개인 코드가 같이 저장되게). 화면·기능은 그대로 -->
+<!-- 학생폰 v1.39 (12-22 본부): 💬 쌤이랑 대화 견본 --> <!-- 학생폰 v1.38 (12-22 본부): 🔔 알림 켜기 막대·sw.js · 학부모 코드도 &app=1 이면 주소 유지 --> <!-- 학생폰 v1.37 (12-22 본부): 홈 화면 앱(웹앱) — manifest·아이콘 추가 · 주소에 &app=1 이 있으면 k 를 주소에 남겨 둠(홈 화면에 추가할 때 개인 코드가 같이 저장되게). 화면·기능은 그대로 -->
 <!-- 학생폰 v1.36 (12-09 비서): 퀘스트 「교재 채점」 — 지난 숙제 책이 하나여도 내 책이 여러 권이면 바로 그 책으로 안 가고 책 목록부터(숙제 책 맨 위) --> <!-- 학생폰 v1.35 (12-09 비서): 📄 시험지 오답 = 교재 오답과 같은 틀 — 시험지 제목 → 번호 줄(정답 안 보임) · ✏️ 다시 풀기(①~⑤ → 맞았는지만, 서술형 = 다 풀었어 → 쌤 확인) · ❓ 질문 · 📷 틀린 풀이 · 이유 안 고른 번호 노랑 + 칩 펼침 · DB exam_submissions.retry · stu_exam_retry / stu_exam_photo / stu_exam_retry_list --> <!-- 학생폰 v1.34 (12-09 비서): 📕 교재 오답 — 채점 때 틀린 이유 안 고른 번호 = 번호 노랑 + 줄 아래 「왜 틀렸어?」 칩 바로 펼침(stu_why_need 읽기만 · 저장은 원래 stu_wrong_why) --> <!-- 학생폰 v1.33 (12-09 비서): 📕 교재 오답 줄 = ○ ✕ ❓ 📷 네 칸(📷 = 틀린 풀이 사진 바로 올림) · v1.31·v1.32의 채점 화면 📷(틀린 이유 상자·저장 끝 화면·저장된 오답 줄)는 뺌(형 「항 더 늘리지 말고」) --> <!-- 학생폰 v1.29z5 (11-29 비서): 채우기 = 화면 다 그려진 뒤 한 번 더(0.15초·0.6초) -->
 <!-- 학생폰 v1.29z37 (11-29 비서): 순위표 = 위(탭·시즌 띠) · 가운데 순위 박스가 남는 높이 꽉(줄 균등) · 아래 「나」 박스 · 안내 글 뺌 · 스크롤 없음 -->
 <!-- 학생폰 v1.29z36 (11-29 비서): 순위표 시즌 띠 두 줄(🍁 2학기 시즌 (8/21~12/23) / 24일 남음) -->
@@ -2782,6 +2782,51 @@ html.fx #out{bottom:58px!important;padding-bottom:12px!important}/* v1.11 원장
    });
   }).catch(function(e){txt.textContent='안 됐어요: '+String(e&&e.message||e).slice(0,60);});
  };
+}catch(e){}})();
+</script>
+
+<!-- 학생폰 v1.39 (12-22 본부): 💬 쌤이랑 대화 견본 — 오른쪽 아래 둥근 단추 · 학부모 코드 있으면 학부모방, 아니면 학생방 · rpc fam_chat / fam_chat_send · 쌤 답장 = ssam.html(데일리에 붙이는 건 비서) · ?m=chat 이면 바로 열림(알림 누르면) -->
+<style>
+#chFab{position:fixed;right:14px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:9990;width:56px;height:56px;border-radius:28px;border:0;background:#1e3a5f;color:#fff;font-size:26px;box-shadow:0 4px 14px rgba(0,0,0,.25);display:none}
+#chFab b{position:absolute;top:-4px;right:-4px;background:#e5484d;color:#fff;border-radius:10px;font-size:12px;padding:1px 6px;display:none}
+#chBox{position:fixed;inset:0;z-index:9995;background:#f4f6fb;display:none;flex-direction:column}
+#chHd{background:#1e3a5f;color:#fff;padding:calc(12px + env(safe-area-inset-top)) 14px 12px;display:flex;align-items:center;gap:10px;font-size:17px;font-weight:800}
+#chHd button{background:transparent;border:0;color:#fff;font-size:22px}
+#chList{flex:1;overflow-y:auto;padding:12px 10px}
+.chM{max-width:78%;margin:6px 0;padding:9px 12px;border-radius:14px;font-size:15.5px;line-height:1.45;white-space:pre-wrap;word-break:break-word}
+.chM.me{margin-left:auto;background:#ffd166;color:#222;border-bottom-right-radius:4px}
+.chM.you{background:#fff;color:#222;border-bottom-left-radius:4px;box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.chW{font-size:12px;color:#6b7280;margin:8px 4px 0}.chT{font-size:11px;color:#8a90a0;margin-top:3px;text-align:right}
+#chFt{display:flex;gap:8px;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid #e3e6ee}
+#chIn{flex:1;font-size:16px;padding:10px 12px;border:1px solid #cfd5e2;border-radius:12px;resize:none;max-height:120px;font-family:inherit}
+#chGo{background:#1e3a5f;color:#fff;border:0;border-radius:12px;padding:0 16px;font-size:16px;font-weight:800}
+</style>
+<button id="chFab" aria-label="쌤이랑 대화">💬<b id="chNew"></b></button>
+<div id="chBox"><div id="chHd"><button id="chBack">←</button><div style="flex:1" id="chTitle">쌤이랑 대화</div></div>
+<div id="chList"></div>
+<div style="font-size:12px;color:#6b7280;padding:0 14px 6px;background:#f4f6fb">쌤이 수업 중일 땐 답이 늦을 수 있어요 · 급한 일은 학원 전화로</div>
+<div id="chFt"><textarea id="chIn" rows="1" placeholder="쌤에게 보낼 말"></textarea><button id="chGo">보내기</button></div></div>
+<script>
+(function(){try{
+ var g=function(k){try{return localStorage.getItem(k)}catch(e){return null}};
+ var who=function(){var p=g('bzp_cur');return p?['parent',p]:(g('bzs_code')?['student',g('bzs_code')]:null)};
+ var fab=document.getElementById('chFab'),box=document.getElementById('chBox'),lst=document.getElementById('chList'),inp=document.getElementById('chIn'),nw=document.getElementById('chNew');
+ var esc=function(t){return String(t==null?'':t).replace(/[&<>]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})};
+ var tm=function(t){try{var d=new Date(t);return (d.getMonth()+1)+'/'+d.getDate()+' '+('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2)}catch(e){return ''}};
+ var timer=null,last='';
+ var load=function(){var r=who();if(!r||!window.SB)return;SB.rpc('fam_chat',{p_role:r[0],p_code:r[1]}).then(function(x){var d=x&&x.data;if(!d)return;
+   document.getElementById('chTitle').textContent=(r[0]==='parent'?'학부모':'학생')+' · '+(d.name||'')+' — 쌤이랑 대화';
+   var h='',pw='';(d.msgs||[]).forEach(function(m){if(!m.me&&m.who!==pw)h+='<div class="chW">'+esc(m.who)+'</div>';pw=m.me?'':m.who;h+='<div class="chM '+(m.me?'me':'you')+'">'+esc(m.b)+'<div class="chT">'+tm(m.t)+(m.me&&m.rd?' · 읽음':'')+'</div></div>';});
+   if(!h)h='<div style="text-align:center;color:#8a90a0;margin-top:40px;font-size:15px">궁금한 것·전할 말을 남겨 주세요 😊<br>쌤이 확인하고 답해 드려요</div>';
+   if(h!==last){lst.innerHTML=h;last=h;lst.scrollTop=lst.scrollHeight;}});};
+ var open=function(){box.style.display='flex';last='';load();clearInterval(timer);timer=setInterval(load,8000);};
+ var close=function(){box.style.display='none';clearInterval(timer);};
+ fab.onclick=open;document.getElementById('chBack').onclick=close;
+ document.getElementById('chGo').onclick=function(){var r=who(),t=inp.value.trim();if(!r||!t)return;inp.value='';SB.rpc('fam_chat_send',{p_role:r[0],p_code:r[1],p_body:t}).then(function(x){if(!(x&&x.data===true)){inp.value=t;alert('안 보내졌어요 — 잠시 뒤 다시');}load();});};
+ var SA=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true;try{if(new URLSearchParams(location.search).get('beta')==='1')localStorage.setItem('bz_beta','1');}catch(e){}
+ var tick=function(){if((SA||g('bz_beta')==='1')&&who()&&window.SB){fab.style.display='block';}};/* 형 OK 전엔 홈 화면 앱(또는 ?beta=1)에서만 보임 — 지금 학생들 웹 화면엔 안 뜸 */
+ setTimeout(tick,1500);setInterval(tick,5000);
+ try{if(new URLSearchParams(location.search).get('m')==='chat')setTimeout(open,1800);}catch(e){}
 }catch(e){}})();
 </script>
 </body>
