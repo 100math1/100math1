@@ -70,7 +70,7 @@
 
  /* ================= 학생 ================= */
  var ORIG_L=null;
- function nowCard(){var o=document.getElementById('out'),CTX=V().CTX;if(!o||!CTX)return;var box=o.querySelector('[data-fill]')||o;if(box.querySelector('.ah-now'))return;
+ function nowCard(){if(window.__BZSTU)return;/* 12-23: 학생 앱은 app_stu.js(아래 탭) 가 맡음 */var o=document.getElementById('out'),CTX=V().CTX;if(!o||!CTX)return;var box=o.querySelector('[data-fill]')||o;if(box.querySelector('.ah-now'))return;
   var m=CTX.mine||{},arr=m.arr&&(m.arr.at||m.arr===true),left=!!m.at_end,a;
   if(!arr)a=['arr','🏫','학원 도착했어요 — 눌러 주세요','누른 시간이 출결로 기록돼요'];
   else if(!left)a=['grade','✅','교재 채점하기','오늘 푼 쪽 ⭕❌ 채점'];
