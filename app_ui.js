@@ -44,7 +44,10 @@
  function apply(){var f=pick(FONTS,P.font||'jua'),t=pick(THEMES,P.theme||'base'),z=+(P.size||1)||1,r=document.documentElement.style;
   if(f.url&&!document.querySelector('link[data-bzf="'+f.k+'"]')){var l=document.createElement('link');l.rel='stylesheet';l.href=f.url;l.setAttribute('data-bzf',f.k);document.head.appendChild(l);}
   r.setProperty('--bzN',(P.theme&&P.theme!=='base')?t.color:(NV||t.color));r.setProperty('--bzA',(P.theme&&P.theme!=='base')?t.accent:(AC||t.accent));r.setProperty('--bzB',(P.theme&&P.theme!=='base')?(t.blue||t.color):(B.blue||t.blue||NV));
-  r.setProperty('--bzF',f.css||FN);r.setProperty('--bzZ',String(z));r.setProperty('--bzOK',OK);}
+  r.setProperty('--bzF',f.css||FN);r.setProperty('--bzZ',String(z));r.setProperty('--bzOK',OK);
+  /* 12-23: 학생 기존 화면에도 — 고른 것만 덮음(기본 그대로면 아무것도 안 바꿈) */
+  var X=document.getElementById('bzOld');if(!X){X=document.createElement('style');X.id='bzOld';document.head.appendChild(X);}
+  X.textContent=(P.font&&P.font!=='jua'?'body,body button,body input,body textarea,body select{font-family:var(--bzF)!important}':'')+(P.theme&&P.theme!=='base'?':root{--navy:var(--bzN)!important;--yel:var(--bzA)!important}':'')+(z!==1?'#out{zoom:'+z+'}':'');}
  function setPref(k,v){P[k]=v;try{localStorage.setItem(PK,JSON.stringify(P));}catch(e){}apply();}
  apply();
  /* 설정 화면 — onBack: 돌아갈 곳 */

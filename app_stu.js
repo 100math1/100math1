@@ -7,10 +7,14 @@
 (function(){try{
  if(!window.BZAPP||!window.BZUI)return;
  var U=window.BZUI,C=U.cfg,B=C.brand||{},E=U.esc,hm=U.hm,md=U.md,toast=U.toast,NV=B.color||'#1e3a5f',AC=B.accent||'#f2b21b',BL=B.blue||'#2f5a8f',FN=B.font||'sans-serif';
- var ANI=['🐶','🐱','🐰','🐻','🐼','🐨','🦊','🐯','🦁','🐮','🐷','🐸','🐵','🐹','🐭','🐧','🐤','🦄','🐺','🐴'];
- var COL=['#FFD6E0','#CDE7FF','#C8F0DC','#FFF1B8','#E3D7FF','#FFE0C2','#D4F4F7','#F0E6D8'];
- function hs(s){var h=2166136261;s=String(s);for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)>>>0;}return h;}
  var H=function(){return window.__BZH;},V=function(){var h=H();return h?h.g():{};};
+ /* ===== 스위치 꺼짐(기본) = 기존 학생 화면 그대로(주아체 고정) + 앱에서만 💬 쌤 대화(오른쪽 아래, 기존) · 🔔 알림 켜기(기존 pushBar, 홈 화면 앱일 때) ===== */
+ if(!(C.features&&C.features.studentTabs)){
+  window.__BZSTU={off:true};/* app_home.js 의 학생 「지금 할 것」 카드도 안 띄움 */
+  var on=function(){var v=V();return !!(v.CODE&&!(v.PCUR&&!v.CODE));};
+  var tick=function(){if(!on())return;var f=document.getElementById('chFab');if(f&&f.style.display!=='block')f.style.display='block';};
+  setTimeout(tick,1600);setInterval(tick,4000);
+  return;}
  var rpc=function(n,a){return H().prpc(n,a);};
  var st=document.createElement('style');
  st.textContent='.as{display:flex;flex-direction:column;flex:none}'+
@@ -57,7 +61,6 @@
   '.as-sk{height:120px;border-radius:22px;margin:0 0 12px;background:linear-gradient(90deg,#eef1f6 0,#f7f8fb 50%,#eef1f6 100%);background-size:400px 100%;animation:asSk 1.2s infinite linear}'+
   '.as-hc{padding:14px 16px;margin-bottom:12px}.as-hc .hi{font-size:22px;margin-top:2px}'+'.as-hc .att{margin-top:10px;background:rgba(255,255,255,.13);border-radius:14px;padding:8px 12px;font-size:15.5px}.as-hc .att b{font-weight:400}.as-hc .as-bar{margin-top:12px;height:8px}'+'.as-in{position:relative;display:flex;flex-direction:column;align-items:center;width:100%;border:0;border-radius:26px;padding:22px 14px 18px;margin:0 0 14px;background:var(--bzN);color:#fff;font-family:var(--bzF);box-shadow:0 8px 24px rgba(30,58,95,.28)}'+'.as-in .i{font-size:40px;width:76px;height:76px;line-height:76px;border-radius:50%;background:var(--bzA);margin-bottom:8px;animation:asPulse 2.2s infinite}.as-in b{font-size:30px;font-weight:400;letter-spacing:2px}.as-in small{font-size:14px;opacity:.8;margin-top:6px}'+'.as-in.done{background:#1f9d55}.as-in .ck{font-size:40px;width:76px;height:76px;line-height:76px;border-radius:50%;background:#fff;color:#1f9d55;margin-bottom:8px;animation:asChk .4s ease both}'+'.as-one .as-now{padding:16px}.as-one .as-fin{padding:18px}'+'.as-chips{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 14px}.as-chips button{border:2px solid transparent;background:#fff;border-radius:18px;padding:10px 4px 9px;font-family:var(--bzF);font-size:14.5px;color:#1c2033;box-shadow:0 2px 8px rgba(30,58,95,.06);display:flex;flex-direction:column;align-items:center;gap:3px}'+'.as-chips .i{font-size:22px;width:38px;height:38px;line-height:38px;border-radius:50%;background:#f2f5fb}.as-chips .ok{color:#1f7a45}.as-chips .ok .i{background:#1f9d55;color:#fff;font-size:18px}.as-chips .cur{border-color:var(--bzA)}.as-chips .cur .i{background:var(--bzA)}'+'.as-legacy{display:block;width:100%;border:0;background:none;color:#9aa3b5;font-family:var(--bzF);font-size:14px;padding:6px 0 14px;text-decoration:underline}';
  document.head.appendChild(st);
- function ani(){var c=V().CODE||'';return {e:ANI[hs(c)%ANI.length],c:COL[hs(c+'c')%COL.length]};}
  function mine(){var X=V().CTX;if(!X)return {};X.mine=X.mine||{};return X.mine;}
  function save(data,ok,btn){var h=H();if(!h)return;if(btn)btn.disabled=true;var d=Object.assign({},data);var dev=null;try{dev=h.LS('bzs_dev');}catch(e){}if(dev)d.dev=dev;
   rpc('stu_submit',{p_code:V().CODE,p_data:d}).then(function(r){if(btn)btn.disabled=false;if(r.error||r.data!==true){toast('저장이 안 됐어요 — 다시 눌러 주세요');return;}var m=mine();Object.keys(data).forEach(function(k){if(data[k]===null)delete m[k];else m[k]=data[k];});ok&&ok();},function(){if(btn)btn.disabled=false;toast('인터넷이 안 돼요 — 다시 눌러 주세요');});}
@@ -87,11 +90,8 @@
   return '<div class="as-hero"><div class="br">'+E(br)+'</div><div class="hi">'+(nm?nm+', ':'')+(V().CTX&&mine().at_end?'오늘도 수고했어요 🌙':arrived()?'오늘도 화이팅! 💪':'어서 와요! 👋')+'</div><div class="dt">'+(d.getMonth()+1)+'월 '+d.getDate()+'일 '+wd+'요일'+(X.class_name?' · '+E(X.class_name):'')+'</div>'+
    '<div class="as-bar"><i style="width:'+pct+'%"></i></div><div class="pg"><span>오늘 할 것</span><span>'+S.n+' / '+STEPS.length+'</span></div></div>';}
  /* ---------- 아이콘 등원 ---------- */
- var LATE=(C.features&&C.features.lateChips)||[0,5,10,15,20];
  function tapArr(btn){var a={late:0,at:new Date().toISOString(),src:'app'};save({arr:a},function(){if(btn){btn.classList.add('done');btn.innerHTML='<span class="ck">✓</span><b>'+hm(a.at)+' 출석 완료</b>';}
    toast('🏫 '+hm(a.at)+' 출석! 부모님께 알림이 가요');setTimeout(today,1100);},btn);}
- function lateRow(){var m=mine(),cur=+((m.arr&&m.arr.late)||0);return '<div class="as-late">'+LATE.map(function(x){return '<button data-late="'+x+'" class="'+(cur===x?'on':'')+'">'+(x?x+(x>=20?'분+':'분'):'정시')+'</button>';}).join('')+'</div>';}
- function bindLate(root){root.querySelectorAll('[data-late]').forEach(function(b){b.onclick=function(){var m=mine();if(!m.arr)return;var a=Object.assign({},m.arr,{late:+b.getAttribute('data-late')});save({arr:a},function(){toast(a.late?a.late+'분 늦음으로 고쳤어요':'정시 도착으로 고쳤어요');root.querySelectorAll('[data-late]').forEach(function(x){x.classList.toggle('on',x===b);});});};});}
  function bind(root){root.querySelectorAll('[data-as]').forEach(function(b){b.onclick=function(){var g=b.getAttribute('data-as');if(g==='flow')return flow();if(g==='arr'&&!arrived())return tapArr(b);if(g==='legacy')return legacy();go(g);};});}
  /* ---------- 탭: 오늘 ---------- */
  function today(){var o=out();if(!o)return;TAB='today';U.setTab('today');leave();top('🏠 오늘');var m=mine(),S=status(),X=V().CTX||{},d=new Date(),wd='일월화수목금토'[d.getDay()],pct=Math.round(S.n/STEPS.length*100),br=brName();

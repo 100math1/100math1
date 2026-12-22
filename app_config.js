@@ -42,6 +42,7 @@ window.BZCFG = window.BZCFG || {
     'fd4bf40d-989c-4291-9af4-67324405cfac': { name: '가경백수학', short: '가경점', phone: '043-233-7897', address: '충북 청주시 흥덕구 서현북로48 3층' }
   },
   features: {
+    studentTabs: false,         // 12-23 형 「기존 거가 훨씬 나아 · 동선만 하나 더」 → 학생 새 첫 화면·탭은 꺼 둠(코드는 남김). 앱에선 기존 화면 + 💬·🔔 만(형 04:04 「학생 글씨체·색 설정 필요 없어 · 주아 고정」)
     groupChat: false,           // 반 단톡방(준비 중 — 자리만 있음)
     lateChips: [0, 5, 10, 15, 20]
   }
