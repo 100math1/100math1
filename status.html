@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="백수학 상황판"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="theme-color" content="#1e3a5f">
+<title>백수학 상황판</title>
+<!-- 상황판 v0.1 (12-22 본부): 형 「매번 확인 안 해도 이미 잘 돌고 있는 게 뭐가 어디가 드러나게 · 매번 물어보는 것도 번거롭네」
+     본체 서버연결이 10분마다 sys_status 에 씀(스크립트/자동화/상태판_v1.py) → 여기서 1분마다 새로 봄. 원장 계정 로그인(데일리와 같은 계정)만 보임. 고치기는 멈춤 자동복구 예약이 함 -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;background:#f4f6fb;color:#1c2033}
+header{background:#1e3a5f;color:#fff;padding:calc(12px + env(safe-area-inset-top)) 16px 12px;display:flex;align-items:center;gap:10px}
+header b{font-size:19px;flex:1}header small{opacity:.8}
+main{max-width:760px;margin:0 auto;padding:12px}
+.big{border-radius:16px;padding:16px;margin-bottom:12px;color:#fff;font-size:18px;font-weight:800}
+.big small{display:block;font-weight:400;font-size:13.5px;opacity:.9;margin-top:4px}
+.ok{background:#1e7e45}.warn{background:#c77c02}.bad{background:#c0392b}
+.card{background:#fff;border-radius:14px;padding:12px 14px;margin:8px 0;box-shadow:0 1px 3px rgba(0,0,0,.06);display:flex;gap:10px;align-items:flex-start}
+.dot{width:12px;height:12px;border-radius:6px;margin-top:5px;flex:none}
+.d좋음{background:#22a55a}.d주의{background:#f0a500}.d멈춤{background:#e5484d}.d쉼{background:#b5bac6}
+.n{font-weight:800;font-size:15.5px}.l{font-size:13.5px;color:#4b5263;margin-top:2px;word-break:break-all}
+h3{font-size:15px;margin:18px 4px 6px;color:#1e3a5f}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:12px;overflow:hidden;font-size:14px}
+td,th{padding:8px 10px;border-bottom:1px solid #eef0f5;text-align:left}th{background:#eef3fb}
+.w{font-size:13.5px;background:#fff;border-radius:10px;padding:8px 12px;margin:5px 0}.w b{color:#1e3a5f}
+#login{max-width:360px;margin:60px auto;background:#fff;padding:24px;border-radius:14px}
+#login input{width:100%;font-size:16px;padding:10px;margin:6px 0;border:1px solid #cfd5e2;border-radius:10px}
+#login button{width:100%;font-size:16px;padding:12px;margin-top:8px;background:#1e3a5f;color:#fff;border:0;border-radius:10px;font-weight:800}
+</style>
+</head>
+<body>
+<header><b>📡 백수학 상황판</b><small id="when"></small></header>
+<div id="login" style="display:none"><div style="font-weight:800;font-size:18px">원장 로그인</div><div style="font-size:13px;color:#6b7280">데일리와 같은 계정 · 한 번만 하면 이 폰에 남아요</div>
+<input id="em" type="email" placeholder="이메일" autocomplete="username"><input id="pw" type="password" placeholder="비밀번호" autocomplete="current-password"><button id="go">들어가기</button><div id="msg" style="color:#c0392b;font-size:13px;margin-top:8px"></div></div>
+<main id="main" style="display:none"></main>
+<script>
+var SB=supabase.createClient('https://abjhmwvnnrnhlobxabat.supabase.co','sb_publishable_w0dHCw-JObpIn6U_Sjbjlg_OQcMdUAr');
+var $=function(i){return document.getElementById(i)};
+var esc=function(t){return String(t==null?'':t).replace(/[&<>]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})};
+var 이름={E61:'초6-1',E62:'초6-2',M21:'중2-1',M22:'중2-2',M31:'중3-1',M32:'중3-2',GS1:'공통수학1',GS2:'공통수학2',MI1:'미적분1',HT:'확통',G2:'기하'};
+function draw(d){
+ if(!d){$('main').innerHTML='<div class="card">원장 계정으로만 볼 수 있어요</div>';return;}
+ var m=(d.status||{}).main||{},L=m.줄||[];
+ var age=m._at?Math.round((Date.now()-new Date(m._at))/60000):999;
+ var bad=L.filter(function(x){return x.단계==='멈춤'}),warn=L.filter(function(x){return x.단계==='주의'});
+ var h='';
+ if(age>30)h+='<div class="big bad">⚠ 상황판이 '+age+'분째 안 바뀜<small>본체 맥이 꺼졌거나 서버 넘기기가 멈춘 거예요</small></div>';
+ else if(bad.length)h+='<div class="big bad">🔴 멈춘 것 '+bad.length+'개<small>'+bad.map(function(x){return esc(x.이름)}).join(' · ')+' — 자동복구가 매시간 52분에 고치러 가요</small></div>';
+ else if(warn.length)h+='<div class="big warn">🟡 대체로 잘 돎 · 볼 것 '+warn.length+'개<small>'+warn.map(function(x){return esc(x.이름)}).join(' · ')+'</small></div>';
+ else h+='<div class="big ok">🟢 전부 잘 돌고 있어요<small>형이 따로 안 봐도 돼요</small></div>';
+ h+='<h3>지금 돌고 있는 것</h3>'+L.map(function(x){return '<div class="card"><div class="dot d'+esc(x.단계)+'"></div><div><div class="n">'+esc(x.이름)+'</div><div class="l">'+esc(x.한줄)+'</div></div></div>'}).join('');
+ var p=d.push||{};h+='<h3>학생·학부모 앱</h3><div class="card"><div class="dot d좋음"></div><div><div class="n">앱 알림</div><div class="l">알림 켠 폰 '+(p.subs||0)+'대 · 최근 24시간 보낸 알림 '+(p.sent24||0)+'개 · 답 안 한 대화 '+(d.chat||0)+'개</div></div></div>';
+ var b=d.bank||{},ks=Object.keys(b).sort();
+ h+='<h3>문제은행 (변형 문제)</h3><table><tr><th>학기</th><th>만든 것</th><th>켜짐(쓸 수 있음)</th></tr>'+ks.map(function(k){return '<tr><td>'+esc(이름[k]||k)+'</td><td>'+(b[k].n||0).toLocaleString()+'</td><td>'+(b[k].act||0).toLocaleString()+'</td></tr>'}).join('')+'</table>';
+ var w=d.work||[];h+='<h3>할 일 장부 (열린 것 '+w.length+')</h3>'+w.slice(0,15).map(function(x){return '<div class="w"><b>'+esc(x.p)+'</b> · '+esc(x.s)+' · '+esc(String(x.t).slice(0,80))+'</div>'}).join('');
+ if((m.최근기록||[]).length)h+='<h3>최근 자동복구·이상 기록</h3>'+m.최근기록.slice().reverse().map(function(x){return '<div class="w">'+esc(x)+'</div>'}).join('');
+ $('main').innerHTML=h;$('when').textContent=(m.만든때||'')+' 기준';
+}
+function load(){SB.rpc('sys_status_get').then(function(r){draw(r&&r.data)});}
+function start(){$('login').style.display='none';$('main').style.display='block';load();setInterval(load,60000);}
+$('go').onclick=function(){SB.auth.signInWithPassword({email:$('em').value.trim(),password:$('pw').value}).then(function(r){if(r.error){$('msg').textContent='로그인이 안 됐어요';return;}start();});};
+SB.auth.getSession().then(function(r){if(r&&r.data&&r.data.session)start();else $('login').style.display='block';});
+</script>
+</body>
+</html>
