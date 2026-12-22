@@ -53,6 +53,8 @@ function draw(d){
  var p=d.push||{};h+='<h3>학생·학부모 앱</h3><div class="card"><div class="dot d좋음"></div><div><div class="n">앱 알림</div><div class="l">알림 켠 폰 '+(p.subs||0)+'대 · 최근 24시간 보낸 알림 '+(p.sent24||0)+'개 · 답 안 한 대화 '+(d.chat||0)+'개</div></div></div>';
  var b=d.bank||{},ks=Object.keys(b).sort();
  h+='<h3>문제은행 (변형 문제)</h3><table><tr><th>학기</th><th>만든 것</th><th>켜짐(쓸 수 있음)</th></tr>'+ks.map(function(k){return '<tr><td>'+esc(이름[k]||k)+'</td><td>'+(b[k].n||0).toLocaleString()+'</td><td>'+(b[k].act||0).toLocaleString()+'</td></tr>'}).join('')+'</table>';
+ var ex=d.exam||[],eg={};ex.forEach(function(x){(eg[x.학기]=eg[x.학기]||[]).push(x.연도+' '+x.n)});
+ h+='<h3>학교 기출 완성 (정본 = DB · 기출변환이 완성 때 넣음)</h3><table><tr><th>학기</th><th>연도별 시험지 수</th></tr>'+Object.keys(eg).map(function(k){return '<tr><td>'+esc(k)+'</td><td>'+esc(eg[k].join(' · '))+'</td></tr>'}).join('')+'</table>';
  var w=d.work||[];h+='<h3>할 일 장부 (열린 것 '+w.length+')</h3>'+w.slice(0,15).map(function(x){return '<div class="w"><b>'+esc(x.p)+'</b> · '+esc(x.s)+' · '+esc(String(x.t).slice(0,80))+'</div>'}).join('');
  if((m.최근기록||[]).length)h+='<h3>최근 자동복구·이상 기록</h3>'+m.최근기록.slice().reverse().map(function(x){return '<div class="w">'+esc(x)+'</div>'}).join('');
  $('main').innerHTML=h;$('when').textContent=(m.만든때||'')+' 기준';
