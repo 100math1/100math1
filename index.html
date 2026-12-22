@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
 <title>백수학 오늘 기록</title>
 <link rel="manifest" href="manifest.json"><meta name="theme-color" content="#1e3a5f"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="백수학"><link rel="apple-touch-icon" href="apple-touch-icon.png">
-<!-- 학생폰 v1.37 (12-22 본부): 홈 화면 앱(웹앱) — manifest·아이콘 추가 · 주소에 &app=1 이 있으면 k 를 주소에 남겨 둠(홈 화면에 추가할 때 개인 코드가 같이 저장되게). 화면·기능은 그대로 -->
+<!-- 학생폰 v1.38 (12-22 본부): 🔔 알림 켜기 막대·sw.js · 학부모 코드도 &app=1 이면 주소 유지 --> <!-- 학생폰 v1.37 (12-22 본부): 홈 화면 앱(웹앱) — manifest·아이콘 추가 · 주소에 &app=1 이 있으면 k 를 주소에 남겨 둠(홈 화면에 추가할 때 개인 코드가 같이 저장되게). 화면·기능은 그대로 -->
 <!-- 학생폰 v1.36 (12-09 비서): 퀘스트 「교재 채점」 — 지난 숙제 책이 하나여도 내 책이 여러 권이면 바로 그 책으로 안 가고 책 목록부터(숙제 책 맨 위) --> <!-- 학생폰 v1.35 (12-09 비서): 📄 시험지 오답 = 교재 오답과 같은 틀 — 시험지 제목 → 번호 줄(정답 안 보임) · ✏️ 다시 풀기(①~⑤ → 맞았는지만, 서술형 = 다 풀었어 → 쌤 확인) · ❓ 질문 · 📷 틀린 풀이 · 이유 안 고른 번호 노랑 + 칩 펼침 · DB exam_submissions.retry · stu_exam_retry / stu_exam_photo / stu_exam_retry_list --> <!-- 학생폰 v1.34 (12-09 비서): 📕 교재 오답 — 채점 때 틀린 이유 안 고른 번호 = 번호 노랑 + 줄 아래 「왜 틀렸어?」 칩 바로 펼침(stu_why_need 읽기만 · 저장은 원래 stu_wrong_why) --> <!-- 학생폰 v1.33 (12-09 비서): 📕 교재 오답 줄 = ○ ✕ ❓ 📷 네 칸(📷 = 틀린 풀이 사진 바로 올림) · v1.31·v1.32의 채점 화면 📷(틀린 이유 상자·저장 끝 화면·저장된 오답 줄)는 뺌(형 「항 더 늘리지 말고」) --> <!-- 학생폰 v1.29z5 (11-29 비서): 채우기 = 화면 다 그려진 뒤 한 번 더(0.15초·0.6초) -->
 <!-- 학생폰 v1.29z37 (11-29 비서): 순위표 = 위(탭·시즌 띠) · 가운데 순위 박스가 남는 높이 꽉(줄 균등) · 아래 「나」 박스 · 안내 글 뺌 · 스크롤 없음 -->
 <!-- 학생폰 v1.29z36 (11-29 비서): 순위표 시즌 띠 두 줄(🍁 2학기 시즌 (8/21~12/23) / 24일 남음) -->
@@ -414,7 +414,7 @@ html.fx #out{bottom:58px!important;padding-bottom:12px!important}/* v1.11 원장
   /* v0.14 학부모: 학생 코드와 따로(학부모가 아이 기록을 대신 못 쓰게). ?p=코드 로 들어오면 이 폰에 기억, 형제는 여러 개 */
   var PQ=['parent','preg','pnote','pstat','pask'],PCODES=[],PCUR='',PCTX=null,PTAB='';
   try{PCODES=JSON.parse(LS('bzp_codes')||'[]')||[];}catch(e){PCODES=[];}
-  (function(){var pp=q.get('p');if(pp){pp=pp.trim();if(PCODES.map(function(x){return x.c;}).indexOf(pp)<0)PCODES.push({c:pp,n:''});LS('bzp_codes',JSON.stringify(PCODES));LS('bzp_cur',pp);if(!QM)QM='pask';try{history.replaceState(null,'',location.pathname+'?m='+QM);}catch(e){}}})();
+  (function(){var pp=q.get('p');if(pp){pp=pp.trim();if(PCODES.map(function(x){return x.c;}).indexOf(pp)<0)PCODES.push({c:pp,n:''});LS('bzp_codes',JSON.stringify(PCODES));LS('bzp_cur',pp);if(!QM)QM='pask';if(q.get('app')!=='1')try{history.replaceState(null,'',location.pathname+'?m='+QM);}catch(e){}}})();
   PCUR=LS('bzp_cur')||(PCODES[0]&&PCODES[0].c)||'';
   var PSV=[/* v0.79 원장 11-14 02:0x~02:4x 음성으로 문항별 확정 — [키, 질문, 보기, 여러 개?, 묶음] · 순서 = 쉬운 것 → 깊은 것 · 누가(엄마·아빠) 답해도 바로 답할 수 있는 것만 */
     ['home','집에서 공부하는 모습은 어떤가요?',['스스로 해요','학원 숙제만 해요','시키면 해요','같이 앉아 있어야 해요','거의 안 해요'],0],
@@ -2748,5 +2748,41 @@ html.fx #out{bottom:58px!important;padding-bottom:12px!important}/* v1.11 원장
   new MutationObserver(function(){var w=W();if(w){if(!w.__m){w.__m=1;['touchstart','touchmove','touchend','pointerdown','pointerup'].forEach(function(ev){w.addEventListener(ev,function(e){e.stopPropagation();});});var i=IDX[key()]||0;if(i){w.style.scrollBehavior='auto';w.scrollLeft=i*w.clientWidth;}on(i);}mark();}}).observe(document.documentElement,{childList:true,subtree:true});
 })();</script>
 <style>.pgW::-webkit-scrollbar{display:none}</style>
+
+<!-- 학생폰 v1.38 (12-22 본부): 🔔 앱 알림 켜기 — 홈 화면 앱(standalone)으로 열었을 때만 아래 막대 · 학부모 코드 있으면 학부모 알림(출결 자동), 없으면 학생 알림 · 구독 = rpc push_subscribe · 보내기 = Supabase push-send -->
+<div id="pushBar" style="display:none;position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:9999;background:#1e3a5f;color:#fff;border-radius:14px;padding:12px 14px;box-shadow:0 6px 20px rgba(0,0,0,.25);font-size:15px;line-height:1.45">
+ <div style="display:flex;align-items:center;gap:10px"><div style="flex:1"><b>🔔 알림 켜기</b><br><span style="font-size:13px;opacity:.85" id="pushTxt">등원·하원·공지를 앱 알림으로 받아요</span></div>
+ <button id="pushOn" style="background:#ffd166;color:#1e3a5f;border:0;border-radius:10px;padding:10px 14px;font-weight:800;font-size:15px">켜기</button>
+ <button id="pushX" style="background:transparent;color:#fff;border:0;font-size:20px;padding:4px 6px">✕</button></div></div>
+<script>
+(function(){try{
+ var SA=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true;
+ if(!('serviceWorker' in navigator))return;
+ navigator.serviceWorker.register('sw.js').catch(function(){});
+ if(!SA||!('PushManager' in window)||!('Notification' in window))return;
+ var g=function(k){try{return localStorage.getItem(k)}catch(e){return null}};
+ var role=function(){var p=g('bzp_cur');return p?['parent',p]:(g('bzs_code')?['student',g('bzs_code')]:null)};
+ var b64=function(s){s=s.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';var r=atob(s),a=new Uint8Array(r.length);for(var i=0;i<r.length;i++)a[i]=r.charCodeAt(i);return a};
+ var bar=document.getElementById('pushBar'),txt=document.getElementById('pushTxt');
+ var show=function(){if(Notification.permission==='denied'){return;}if(g('bz_push_ok')===(role()||[])[1]&&Notification.permission==='granted')return;if(g('bz_push_x')===new Date().toDateString())return;if(!role())return;bar.style.display='block';};
+ setTimeout(show,2500);
+ document.getElementById('pushX').onclick=function(){bar.style.display='none';try{localStorage.setItem('bz_push_x',new Date().toDateString())}catch(e){}};
+ document.getElementById('pushOn').onclick=function(){
+  var r=role();if(!r||!window.SB){txt.textContent='먼저 로그인(코드) 해 줘';return;}
+  txt.textContent='켜는 중…';
+  Notification.requestPermission().then(function(pm){
+   if(pm!=='granted'){txt.textContent='알림이 꺼져 있어요 — 폰 설정에서 백수학 알림을 허용해 주세요';return;}
+   return SB.rpc('push_pubkey').then(function(k){
+    return navigator.serviceWorker.ready.then(function(reg){return reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64(k.data)});});
+   }).then(function(sub){
+    return SB.rpc('push_subscribe',{p_role:r[0],p_code:r[1],p_sub:JSON.parse(JSON.stringify(sub)),p_ua:navigator.userAgent});
+   }).then(function(res){
+    if(res&&res.data===true){try{localStorage.setItem('bz_push_ok',r[1])}catch(e){}txt.textContent='✅ 알림 켜졌어요';setTimeout(function(){bar.style.display='none'},1500);}
+    else txt.textContent='저장이 안 됐어요 — 잠시 뒤 다시 눌러 주세요';
+   });
+  }).catch(function(e){txt.textContent='안 됐어요: '+String(e&&e.message||e).slice(0,60);});
+ };
+}catch(e){}})();
+</script>
 </body>
 </html>
