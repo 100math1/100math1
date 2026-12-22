@@ -2761,14 +2761,14 @@ html.fx #out{bottom:58px!important;padding-bottom:12px!important}/* v1.11 원장
  navigator.serviceWorker.register('sw.js').catch(function(){});
  if(!SA||!('PushManager' in window)||!('Notification' in window))return;
  var g=function(k){try{return localStorage.getItem(k)}catch(e){return null}};
- var role=function(){var p=g('bzp_cur');return p?['parent',p]:(g('bzs_code')?['student',g('bzs_code')]:null)};
+ var role=function(){var u=new URLSearchParams(location.search),up=u.get('p'),uk=u.get('k');if(up)return ['parent',up];var p=g('bzp_cur');if(p)return ['parent',p];if(uk)return ['student',uk];return g('bzs_code')?['student',g('bzs_code')]:null};/* 12-23: 주소의 p·k 도 봄(아이폰 홈 화면 앱은 저장소가 사파리와 따로라 처음엔 비어 있을 수 있음) */
  var b64=function(s){s=s.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';var r=atob(s),a=new Uint8Array(r.length);for(var i=0;i<r.length;i++)a[i]=r.charCodeAt(i);return a};
  var bar=document.getElementById('pushBar'),txt=document.getElementById('pushTxt');
  var show=function(){if(Notification.permission==='denied'){return;}if(g('bz_push_ok')===(role()||[])[1]&&Notification.permission==='granted')return;if(g('bz_push_x')===new Date().toDateString())return;if(!role())return;bar.style.display='block';};
  setTimeout(show,2500);
  document.getElementById('pushX').onclick=function(){bar.style.display='none';try{localStorage.setItem('bz_push_x',new Date().toDateString())}catch(e){}};
  document.getElementById('pushOn').onclick=function(){
-  var r=role();if(!r||!window.SB){txt.textContent='먼저 로그인(코드) 해 줘';return;}
+  var r=role();if(!r||!window.SB){txt.textContent='먼저 학생·학부모 코드로 들어와 주세요';return;}
   txt.textContent='켜는 중…';
   Notification.requestPermission().then(function(pm){
    if(pm!=='granted'){txt.textContent='알림이 꺼져 있어요 — 폰 설정에서 백수학 알림을 허용해 주세요';return;}
@@ -2809,7 +2809,7 @@ html.fx #out{bottom:58px!important;padding-bottom:12px!important}/* v1.11 원장
 <script>
 (function(){try{
  var g=function(k){try{return localStorage.getItem(k)}catch(e){return null}};
- var who=function(){var p=g('bzp_cur');return p?['parent',p]:(g('bzs_code')?['student',g('bzs_code')]:null)};
+ var who=function(){var u=new URLSearchParams(location.search),up=u.get('p'),uk=u.get('k');if(up)return ['parent',up];var p=g('bzp_cur');if(p)return ['parent',p];if(uk)return ['student',uk];return g('bzs_code')?['student',g('bzs_code')]:null};
  var fab=document.getElementById('chFab'),box=document.getElementById('chBox'),lst=document.getElementById('chList'),inp=document.getElementById('chIn'),nw=document.getElementById('chNew');
  var esc=function(t){return String(t==null?'':t).replace(/[&<>]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})};
  var tm=function(t){try{var d=new Date(t);return (d.getMonth()+1)+'/'+d.getDate()+' '+('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2)}catch(e){return ''}};
