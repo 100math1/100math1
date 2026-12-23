@@ -153,7 +153,7 @@
    BK.forEach(function(x){var p=old[x.book];x.pct=(p&&!p.nohw&&p.pct!=null)?p.pct:null;x.nohw=!!(p&&p.nohw);});
    var TM=(m.study_min!=null)?+m.study_min:null,TMS=[[30,'30분'],[60,'1시간'],[90,'1시간 반'],[120,'2시간'],[150,'2시간+']];
    var inT=function(x,g){return g==='t0'?(x.g!=='ex'&&x.g!=='t1'):x.g===g;},TB=[['ex','시험대비'],['t0','진도1'],['t1','진도2']],cur=(BK.filter(function(x){return x.pct==null&&!x.nohw;})[0]||BK[0]||{g:'t0'}).g;if(cur!=='ex'&&cur!=='t1')cur='t0';if(cur==='ex'&&!exOn())cur='t0';
-   try{var t=document.getElementById('hTtl');if(t)t.textContent='📌 숙제';var hb=document.getElementById('hBack');if(hb){hb.style.display='inline-block';hb.textContent='🏠 홈';hb.onclick=function(){bye();};}}catch(e){}
+   try{var t=document.getElementById('hTtl');if(t)t.textContent='📌 숙제 얼마나 했어요?';var hb=document.getElementById('hBack');if(hb){hb.style.display='inline-block';hb.textContent='🏠 홈';hb.onclick=function(){bye();};}}catch(e){}
    /* 형 12-23 04:59 「저장 버튼들 다 빼고 실시간으로」 — 누르고 1.5초 뒤 저장(stu_submit = 오늘 기록 한 줄 덮어쓰기 · 학부모 알림 줄도 같은 줄을 고쳐 씀 → 여러 번 불려도 안 쌓임) · ← 뒤로·앱 숨길 때 한 번 더 · 실패 = 자동 다시 */
    var AT=null,AB=0,AD=0,ST2=function(t){var e=document.getElementById('hwSt');if(e)e.textContent=t||'';};
    var auto=function(){AD=1;clearTimeout(AT);ST2('저장 중…');AT=setTimeout(function(){save();},1500);};
@@ -166,7 +166,7 @@
      AD=0;AB=1;var d2=Object.assign({},dd);try{var dv=H().LS('bzs_dev');if(dv)d2.dev=dv;}catch(e){}
      R('stu_submit',{p_code:V().CODE,p_data:d2}).then(function(r){AB=0;if(r.error||r.data!==true)throw 0;Object.keys(dd).forEach(function(k){m[k]=dd[k];});if(ST.miss)ST.miss=null;ST2(AD?'저장 중…':'저장됨 ✓');if(AD)save();},function(){return Promise.reject();}).catch(function(){AB=0;AD=1;n=(n||0)+1;ST2('저장 안 됨 — 다시 하는 중');if(n<=8)AT=setTimeout(function(){save(n);},Math.min(30000,2000*n));});};
    var draw=function(){var L=BK.filter(function(x){return inT(x,cur);}).slice(0,3);
-    o.innerHTML='<div class="sh" id="shHw2" style="min-height:0;background:transparent"><div class="card"><div class="row" style="margin:0"><div class="big">📌 숙제 얼마나 했어요?</div></div></div>'+
+    o.innerHTML='<div class="sh" id="shHw2" style="min-height:0;background:transparent">'+
      '<div class="sh-sh" style="border-radius:16px;animation:none;max-width:none;padding:14px;margin:0 0 12px"><div class="sh-tb">'+TB.map(function(t){var off=t[0]==='ex'&&!exOn();return '<button data-t="'+t[0]+'"'+(cur===t[0]?' class="on"':'')+(off?' disabled':'')+'>'+t[1]+(off?'<small style="font-size:11px"> (시험 기간)</small>':'')+'</button>';}).join('')+'</div>'+
      (L.length?L.map(function(x){var i=BK.indexOf(x);return '<div class="sh-b"><span>'+E(x.book)+' <small>'+E(x.range)+'</small></span><div>'+[0,25,50,75,100].map(function(p){return '<button data-i="'+i+'" data-p="'+p+'"'+(!x.nohw&&x.pct===p?' class="on"':'')+'>'+p+'%</button>';}).join('')+'</div></div>';}).join(''):'<div class="sh-e">이 탭엔 숙제가 없어요</div>')+'</div>'+
      '<div class="sh-sh" style="border-radius:16px;animation:none;max-width:none;padding:14px;margin:0 0 12px"><div class="sh-b"><span>숙제하는 데 얼마나 걸렸어요?</span><div>'+TMS.map(function(t){return '<button data-tm="'+t[0]+'"'+(TM===t[0]?' class="on"':'')+' style="font-size:13.5px;padding:0 2px">'+t[1]+'</button>';}).join('')+'</div></div></div>'+
