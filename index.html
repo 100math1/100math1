@@ -101,6 +101,8 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&display=swap">
 <style>
+/* 12-24 비서 형 「줄바꿈이 낱말 중간에서 끊김(쌤/들만, 나한/테) — 문단 단위로」 → 한글은 낱말째 넘김 */html,body{word-break:keep-all;overflow-wrap:break-word}
+
 :root{--navy:#1c2163;--yel:#f2b21b;--line:#d6dbe4;--bg:#f4f6fa;--mut:#6b7585;--ok:#1e7e45}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{margin:0;font-family:'Jua','Apple SD Gothic Neo',sans-serif;background:var(--bg);color:#1d2430;font-size:17px;user-select:none;-webkit-user-select:none}
@@ -2433,9 +2435,9 @@ html.fx #out{bottom:58px!important;padding-bottom:12px!important}/* v1.11 원장
         if(bad){toast('빨간 칸 확인 — 점수·평균 0~100, 등급 1~9 (평균·등급만 쓰면 점수도 같이)');return;}if(!R.length){toast('바뀐 게 없어');survey();return;}
         b.disabled=true;b.textContent='저장 중…';SB.rpc('stu_scores_set',{p_code:CODE,p_rows:R}).then(function(r){if(r.error||r.data<0){b.disabled=false;b.textContent='저장 ✅';toast('저장이 안 됐어 — 다시 눌러 줘');return;}toast('📊 저장했어 ('+r.data+'개)');survey();});};});}
   function survey(){hmT('📝 나 소개');navTo(function(){gGo('today');});svPick();var last='',i=0,first=!CTX.survey_last;
-    var h='<div class="card"><div class="big">📝 '+esc(CTX.name)+' — 나를 소개해 줘</div><div class="hint" style="margin-top:6px">'+(first?'처음 한 번만! 3~5분 · ':svDue()?'새 학기야(지난번 '+esc(String(CTX.survey_last).slice(0,10))+') — 요즘 나로 다시 해 줘 · ':'지난번 '+esc(String(CTX.survey_last).slice(0,10))+'에 했어 — 바뀐 게 있으면 다시 · ')+'정답 없어, 솔직하게 · 쌤들이 나한테 꼭 맞게 가르치려고 물어보는 거야</div>'+'<button class="back" style="margin-top:10px" id="svBack">'+(first?'설문은 나중에 → 홈으로':'🏠 홈으로')+'</button></div>';
+    var h='<div class="card"><div class="big">📝 '+esc(CTX.name)+' — 나를 소개해 줘</div><div class="hint" style="margin-top:6px">'+(first?'처음 한 번만! 3~5분':svDue()?'새 학기야(지난번 '+esc(String(CTX.survey_last).slice(0,10))+') — 요즘 나로 다시 해 줘':'지난번 '+esc(String(CTX.survey_last).slice(0,10))+'에 했어 — 바뀐 게 있으면 다시')+'<br>정답 없어, 솔직하게<br>쌤들이 나한테 꼭 맞게 가르치려고 물어보는 거야</div>'+'<button class="back" style="margin-top:10px" id="svBack">'+(first?'설문은 나중에 → 홈으로':'🏠 홈으로')+'</button></div>';
     /* v0.41 원장 11-10 05:44~05:46 「지난번 시험 점수 기입」·「지금까지 본 모든 시험 점수 다 기록하게」·「어딘가 작게」·「내 소개 쪽에 포함」 → 작은 칸 → 📊 지난 학교 시험 점수 화면(성적 탭 자동 반영) */
-    h+='<div class="card" style="padding:10px 14px;display:flex;align-items:center;gap:8px;flex-wrap:wrap"><span style="font-size:15px">📊 <b>지금까지 본 학교 수학 시험 점수</b> <span class="hint">아는 것만 · 쌤들만 봐</span></span><button class="back" id="scOpen" style="margin-left:auto">적기 ✏️</button></div>';
+    h+='<div class="card" style="padding:10px 14px;display:flex;align-items:center;gap:8px;flex-wrap:wrap"><span style="font-size:15px;flex:1 1 0;min-width:0">📊 <b>지금까지 본 학교 수학 시험 점수</b><span class="hint" style="display:block;margin-top:2px">아는 것만 · 쌤들만 봐</span></span><button class="back" id="scOpen" style="margin-left:auto">적기 ✏️</button></div>';
     BZ_SURVEY.forEach(function(q){i++;if(q.sec!==last){h+='<div style="margin:16px 4px 6px;font-weight:800;color:#fff;background:var(--navy);display:inline-block;padding:3px 12px;border-radius:8px;font-size:14px">'+esc(q.sec)+'</div>';last=q.sec;}
       h+='<div class="card"><h2 style="font-size:17px">'+i+'. '+esc(q.q)+(q.t==='multi'?' <small>여러 개 골라도 돼</small>':'')+'</h2>';
       if(q.o){var sel=SA[q.k]||[];h+='<div class="bk">'+q.o.map(function(o){return '<button class="bkc'+(sel.indexOf(o)>-1?' on':'')+'" data-sq="'+q.k+'" data-so="'+esc(o)+'">'+esc(o)+'</button>';}).join('')+'</div>';}
