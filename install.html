@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>백수학 앱 설치 안내</title>
+<!-- 12-24 비서: 형 「학생·학부모에게 아이폰·안드로이드 따로 1·2·3·4·5단계 그림 곁들인 설치 안내」 · ?k=학생코드 또는 ?p=학부모코드 가 붙으면 내 앱 주소 복사 단추가 맨 위에 뜸 -->
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;background:#fffaf0;color:#1c2163;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;word-break:keep-all;overflow-wrap:break-word}
+.top{background:#1c2163;color:#fff;border-bottom:5px solid #f2b21b;padding:18px 18px 14px}
+.top h1{margin:0;font-size:22px}
+.top p{margin:6px 0 0;font-size:14px;color:#c9cdf0;line-height:1.5}
+.wrap{max-width:520px;margin:0 auto;padding:14px}
+.my{background:#fff;border:2px solid #f2b21b;border-radius:16px;padding:14px;margin-bottom:14px}
+.my b{display:block;font-size:16px;margin-bottom:6px}
+.my .u{font-size:13px;color:#5a6170;background:#f5f6fa;border-radius:8px;padding:8px;word-break:break-all;margin-bottom:8px}
+.btn{display:block;width:100%;border:0;border-radius:12px;padding:13px;font-size:16px;font-weight:700;background:#1c2163;color:#fff;font-family:inherit}
+.tabs{display:grid;grid-template-columns:1fr 1fr;margin-bottom:12px}
+.tabs button{border:1px solid #c9cdf0;background:#fff;color:#1c2163;padding:12px;font-size:16px;font-weight:700;font-family:inherit}
+.tabs button:first-child{border-radius:12px 0 0 12px}
+.tabs button:last-child{border-radius:0 12px 12px 0;margin-left:-1px}
+.tabs button.on{background:#1c2163;color:#fff;border-color:#1c2163;box-shadow:inset 0 -4px 0 #f2b21b}
+.step{display:flex;gap:12px;background:#fff;border-radius:16px;padding:14px;margin-bottom:10px;border:1px solid #eceef5}
+.no{flex:none;width:34px;height:34px;border-radius:50%;background:#f2b21b;color:#1c2163;font-weight:800;font-size:17px;display:flex;align-items:center;justify-content:center}
+.tx{flex:1;min-width:0}
+.tx b{display:block;font-size:16px;margin-bottom:4px;line-height:1.4}
+.tx p{margin:0;font-size:14px;color:#5a6170;line-height:1.55}
+.pic{margin-top:10px;background:#f5f6fa;border-radius:12px;padding:10px;display:flex;align-items:center;justify-content:center;gap:8px;font-size:13px;color:#1c2163}
+.key{display:inline-flex;align-items:center;justify-content:center;min-width:34px;height:30px;padding:0 8px;border-radius:8px;background:#fff;border:1.5px solid #1c2163;font-weight:700}
+.hl{background:#fff1c7;border-color:#f2b21b}
+.bar{flex:1;height:30px;border-radius:15px;background:#fff;border:1.5px solid #c9cdf0;display:flex;align-items:center;padding:0 12px;color:#8a90a2;font-size:12px}
+.ic{width:46px;height:46px;border-radius:12px;background:#1c2163;color:#f2b21b;font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center;border-bottom:4px solid #f2b21b}
+.tip{background:#eef6ff;border-radius:12px;padding:12px;font-size:14px;line-height:1.55;color:#0c447c;margin-top:4px}
+.sec{display:none}.sec.on{display:block}
+</style>
+</head>
+<body>
+<div class="top"><h1>📱 백수학 앱 설치 안내</h1><p id="who">학생·학부모 모두 같은 방법이에요<br>5단계만 따라 하면 홈 화면에 백수학 아이콘이 생겨요</p></div>
+<div class="wrap">
+ <div class="my" id="my" style="display:none"><b>① 내 앱 주소</b><div class="u" id="myU"></div><button class="btn" id="cp">주소 복사하기</button></div>
+ <div class="tabs"><button id="tI">🍎 아이폰</button><button id="tA">🤖 안드로이드</button></div>
+
+ <div class="sec" id="sI">
+  <div class="step"><div class="no">1</div><div class="tx"><b>담당 쌤이 보내 준 링크를 복사해요</b><p>카톡으로 받은 링크를 길게 누르고 「복사」를 눌러요<br>(위에 「주소 복사하기」가 보이면 그걸 눌러도 돼요)</p></div></div>
+  <div class="step"><div class="no">2</div><div class="tx"><b>사파리(Safari)를 열어요</b><p>카톡 안에서 열지 말고, 꼭 파란 나침반 모양 사파리 앱을 따로 열어요<br>크롬으로 열면 홈 화면에 추가가 안 돼요</p><div class="pic"><span class="key hl">🧭</span> 사파리</div></div></div>
+  <div class="step"><div class="no">3</div><div class="tx"><b>주소창에 붙여 넣고 들어가요</b><p>주소창을 누르고 「붙여넣기 및 이동」을 눌러요</p><div class="pic"><span class="bar">붙여넣기 및 이동</span></div></div></div>
+  <div class="step"><div class="no">4</div><div class="tx"><b>아래 공유 버튼 → 「홈 화면에 추가」</b><p>화면 아래 가운데 네모에 화살표(↑) 있는 버튼을 누르고, 목록을 조금 내려서 「홈 화면에 추가」를 눌러요</p><div class="pic"><span class="key hl">⬆︎</span> → <span class="key">＋ 홈 화면에 추가</span></div></div></div>
+  <div class="step"><div class="no">5</div><div class="tx"><b>오른쪽 위 「추가」 → 아이콘으로 열기</b><p>홈 화면에 생긴 백수학 아이콘으로 열고, 「알림 켜기」를 누른 뒤 「허용」을 눌러요<br>알림은 아이콘으로 열었을 때만 와요</p><div class="pic"><div class="ic">100</div> 백수학</div></div></div>
+  <div class="tip">💡 아이폰은 iOS 16.4 이상이어야 알림이 와요 (설정 → 일반 → 소프트웨어 업데이트)</div>
+ </div>
+
+ <div class="sec" id="sA">
+  <div class="step"><div class="no">1</div><div class="tx"><b>담당 쌤이 보내 준 링크를 복사해요</b><p>카톡으로 받은 링크를 길게 누르고 「복사」를 눌러요<br>(위에 「주소 복사하기」가 보이면 그걸 눌러도 돼요)</p></div></div>
+  <div class="step"><div class="no">2</div><div class="tx"><b>크롬(Chrome)을 열어요</b><p>카톡 안에서 열지 말고, 빨강·노랑·초록 동그라미 크롬 앱을 따로 열어요</p><div class="pic"><span class="key hl">🌐</span> 크롬</div></div></div>
+  <div class="step"><div class="no">3</div><div class="tx"><b>주소창에 붙여 넣고 들어가요</b><p>맨 위 주소창을 길게 누르고 「붙여넣기」를 한 다음 이동해요</p><div class="pic"><span class="bar">붙여넣기</span></div></div></div>
+  <div class="step"><div class="no">4</div><div class="tx"><b>오른쪽 위 점 세 개(⋮) → 「홈 화면에 추가」</b><p>폰에 따라 「앱 설치」로 보일 수도 있어요. 둘 중 보이는 걸 눌러요</p><div class="pic"><span class="key hl">⋮</span> → <span class="key">홈 화면에 추가</span></div></div></div>
+  <div class="step"><div class="no">5</div><div class="tx"><b>「추가」(또는 「설치」) → 아이콘으로 열기</b><p>홈 화면에 생긴 백수학 아이콘으로 열고, 「알림 켜기」를 누른 뒤 「허용」을 눌러요</p><div class="pic"><div class="ic">100</div> 백수학</div></div></div>
+  <div class="tip">💡 삼성 인터넷으로 열었다면 아래 메뉴(≡) → 「현재 페이지 추가」 → 「홈 화면」을 눌러도 돼요</div>
+ </div>
+</div>
+<script>
+(function(){
+ var q=new URLSearchParams(location.search),k=q.get('k'),p=q.get('p'),base=location.href.replace(/install\.html.*$/,'');
+ var u=k?base+'?k='+encodeURIComponent(k)+'&app=1':p?base+'?p='+encodeURIComponent(p)+'&app=1':'';
+ if(u){document.getElementById('my').style.display='';document.getElementById('myU').textContent=u;
+  document.getElementById('who').innerHTML=(p?'학부모님용':'학생용')+' 안내예요<br>아래 내 주소를 복사해서 5단계를 따라 해 주세요';
+  document.getElementById('cp').onclick=function(){var b=this;var done=function(){b.textContent='복사했어요 ✓';setTimeout(function(){b.textContent='주소 복사하기';},2000);};
+   if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(u).then(done,function(){prompt('길게 눌러 복사해 주세요',u);});else prompt('길게 눌러 복사해 주세요',u);};}
+ var ios=/iPhone|iPad|iPod/i.test(navigator.userAgent),pick=function(a){document.getElementById('tI').classList.toggle('on',!a);document.getElementById('tA').classList.toggle('on',a);document.getElementById('sI').classList.toggle('on',!a);document.getElementById('sA').classList.toggle('on',a);};
+ document.getElementById('tI').onclick=function(){pick(false);};document.getElementById('tA').onclick=function(){pick(true);};
+ pick(/Android/i.test(navigator.userAgent)&&!ios);
+})();
+</script>
+</body>
+</html>
