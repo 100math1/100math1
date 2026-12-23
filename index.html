@@ -1148,7 +1148,7 @@ function scAWrap(after){var o=document.getElementById('out');if(!o||!after||afte
     if(!okN&&X){var dx=Math.max(0,Math.round((new Date(X.to+'T00:00:00')-new Date(String(CTX.today||'').slice(0,10)+'T00:00:00'))/864e5));if(!isNaN(dx)){n=dx;okN=true;}}if(!okN&&!X){el.style.display='none';return;}
     var t=e?String(e.title||'시험').replace(/\s*\(.*?\)\s*/g,'').replace(/^.*?(중간|기말|시험)/,'$1'):'시험';if(t.length>6)t=t.slice(0,6);var bot=okN?t+' '+(n===0?'D-DAY':'D-'+n):'';/* 원장 22:07 제목 잘림 → 📝 빼고 짧게 */
     if(X){el.innerHTML='<span style="display:block;font-size:10px;line-height:1.15;opacity:.95">🔥 시험대비</span>'+(bot?'<span style="display:block;line-height:1.2;font-size:11.5px">'+esc(bot)+'</span>':'');el.style.padding='2px 6px';el.style.background='#e03b3b';el.style.color='#fff';el.style.textAlign='center';el.style.lineHeight='1.15';el.style.whiteSpace='nowrap';}
-    else{el.textContent=bot;el.style.textAlign='';el.style.background=n<=14?'#e03b3b':'#f2b21b';el.style.color=n<=14?'#fff':'#1c2163';}el.style.display='inline-block';el.style.cursor='pointer';el.onclick=function(){mathDayOpen();};try{topH();}catch(e){}}
+    else{/* 형 12-24 05:36 「기말고사 D-12 가로로 긴 것보다 견본처럼 두 줄(기말 / D-12)이 나아」 */var t2=t.replace(/고사$/,'');el.innerHTML=okN?'<span style="display:block;font-size:11px;line-height:1.1;opacity:.95">'+esc(t2)+'</span><span style="display:block;font-size:15px;line-height:1.15">'+(n===0?'D-DAY':'D-'+n)+'</span>':'';el.style.textAlign='center';el.style.whiteSpace='nowrap';el.style.lineHeight='1.1';el.style.padding='3px 9px';el.style.background=n<=14?'#ff8a80':'#f2b21b';el.style.color=n<=14?'#fff':'#1c2163';}el.style.display='inline-block';el.style.cursor='pointer';el.onclick=function(){mathDayOpen();};try{topH();}catch(e){}}
   /* v1.29z84 원장 22:33 「빨간 띠 누르면 우리 학교 수학 시험 날 알려 주기 뜨게」 · z87 출결 화면 고정 줄에서도 씀 */
   /* v1.29z89 원장 22:52 「수학 보는 날 고르기는 학교 시험(자동으로 잡힌 날짜)을 넘지 않게」 → 학교 시험 기간 안 평일만 · 기간이 없으면 시험대비 모드 끝날까지 · 둘 다 없으면 8주 */
   function mdRange(SCH,td){var pad=function(n){return ('0'+n).slice(-2);},add=function(d,n){var x=new Date(+d.slice(0,4),+d.slice(5,7)-1,+d.slice(8,10)+n);return x.getFullYear()+'-'+pad(x.getMonth()+1)+'-'+pad(x.getDate());},ex=(CTX&&CTX.exm&&CTX.exm.to)?String(CTX.exm.to).slice(0,10):'';
@@ -2914,6 +2914,6 @@ function scAWrap(after){var o=document.getElementById('out');if(!o||!after||afte
 </script>
 <script src="app_alim2.js?v=1"></script>
 <!-- 12-23 본부: 앱 새 첫 화면 견본(BZAPP 일 때만) --><script src="app_home.js?v=2"></script>
-<!-- 12-23 본부: 학생 앱(아래 탭 오늘·대화·기록 · 아이콘 등원 → 목표 → 숙제% → 채점 → 오답 → 하원 · BZAPP 일 때만 · 저장은 웹과 같은 stu_submit · 학원 이름·색 = app_config.js) --><script src="app_config.js?v=1"></script><script src="app_ui.js?v=2"></script><script src="app_stu.js?v=19"></script>
+<!-- 12-23 본부: 학생 앱(아래 탭 오늘·대화·기록 · 아이콘 등원 → 목표 → 숙제% → 채점 → 오답 → 하원 · BZAPP 일 때만 · 저장은 웹과 같은 stu_submit · 학원 이름·색 = app_config.js) --><script src="app_config.js?v=1"></script><script src="app_ui.js?v=2"></script><script src="app_stu.js?v=20"></script>
 </body>
 </html>
