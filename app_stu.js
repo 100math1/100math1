@@ -32,7 +32,7 @@
    '.sh-b{display:flex;flex-direction:column;gap:6px}.sh-b>span{font-size:15px}.sh-b>span small{color:#6b7684;font-size:13px}.sh-b div{display:flex;gap:6px}.sh-b div button{flex:1;min-height:44px;border-radius:10px;border:1px solid #d5dce6;background:#fff;color:#1b2430;font-size:15px;font-family:inherit}.sh-b div button.on{background:'+NV2+';color:#fff;border-color:'+NV2+'}'+
    '.sh-e{color:#6b7684;font-size:14px;text-align:center;padding:10px 0}'+
    /* 형 12-23 05:03 「위 오늘 줄·이름/반/종/노란 톡방 다 빼고 파란 띠 조금 길게 — 날짜·이름 · 순위(누르면 퀘스트) / 종·톡방·게임은 맨 아래 아이콘 셋」 */
-   /* 형 05:20~05:21 「시그니처 띠(남색·노란 줄)에 날짜·이름 · Lv·순위는 띠 밑에 따로 한 줄」 */'body.shH #cn{display:none!important}body.shH #chFab{display:none!important}body.shH #hTtl{line-height:1.15}body.shH #hTtl small{display:block;font-size:12.5px;font-weight:400;color:#cfd6ea}'+
+   /* 형 05:20~05:21 「시그니처 띠(남색·노란 줄)에 날짜·이름 · Lv·순위는 띠 밑에 따로 한 줄」 */'body.shH #cn{display:none!important}body.shH #chFab{display:none!important}/* 형 12-24 05:23 「날짜 크게 왼쪽 · 이름 크게 가운데 · 시험대비 땐 오른쪽 D-day」 */body.shH #hTtl{display:flex;align-items:center;gap:8px;flex:1 1 auto;min-width:0;line-height:1.1}body.shH #hTtl .hd{flex:none;font-size:17px;font-weight:800;color:#ffd34d;white-space:nowrap}body.shH #hTtl .hn{flex:1;min-width:0;text-align:center;font-size:23px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}body.shH .top .sp{margin-left:0}'+
    '.sh-lvr{display:flex;align-items:center;justify-content:space-between;width:calc(100% - 28px);margin:10px 14px 0;border:1.5px solid '+YL+';background:#fff;border-radius:12px;padding:8px 12px;font-size:15px;color:#1c2163;font-family:inherit}.sh-lvr b{font-weight:400;color:#e0a100}'+
    '.sh-hd2{background:'+NV2+';color:#fff;padding:calc(14px + env(safe-area-inset-top)) 16px 12px;border-radius:0 0 18px 18px;position:relative}.sh-hd2 .d{font-size:14px;color:#c9d6e8}.sh-hd2 .n{font-size:24px;margin-top:2px}'+
    '.sh-hd2 .lv{display:inline-flex;align-items:center;gap:6px;margin-top:8px;border:0;background:rgba(255,255,255,.14);color:#fff;border-radius:12px;padding:7px 12px;font-size:14px;font-family:inherit}.sh-hd2 .lv b{font-weight:400;color:'+YL+'}'+
@@ -129,7 +129,7 @@
    o.className='';o.innerHTML=h;window.scrollTo(0,0);document.body.classList.add('shH');try{window.dispatchEvent(new Event('resize'));}catch(e){}
    o.querySelector('#shCh').onclick=function(){talk();};
    o.querySelector('#shGm').onclick=function(){ST.miss=null;ST.lv=false;H().gGo('wr_game');};
-   try{var tt=document.getElementById('hTtl');if(tt)tt.innerHTML='<small>'+(d.getMonth()+1)+'월 '+d.getDate()+'일 ('+wd+')</small>'+E(X.name||'');window.dispatchEvent(new Event('resize'));}catch(e){}
+   try{var tt=document.getElementById('hTtl');if(tt)tt.innerHTML='<span class="hd">'+(d.getMonth()+1)+'/'+d.getDate()+' ('+wd+')</span><span class="hn">'+E(X.name||'')+'</span>';window.dispatchEvent(new Event('resize'));}catch(e){}
    var doArr=function(btn){if(arrd()){toast('출석 '+hm(mn().arr.at)+' · '+lateTxt(mn().arr));return;}var st=H().sched(),nw=new Date(),nm=nw.getHours()*60+nw.getMinutes(),late=(st!=null&&nm>st)?Math.min(180,nm-st):0,ar={late:late,at:nw.toISOString(),src:'app'};
     sv({arr:ar},function(){toast('출석 '+hm(ar.at)+' · '+lateTxt(ar));if(ST.miss)ST.miss=ST.miss.filter(function(x){return x[0]!=='arr';});home();},btn);};
    o.querySelector('#shArr').onclick=function(){doArr(this);};
