@@ -1804,9 +1804,9 @@ function scAWrap(after){var o=document.getElementById('out');if(!o||!after||afte
       if(!GM.color||!GM.animal){gPick();return;}gEvents(GM.events);});}
   function gNd(){return GM?(GM.quests||[]).filter(function(q){return q.ok;}).length:0;}
   function gApply(){if(!GM)return;var c=GCOL[GM.color]||'#5aa9e6',n=gNd(),mon=String(GM.today||'').slice(5,7),z=GSEA[mon]||GSEA['11'],th=GM.theme&&GM.theme!=='basic'?GSEA[GM.theme.slice(-2)]:null;
-    if(EXM)z=['🔥','시험 대비','#7a5cff','#1e1650'];var a=[0,0.10,0.2,0][n];document.body.style.transition='background 1.2s';document.body.style.background=n===3?'linear-gradient(180deg,#fff3c4,#ffe08a)':'linear-gradient(180deg,'+gMix(c,a)+',#f3f5f9 70%)';
+    if(EXM)z=['🔥','시험 대비','#7a5cff','#1e1650'];var a=[0,0.10,0.2,0][n];document.body.style.transition='background 1.2s';document.body.style.background=n===3?'linear-gradient(180deg,#fff3c4,#ffe08a)':'linear-gradient(180deg,'+gMix(c,a)+','+(BZAPP?'#fff8ef':'#f3f5f9')+' 70%)';
     var hd=document.querySelector('header');if(hd){var t=th||z;hd.style.transition='background 1s';hd.style.background='linear-gradient(90deg,'+t[3]+','+t[2]+')';}}
-  function gMix(hex,a){var r=parseInt(hex.slice(1,3),16),g=parseInt(hex.slice(3,5),16),b=parseInt(hex.slice(5,7),16);return 'rgb('+Math.round(243+(r-243)*a)+','+Math.round(245+(g-245)*a)+','+Math.round(249+(b-249)*a)+')';}
+  function gMix(hex,a){var r=parseInt(hex.slice(1,3),16),g=parseInt(hex.slice(3,5),16),b=parseInt(hex.slice(5,7),16);var R0=BZAPP?255:243,G0=BZAPP?248:245,B0=BZAPP?239:249;/* 앱 = 크림(견본 A) 바탕에 내 색을 섞음 */return 'rgb('+Math.round(R0+(r-R0)*a)+','+Math.round(G0+(g-G0)*a)+','+Math.round(B0+(b-B0)*a)+')';}
   function gHtml(){if(!GM)return '<div id="gCard"></div>';var c=GCOL[GM.color]||'#5aa9e6',mon=String(GM.today||'').slice(5,7),z=GSEA[mon]||GSEA['11'],n=gNd(),xp=GM.xp%100,se=GM.season||{},pc=Math.round((+se.clear||0)/Math.max(1,+se.days||1)*100);
     var h='<div id="gCard" class="card" style="padding:12px 14px;'+(n===3?'box-shadow:0 0 0 3px #ffd84d,0 6px 18px rgba(255,180,0,.3)':'')+'">'+
       '<div style="display:flex;align-items:center;gap:10px"><div style="width:50px;height:50px;border-radius:50%;background:'+c+';display:flex;align-items:center;justify-content:center;font-size:28px;border:3px solid '+(n===3?'#ffd84d':'#fff')+';box-shadow:0 2px 6px rgba(0,0,0,.15)">'+esc(GM.animal||'🙂')+'</div>'+
@@ -1866,7 +1866,7 @@ function scAWrap(after){var o=document.getElementById('out');if(!o||!after||afte
       var ok=document.getElementById('gmOk');ok.textContent=col&&ani?'이걸로!':'색·동물 골라 줘';ok.disabled=!(col&&ani);
       document.querySelectorAll('[data-gc]').forEach(function(b){b.onclick=function(){col=b.getAttribute('data-gc');draw();};});
       document.querySelectorAll('[data-ga]').forEach(function(b){b.onclick=function(){ani=b.getAttribute('data-ga');draw();};});
-      ok.onclick=function(){ok.disabled=true;SB.rpc('stu_game_set',{p_code:CODE,p_color:col,p_animal:ani}).then(function(){document.getElementById('gModal').style.display='none';GM.color=col;GM.animal=ani;gBurst(60,true);gDing();gApply();var el=document.getElementById('gCard');if(el){el.outerHTML=gHtml();gBind();}gEvents(GM.events);GM.events=[];});};}
+      ok.onclick=function(){ok.disabled=true;SB.rpc('stu_game_set',{p_code:CODE,p_color:col,p_animal:ani}).then(function(){document.getElementById('gModal').style.display='none';GM.color=col;GM.animal=ani;gBurst(60,true);gDing();gApply();try{window.dispatchEvent(new Event('bzgm'));}catch(e){}var el=document.getElementById('gCard');if(el){el.outerHTML=gHtml();gBind();}gEvents(GM.events);GM.events=[];});};}
     draw();}
   function gDexScr(){navTo(function(){gGo('me');});var b=GM.badges||{},th=GM.themes||[],mon=String(GM.today||'').slice(5,7);
     var all=Object.keys(GBADGE).map(function(k){return [k].concat(GBADGE[k]);}).concat([['season_'+GM.mk,(GSEA[mon]||['🏅'])[0],(GSEA[mon]||['',''])[1]+' 시즌 완주']]);
@@ -2914,6 +2914,6 @@ function scAWrap(after){var o=document.getElementById('out');if(!o||!after||afte
 </script>
 <script src="app_alim2.js?v=1"></script>
 <!-- 12-23 본부: 앱 새 첫 화면 견본(BZAPP 일 때만) --><script src="app_home.js?v=2"></script>
-<!-- 12-23 본부: 학생 앱(아래 탭 오늘·대화·기록 · 아이콘 등원 → 목표 → 숙제% → 채점 → 오답 → 하원 · BZAPP 일 때만 · 저장은 웹과 같은 stu_submit · 학원 이름·색 = app_config.js) --><script src="app_config.js?v=1"></script><script src="app_ui.js?v=2"></script><script src="app_stu.js?v=25"></script>
+<!-- 12-23 본부: 학생 앱(아래 탭 오늘·대화·기록 · 아이콘 등원 → 목표 → 숙제% → 채점 → 오답 → 하원 · BZAPP 일 때만 · 저장은 웹과 같은 stu_submit · 학원 이름·색 = app_config.js) --><script src="app_config.js?v=1"></script><script src="app_ui.js?v=2"></script><script src="app_stu.js?v=26"></script>
 </body>
 </html>
