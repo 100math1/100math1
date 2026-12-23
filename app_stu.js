@@ -179,7 +179,7 @@
   /* 붙이기 — 옛 첫 화면(lobby)이 그려질 때마다 이 화면으로 · 채점·오답·시험지에서 ← 돌아오면 다시 여기 */
   var h0=H();if(!h0)return;
   h0.hook('lobby',function(orig){return function(){if(!on())return orig.apply(this,arguments);if(!home())return orig.apply(this,arguments);};});
-  var isOld=function(o){var q=String(V().QM||'');if(/^(me|wr|wrong|notice|exam|grade|ask)/.test(q))return false;/* 내 현황 6칸(hmw)은 옛 화면 그대로 */return o&&!o.querySelector('#shHome')&&(o.classList.contains('hmw')||o.querySelector('.lob'))&&!o.querySelector('.bzu');};
+  var isOld=function(o){var q=String(V().QM||'');if(q!=='wrong'&&/^(me|wr|wrong|notice|exam|grade|ask)/.test(q))return false;/* 12-24 비서: 옛 시험지 6칸(wrong 첫 화면)은 앱에선 홈으로 *//* 내 현황 6칸(hmw)은 옛 화면 그대로 */return o&&!o.querySelector('#shHome')&&(o.classList.contains('hmw')||o.querySelector('.lob'))&&!o.querySelector('.bzu');};
   var ag=function(){try{var o=ot();if(o&&!o.querySelector('#shHome')&&document.body.classList.contains('shH')){document.body.classList.remove('shH');try{window.dispatchEvent(new Event('resize'));}catch(e){}}if(on()&&isOld(o))home();else if(o&&!o.querySelector('#shHome')&&on()){if(o.querySelector('.bzu'))fab(false);else fab(true);}try{var hb=document.getElementById('hBack');if(hb&&/현관/.test(hb.textContent))hb.textContent='🏠 홈';}catch(e){}/* 형 05:22 「옛 거 대비 항목이 너무 많이 빠졌어」 → 들어가는 화면은 웹 화면 그대로(앱 전용 머리줄 meBar 안 붙임) */}catch(e){}};
   ag();setTimeout(ag,700);setTimeout(ag,1800);
   try{var MO=new MutationObserver(function(){if(MO._b)return;MO._b=1;setTimeout(function(){MO._b=0;ag();},30);});var o0=ot();if(o0)MO.observe(o0,{attributes:true,attributeFilter:['class'],childList:true});}catch(e){}
