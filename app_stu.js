@@ -129,7 +129,7 @@
    o.className='';o.innerHTML=h;window.scrollTo(0,0);document.body.classList.add('shH');try{window.dispatchEvent(new Event('resize'));}catch(e){}
    o.querySelector('#shCh').onclick=function(){talk();};
    o.querySelector('#shGm').onclick=function(){ST.miss=null;ST.lv=false;H().gGo('wr_game');};
-   try{var tt=document.getElementById('hTtl');if(tt)tt.innerHTML='<span class="hd">'+(d.getMonth()+1)+'/'+d.getDate()+' ('+wd+')</span><span class="hn">'+E(X.name||'')+'</span>';window.dispatchEvent(new Event('resize'));}catch(e){}
+   try{var tt=document.getElementById('hTtl');if(tt)tt.innerHTML='<span class="hd">'+(d.getMonth()+1)+'/'+d.getDate()+' ('+wd+')</span><span class="hn">'+E(X.name||'')+'</span>';try{H().dd&&H().dd();}catch(e){}window.dispatchEvent(new Event('resize'));}catch(e){}
    var doArr=function(btn){if(arrd()){toast('출석 '+hm(mn().arr.at)+' · '+lateTxt(mn().arr));return;}var st=H().sched(),nw=new Date(),nm=nw.getHours()*60+nw.getMinutes(),late=(st!=null&&nm>st)?Math.min(180,nm-st):0,ar={late:late,at:nw.toISOString(),src:'app'};
     sv({arr:ar},function(){toast('출석 '+hm(ar.at)+' · '+lateTxt(ar));if(ST.miss)ST.miss=ST.miss.filter(function(x){return x[0]!=='arr';});home();},btn);};
    o.querySelector('#shArr').onclick=function(){doArr(this);};
@@ -180,7 +180,7 @@
   var h0=H();if(!h0)return;
   h0.hook('lobby',function(orig){return function(){if(!on())return orig.apply(this,arguments);if(!home())return orig.apply(this,arguments);};});
   var isOld=function(o){var q=String(V().QM||'');if(q!=='wrong'&&q!=='me'&&/^(me|wr|wrong|notice|exam|grade|ask)/.test(q))return false;/* 12-24: 옛 6칸(시험지·내 현황 첫 화면)으로 돌아오면 앱 홈 *//* 12-24 비서: 옛 시험지 6칸(wrong 첫 화면)은 앱에선 홈으로 *//* 내 현황 6칸(hmw)은 옛 화면 그대로 */return o&&!o.querySelector('#shHome')&&(o.classList.contains('hmw')||o.querySelector('.lob'))&&!o.querySelector('.bzu');};
-  var ag=function(){try{var o=ot();if(o&&!o.querySelector('#shHome')&&document.body.classList.contains('shH')){document.body.classList.remove('shH');try{window.dispatchEvent(new Event('resize'));}catch(e){}}if(on()&&isOld(o))home();else if(o&&!o.querySelector('#shHome')&&on()){if(o.querySelector('.bzu'))fab(false);else fab(true);}try{var hb=document.getElementById('hBack');if(hb&&/현관/.test(hb.textContent))hb.textContent='🏠 홈';}catch(e){}/* 형 05:22 「옛 거 대비 항목이 너무 많이 빠졌어」 → 들어가는 화면은 웹 화면 그대로(앱 전용 머리줄 meBar 안 붙임) */}catch(e){}};
+  var ag=function(){try{var o=ot();if(o&&!o.querySelector('#shHome')&&document.body.classList.contains('shH')){document.body.classList.remove('shH');try{window.dispatchEvent(new Event('resize'));}catch(e){}}if(on()&&isOld(o))home();else if(o&&!o.querySelector('#shHome')&&on()){if(o.querySelector('.bzu'))fab(false);else fab(true);}try{var hb=document.getElementById('hBack');if(hb&&/현관/.test(hb.textContent))hb.textContent='🏠 홈';}catch(e){}/* 형 05:22 「옛 거 대비 항목이 너무 많이 빠졌어」 → 들어가는 화면은 웹 화면 그대로(앱 전용 머리줄 meBar 안 붙임) · 형 12-24 05:25 「약점 연습에 탭이 없어」 → 실수 노트·문제 요청만 탭 줄 붙임(웹에 탭이 없는 묶음) */if(/^wr_(note|req)$/.test(String(V().QM||'')))meBar();}catch(e){}};
   ag();setTimeout(ag,700);setTimeout(ag,1800);
   try{var MO=new MutationObserver(function(){if(MO._b)return;MO._b=1;setTimeout(function(){MO._b=0;ag();},30);});var o0=ot();if(o0)MO.observe(o0,{attributes:true,attributeFilter:['class'],childList:true});}catch(e){}
   setInterval(function(){if(document.getElementById('shHome'))unr();},30000);
