@@ -339,3 +339,9 @@
  again();setTimeout(again,700);setTimeout(again,1800);
  try{var MO=new MutationObserver(function(){if(MO._b)return;MO._b=1;setTimeout(function(){MO._b=0;again();},30);});var o0=out();if(o0)MO.observe(o0,{attributes:true,attributeFilter:['class'],childList:true});}catch(e){}
 }catch(e){}})();
+
+/* 12-26 비서: ?dbg=1 일 때만 — 🏠 누른 뒤 화면이 어떤 순서로 바뀌는지 화면 아래에 기록(번쩍임 원인 찾기용, 학생 화면엔 안 보임) */
+(function(){try{if(!/[?&]dbg=1/.test(window.__bzQS||location.search))return;var L=[],last='',T0=0;var box=document.createElement('pre');box.id='bzDbg';box.style.cssText='position:fixed;left:0;right:0;bottom:0;max-height:45vh;overflow:auto;background:#000c;color:#0f0;font:11px monospace;z-index:99999;margin:0;padding:4px;white-space:pre-wrap';document.addEventListener('DOMContentLoaded',function(){document.body.appendChild(box);});setTimeout(function(){if(!box.parentNode)document.body.appendChild(box);},500);
+var snap=function(){var t=(document.getElementById('hTtl')||{}).textContent||'',hb=document.getElementById('hBack'),o=document.getElementById('out')||{},bt=hb?(hb.style.display==='none'?'-':hb.textContent):'?';return t.slice(0,14)+' | '+bt+' | home:'+!!document.getElementById('shHome')+' | vis:'+(o.nodeType?getComputedStyle(o).visibility:'')+' | '+String(o.textContent||'').replace(/\s+/g,' ').trim().slice(0,30);};
+document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('#hBack')){L=['CLICK🏠 '+snap()+' '+location.search];T0=Date.now();last='';}},true);
+new MutationObserver(function(){if(!T0||Date.now()-T0>2500)return;var s=snap();if(s!==last){last=s;L.push((Date.now()-T0)+'ms '+s);box.textContent=L.join('\n')+'\nURL '+location.search;}}).observe(document.documentElement,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['class','style']});}catch(e){}})();
