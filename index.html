@@ -2815,6 +2815,31 @@ function scAWrap(after){var o=document.getElementById('out');if(!o||!after||afte
 })();</script>
 <style>.pgW::-webkit-scrollbar{display:none}</style>
 
+<!-- 비서 12-26 형 「학생들이 바탕화면에 바로 까는 동선 짧게」 — 데일리 📱QR(학생)·👪QR(학부모) 주소에 &i=1 → 브라우저로 열면 이 화면: 폰 종류 알아서 보고 안드로이드 = 「깔기」 한 번 / 아이폰 = 공유 → 홈 화면에 추가 · 카톡 안 브라우저면 크롬·사파리로 열기 · 깔고 처음 열면 🔔 알림 켜기(아래 막대) -->
+<style>#bzIns{position:fixed;inset:0;z-index:10050;background:linear-gradient(180deg,#ece4ff,#fff8ef 55%);overflow:auto;font-family:"Jua",-apple-system,"Apple SD Gothic Neo",sans-serif;color:#2b2550;word-break:keep-all}#bzIns .w{max-width:460px;margin:0 auto;padding:22px 16px 30px}#bzIns h1{font-size:26px;margin:6px 0 4px}#bzIns .sb{font-size:15px;color:#6b6590;margin-bottom:16px}#bzIns .st{display:flex;gap:12px;align-items:center;background:#fff;border-radius:20px;padding:14px;margin-bottom:10px;box-shadow:0 3px 0 rgba(60,40,20,.08)}#bzIns .no{flex:none;width:40px;height:40px;border-radius:14px;background:#ffeec2;color:#9a6a0c;font-size:20px;display:flex;align-items:center;justify-content:center}#bzIns .st b{font-size:18px;font-weight:400}#bzIns .st small{display:block;font-size:13.5px;color:#7a7496;margin-top:3px}#bzIns .ky{display:inline-flex;align-items:center;justify-content:center;min-width:32px;height:28px;padding:0 7px;border-radius:9px;background:#e6dcff;color:#3b2f8f;margin:0 2px}#bzIns .go{display:block;width:100%;border:0;border-radius:20px;padding:18px;font-size:21px;font-family:inherit;background:#6c5ce7;color:#fff;box-shadow:0 4px 0 #4b3fc0;margin:6px 0 12px}#bzIns .go:disabled{opacity:.5}#bzIns .ok{background:#d8f3ec;color:#1f6b55;border-radius:18px;padding:14px;font-size:17px;margin:8px 0}#bzIns .sk{display:block;margin:18px auto 0;border:0;background:transparent;color:#8a84a8;font-size:14px;text-decoration:underline;font-family:inherit}</style>
+<script>
+(function(){try{
+ var u=new URLSearchParams(location.search);if(u.get('i')!=='1')return;
+ var SA=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true;if(SA)return;
+ var ua=navigator.userAgent||'',AN=/Android/i.test(ua),IOS=/iPhone|iPad|iPod/i.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1),INAPP=/KAKAOTALK|NAVER|Instagram|FBAN|FBAV|Line\/|DaumApps|everytimeApp|; wv\)/i.test(ua),IOSX=/CriOS|FxiOS|EdgiOS|Whale/i.test(ua);
+ var who=u.get('p')?'학부모님':'',BIP=null,el=null;
+ window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();BIP=e;var b=document.getElementById('bzInsGo');if(b){b.disabled=false;b.textContent='📲 바탕화면에 깔기';}var f=document.getElementById('bzInsFb');if(f)f.style.display='none';});
+ window.addEventListener('appinstalled',function(){var x=document.getElementById('bzInsBody');if(x)x.innerHTML='<div class="ok">✅ 깔렸어요!<br>바탕화면의 <b>백수학</b> 아이콘으로 열고<br>처음에 뜨는 <b>🔔 알림 켜기</b>를 눌러 주세요</div>';});
+ var st=function(n,t,s){return '<div class="st"><div class="no">'+n+'</div><div><b>'+t+'</b>'+(s?'<small>'+s+'</small>':'')+'</div></div>';};
+ var body='';
+ if(AN&&INAPP){var tg='intent://'+location.host+location.pathname+location.search+'#Intent;scheme=https;package=com.android.chrome;end';body='<button class="go" id="bzInsCh">🌐 크롬으로 열기</button>'+st('1','위 버튼을 눌러 크롬으로 열어요','카톡 안에서는 앱을 깔 수 없어요')+st('2','크롬에서 「바탕화면에 깔기」 누르기','');}
+ else if(AN){body='<button class="go" id="bzInsGo" disabled>잠깐만요…</button><div id="bzInsFb" style="display:none">'+st('1','오른쪽 위 <span class="ky">⋮</span> 누르기','크롬 메뉴')+st('2','「앱 설치」 또는 「홈 화면에 추가」','')+st('3','「설치」 누르면 끝','')+'</div>'+st('🔔','바탕화면 아이콘으로 처음 열면 「알림 켜기」','하원·숙제·시험 알림을 받아요');}
+ else if(IOS&&(INAPP||IOSX)){body=st('1','사파리로 열어야 깔 수 있어요','카톡이면 오른쪽 아래 <span class="ky">⋯</span> → 「Safari로 열기」')+'<button class="go" id="bzInsCp">🔗 주소 복사해서 사파리에 붙여넣기</button>';}
+ else if(IOS){body=st('1','화면 아래 <span class="ky">⬆︎</span> 공유 버튼 누르기','아이패드는 화면 위쪽에 있어요')+st('2','「홈 화면에 추가」 누르기','안 보이면 목록을 조금 내려 보세요')+st('3','오른쪽 위 「추가」 누르기','바탕화면에 백수학 아이콘이 생겨요')+st('🔔','바탕화면 아이콘으로 처음 열면 「알림 켜기」','하원·숙제·시험 알림을 받아요 (아이폰은 이렇게 깐 앱에서만 알림이 와요)');}
+ else{body=st('📱','폰으로 열어 주세요','이 화면은 폰에서 바탕화면에 앱을 까는 화면이에요');}
+ var draw=function(){if(!document.body){return setTimeout(draw,30);}el=document.createElement('div');el.id='bzIns';el.innerHTML='<div class="w"><h1>📱 백수학 앱 깔기</h1><div class="sb">'+(who?who+' · ':'')+'바탕화면에 한 번 깔면 다음부터 아이콘만 누르면 돼요</div><div id="bzInsBody">'+body+'</div><button class="sk" id="bzInsX">그냥 이 화면으로 볼래요</button></div>';document.body.appendChild(el);
+  var g=document.getElementById('bzInsGo');if(g){if(BIP){g.disabled=false;g.textContent='📲 바탕화면에 깔기';}g.onclick=function(){if(!BIP)return;BIP.prompt();BIP.userChoice.then(function(c){if(c&&c.outcome!=='accepted'){g.textContent='📲 바탕화면에 깔기';}});};setTimeout(function(){if(!BIP){g.style.display='none';var f=document.getElementById('bzInsFb');if(f)f.style.display='block';}},3500);}
+  var ch=document.getElementById('bzInsCh');if(ch)ch.onclick=function(){location.href=tg;};
+  var cp=document.getElementById('bzInsCp');if(cp)cp.onclick=function(){var t=location.href;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){cp.textContent='✅ 복사했어요 — 사파리 주소창에 붙여넣기';},function(){prompt('이 주소를 복사해서 사파리에 붙여넣어 주세요',t);});};
+  document.getElementById('bzInsX').onclick=function(){el.remove();};};
+ draw();
+}catch(e){}})();
+</script>
 <!-- 학생폰 v1.38 (12-22 본부): 🔔 앱 알림 켜기 — 홈 화면 앱(standalone)으로 열었을 때만 아래 막대 · 학부모 코드 있으면 학부모 알림(출결 자동), 없으면 학생 알림 · 구독 = rpc push_subscribe · 보내기 = Supabase push-send -->
 <div id="pushBar" style="display:none;position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:9999;background:#1e3a5f;color:#fff;border-radius:14px;padding:12px 14px;box-shadow:0 6px 20px rgba(0,0,0,.25);font-size:15px;line-height:1.45">
  <div style="display:flex;align-items:center;gap:10px"><div style="flex:1"><b>🔔 알림 켜기</b><br><span style="font-size:13px;opacity:.85" id="pushTxt">등원·하원·공지를 앱 알림으로 받아요</span></div>
