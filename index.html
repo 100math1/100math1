@@ -2936,7 +2936,7 @@ body.bzTalk #chFab,body.bzTalk #alFab{display:none!important}
  fab.onclick=open;document.getElementById('chBack').onclick=close;
  document.getElementById('chGo').onclick=function(){var r=who(),t=inp.value.trim();if(!r||!t)return;inp.value='';SB.rpc('fam_chat_send',{p_role:r[0],p_code:r[1],p_body:t}).then(function(x){if(!(x&&x.data===true)){inp.value=t;alert('안 보내졌어요 — 잠시 뒤 다시');}load();});};
  var SA=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true;try{if(new URLSearchParams(location.search).get('beta')==='1')localStorage.setItem('bz_beta','1');}catch(e){}
- var tick=function(){if((SA||g('bz_beta')==='1')&&who()&&window.SB){fab.style.display='block';}};/* 형 OK 전엔 홈 화면 앱(또는 ?beta=1)에서만 보임 — 지금 학생들 웹 화면엔 안 뜸 */
+ var tick=function(){var w=who();if((SA||g('bz_beta')==='1')&&w&&w[0]==='parent'&&window.SB){fab.style.display='block';}else fab.style.display='none';};/* 12-28 비서 형 「💬 말풍선 없어도 돼, 여기 있을 필요 없어」 → 학생 앱은 홈 「💬 톡방」에 쌤과의 대화가 있어 둥근 버튼 뺌 · 학부모는 대화 들어가는 길이 이것뿐이라 남김 *//* 형 OK 전엔 홈 화면 앱(또는 ?beta=1)에서만 보임 — 지금 학생들 웹 화면엔 안 뜸 */
  setTimeout(tick,1500);setInterval(tick,5000);
  try{if(new URLSearchParams(location.search).get('m')==='chat')setTimeout(open,1800);}catch(e){}
 }catch(e){}})();
