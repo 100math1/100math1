@@ -116,9 +116,13 @@
   I.oninput=function(){S.disabled=!I.value.trim();I.style.height='auto';I.style.height=Math.min(96,I.scrollHeight)+'px';};
   S.onclick=function(){var t=I.value.trim();if(!t)return;S.disabled=true;I.value='';I.style.height='auto';
    o.send(t).then(function(ok){if(!ok){I.value=t;S.disabled=false;toast('안 보내졌어요 — 잠시 뒤 다시');return;}load();},function(){I.value=t;S.disabled=false;toast('인터넷이 안 돼요');});};
-  /* 12-28 비서 형 「아이폰 단톡방에서 글 쓰려니 화면이 밀려 보내기 버튼이 가려지고 빈칸이 생김」 → 자판이 올라오면 대화 칸 높이를 자판 위까지로 줄여 입력줄이 자판 바로 위에 붙게 */
-  var C2=el.querySelector('.bzc'),VV=window.visualViewport,fit=function(){if(!document.body.contains(C2)){if(VV){VV.removeEventListener('resize',fit);VV.removeEventListener('scroll',fit);}return;}if(!VV)return;var kb=VV.height<window.innerHeight*0.85;if(!kb){C2.style.height='';return;}var hd=el.querySelector('.bzu-h');if(hd&&hd.getBoundingClientRect().top<VV.offsetTop){window.scrollBy(0,hd.getBoundingClientRect().top-VV.offsetTop-4);}var h=VV.offsetTop+VV.height-C2.getBoundingClientRect().top-6;C2.style.height=Math.max(140,Math.round(h))+'px';L.scrollTop=L.scrollHeight;};
-  if(VV){VV.addEventListener('resize',fit);VV.addEventListener('scroll',fit);}I.addEventListener('focus',function(){setTimeout(fit,60);setTimeout(fit,350);});I.addEventListener('blur',function(){setTimeout(fit,200);});
+  /* 12-28 비서 형 「아이폰 단톡방에서 글 쓰려니 화면이 밀려 보내기 버튼이 가려지고 빈칸이 생김·떨림」 → 대화방을 화면 위에 고정된 한 장(카톡처럼)으로: 보이는 화면(자판 위)에 딱 맞춰 위=제목, 가운데=대화, 아래=입력줄 · 페이지 스크롤을 안 건드려 떨림 없음 */
+  var W=el.querySelector('.bzu'),C2=el.querySelector('.bzc'),VV=window.visualViewport,bg='#fbf7f1';try{var cb=getComputedStyle(document.body).backgroundColor;if(cb&&cb!=='rgba(0, 0, 0, 0)')bg=cb;}catch(e){}
+  W.style.cssText='position:fixed;left:0;right:0;top:0;z-index:9000;display:flex;flex-direction:column;box-sizing:border-box;padding:calc(10px + env(safe-area-inset-top)) 12px calc(8px + env(safe-area-inset-bottom));background:'+bg;C2.style.cssText='flex:1;min-height:0;height:auto;display:flex;flex-direction:column';
+  document.documentElement.style.overflow='hidden';document.body.style.overflow='hidden';
+  var fit=function(){if(!document.body.contains(W)){if(VV){VV.removeEventListener('resize',fit);VV.removeEventListener('scroll',fit);}document.documentElement.style.overflow='';document.body.style.overflow='';return;}var t=VV?VV.offsetTop:0,h=VV?VV.height:window.innerHeight,kb=VV&&VV.height<window.innerHeight*0.85;W.style.top=t+'px';W.style.height=h+'px';W.style.paddingBottom=kb?'6px':'calc(8px + env(safe-area-inset-bottom))';if(kb)L.scrollTop=L.scrollHeight;};
+  if(VV){VV.addEventListener('resize',fit);VV.addEventListener('scroll',fit);}window.addEventListener('resize',fit);fit();I.addEventListener('focus',function(){setTimeout(fit,50);setTimeout(fit,300);});
+  var bk0=el.querySelector('.bk').onclick;el.querySelector('.bk').onclick=function(){document.documentElement.style.overflow='';document.body.style.overflow='';bk0&&bk0();};
   load();CT=setInterval(function(){if(!document.body.contains(L)){clearInterval(CT);return;}load();},8000);}
  function chat(el,o,direct){if(direct)room(el,o);else rooms(el,o);}
  window.BZUI={cfg:C,esc:esc,hm:hm,md:md,toast:toast,listView:listView,roomView:roomView,settings:settings,branch:branch,tabs:tabs,setTab:setTab,badge:badge,chat:chat};
