@@ -47,7 +47,7 @@
   '.pn-bt{height:118px}.pn-bt b{font-size:19px}'+
   /* 12-28 형 「한 화면 안에 다 들어가게 · 스크롤 없게 — 학부형은 폰을 덜 만짐」 */
   '.pnew #out{padding-bottom:6px}.pn-today{padding:10px 12px;margin-bottom:8px}.pn-th{margin-bottom:6px}.pn-two div{font-size:16px;padding:8px 4px}'+
-  '.pn-rows{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px}.pn-r{display:block;border:0;background:#f6f8fc;border-radius:10px;padding:5px 8px;min-width:0}'+
+  '.pn-rows{display:grid;grid-template-columns:1fr;gap:6px;margin-top:6px}.pn-r{display:block;border:0;background:#f6f8fc;border-radius:10px;padding:5px 8px;min-width:0}'+
   '.pn-rk{display:block;width:auto;font-size:11.5px;color:#6b7280;padding:0}.pn-rv{display:block;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.35}.pn-no{font-size:13px}'+
   '.pn-big{gap:8px;margin-bottom:8px}.pn-bt{height:92px;padding:11px 12px;border-radius:18px}.pn-bt .ic{width:30px;height:30px;font-size:17px;border-radius:9px}.pn-bt b{font-size:17.5px}.pn-bt small{font-size:11.5px}'+
   '.pn-sm{gap:7px;margin-bottom:4px}.pn-st{height:62px;border-radius:14px;gap:3px}.pn-st .ic{width:28px;height:28px;font-size:16px}.pn-st span:last-child{font-size:12px}';
@@ -91,11 +91,7 @@
    var rws='';
    rws+=R('📖','진도',d.prog?E(d.prog):NO);
    rws+=R('📚','숙제',(d.hw&&d.hw.length)?d.hw.map(function(x){return E(x.book||'')+(x.pct!=null&&x.pct!==''?' <b>'+E(x.pct)+'%</b>':'');}).join(' · '):NO);
-   rws+=R('✅','채점',G?(+G.n?'<b>'+E(G.n)+'</b> ⭕'+E(G.o)+' ❌'+E(G.x)+' ❓'+E(G.q):NO):'<i class="pn-no">곧 켜져요</i>');
-   var tl=[];(d.tests||[]).forEach(function(x){tl.push(E(x.name||x.title||'')+' <b>'+E(x.score!=null?x.score:(x.s!=null?x.s:''))+'</b>');});EX.forEach(function(x){tl.push(E(x.l||'시험지')+' <b>'+E(x.s!=null?x.s+'점':(x.c+'/'+x.n))+'</b>');});if(!tl.length&&d.score)tl.push(E(d.score));
-   rws+=R('📝','테스트',tl.length?tl.join(' · '):NO);
-   rws+=R('⏱','공부',d.study?'<b>'+(Math.floor(d.study/60)?Math.floor(d.study/60)+'시간 ':'')+(d.study%60?d.study%60+'분':'')+'</b>':NO);
-   rws+=R('📌','다음 숙제',d.hwt?E(d.hwt):NO);
+   /* 12-28 형 「교재 채점·그날 테스트·공부 시간·다음 숙제 다 필요 없어 — 알림장 보낼 때 받는 내용만」 → 출결·진도·숙제만 */
    var BT=function(go,ic,tt,sm,bg,fg,bd){return '<button class="pn-bt" data-go="'+go+'" style="background:'+bg+';color:'+fg+'"><span class="ic">'+ic+'</span><span><b>'+tt+'</b><small>'+sm+'</small></span>'+(bd?'<span class="pn-bd">'+bd+'</span>':'')+'</button>';};
    var ST=function(go,ic,tt,bg,soon){return '<button class="pn-st'+(soon?' soon':'')+'" data-go="'+go+'"><span class="ic" style="background:'+bg+'">'+ic+'</span><span>'+tt+'</span></button>';};
    h=kids+'<div class="pn-today"><div class="pn-th"><b>오늘 '+E((t&&t.name)||(PCTX&&PCTX.name)||'')+'</b><span>'+E((PCTX&&PCTX.class_name)||'')+'</span><i>'+dstr+'</i></div>'+
