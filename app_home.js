@@ -116,11 +116,24 @@
    if(g==='chat')return click('chFab');if(g==='alim')return click('alFab');
    if(g==='absent'){try{H.toast?H.toast('📅 빠지는 날 신청은 곧 열려요'):alert('📅 빠지는 날 신청은 곧 열려요');}catch(e){}return;}
    if(g==='push'){var pb=document.getElementById('pushBar');try{sessionStorage.removeItem('bz_push_x2');}catch(e){}if(pb){pb.style.display='block';}return;}
-   if(g==='help'){var hb=[].filter.call(document.querySelectorAll('.top button'),function(x){return x.textContent.trim()==='❓';})[0];if(hb)hb.click();return;}
+   if(g==='help'){pHelp();return;}
    if(g==='stat')return goSub('pstat','');if(g==='ask')return goSub('pask','');
    if(g==='sv')return goSub('preg','');return goSub('preg',g);};});
   if(!t&&PCUR){var c=PCUR,pr;try{pr=H.prpc('par_today',{p_code:c});}catch(e){pr=Promise.reject(e);}pr.then(function(r){TD[c]=(r&&r.data)||{name:'',day:{}};if(APPH&&V().PCUR===c)renderHome();},function(){TD[c]={name:'',day:{}};if(APPH)renderHome();});}
  }
+ /* 12-28 비서 형 「사용법이 학생 앱 기준·옛날 방식 — 새 학부모용 매뉴얼로」 → 새 화면 켠 학부모 폰은 ❓·사용법 = 이 화면 */
+ function pHelp(){var o=document.getElementById('out');if(!o)return;APPH=false;document.body.classList.add('apph');
+  var C=function(bg,t,items){return '<div style="background:'+bg+';border-radius:18px;padding:13px 15px;margin:0 0 10px"><b style="display:block;font-size:17px;color:#1e3a5f;margin-bottom:6px">'+t+'</b>'+items.map(function(x){return '<div style="display:flex;gap:8px;padding:5px 0;font-size:15px;line-height:1.5;color:#1c2033"><span style="flex:none;width:24px;text-align:center">'+x[0]+'</span><span><b>'+x[1]+'</b> — '+x[2]+'</span></div>';}).join('')+'</div>';};
+  o.innerHTML='<div style="font-size:21px;font-weight:800;color:#1e3a5f;margin:2px 2px 10px">❓ 학부모 앱 사용법</div>'+
+   C('#fff','첫 화면 맨 위 「오늘」',[['🏫','등원 · 하원','아이가 학원에 와서 누른 시각이에요 (실제 시간과 조금 다를 수 있어요)'],['📖','진도','그날 나간 진도'],['📚','숙제','지난 숙제를 얼마나 했는지 교재별 %'],['‹ ›','날짜 넘기기','왼쪽 = 전날, 오른쪽 = 다음 날']])+
+   C('#eef6fd','큰 칸 4개',[['📒','알림장','주간 · 월간 알림장 모아 보기'],['💬','톡방','쌤에게 궁금한 것 · 전할 말 (수업 중엔 답이 늦을 수 있어요 · 급한 일은 학원 전화로)'],['📈','학습 리포트','진도 · 숙제 · 시험 흐름'],['💳','원비','이번 달 원비 · 카드 · 계좌번호']])+
+   C('#fff','작은 칸',[['🗓','시간표','우리 아이 수업 시간'],['📢','공지·일정','휴원 · 보강 · 학원 소식'],['✉️','상담 요청','전화 · 방문 상담 신청'],['📅','빠지는 날','곧 열려요'],['📝','설문·동의','아이 설문 · 동의서'],['💌','친구 소개','아는 집에 보내기'],['🔔','알림 설정','앱 알림 켜기']])+
+   C('#fdf6e3','처음 한 번만',[['📲','바탕화면에 깔기','아이폰 = 사파리 아래 공유 → 「홈 화면에 추가」 · 안드로이드 = 크롬 ⋮ → 「앱 설치」'],['🔔','알림 켜기','바탕화면 아이콘으로 열고 「알림 켜기」 → 「허용」 (아이폰은 깐 앱에서만 알림이 와요)']])+
+   C('#fff','이럴 땐',[['👧','아이가 둘이에요','맨 위 이름 옆 버튼으로 바꿔요'],['🙅','다른 아이 이름이 떠요','맨 위 「아니에요」를 누르고 받은 링크로 다시 들어와요']])+
+   '<button id="pHlpGo" style="width:100%;border:0;border-radius:16px;background:#1e3a5f;color:#fff;font:inherit;font-size:16px;font-weight:800;padding:14px;margin:4px 0 20px">🏠 처음으로</button>';
+  window.scrollTo(0,0);document.getElementById('pHlpGo').onclick=function(){APPH=true;renderHome();window.scrollTo(0,0);};}
+ /* 위 ❓ 단추도 새 화면 켠 학부모면 이 사용법 */
+ document.addEventListener('click',function(e){if(!NEW||document.body.className.indexOf('parM')<0)return;var b=e.target&&e.target.closest&&e.target.closest('button');if(!b)return;if(b.id==='qHelp'||(b.closest('.top')&&b.textContent.trim()==='❓')){e.stopImmediatePropagation();e.preventDefault();pHelp();}},true);
  var ORIG_P=null;
  function hookP(){H.hook('pMain',function(o){ORIG_P=o;return function(){/* 12-28 비서 형 「안에 들어갔다 나오면 옛날 6칸으로 가」 → 새 화면 켠 폰은, 안쪽 화면에서 처음 메뉴(PSUB 없음)로 돌아오면 새 첫 화면으로 */if(NEW&&!APPH){var v0=V();if(!v0.PSUB&&!(v0.QM==='pask'||v0.QM==='pstat'||v0.QM==='pnote'))APPH=true;}if(APPH){renderHome();return;}document.body.classList.remove('apph');ORIG_P.apply(this,arguments);homeBar();};});}
 
