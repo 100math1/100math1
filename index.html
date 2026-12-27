@@ -2899,7 +2899,7 @@ function scAWrap(after){var o=document.getElementById('out');if(!o||!after||afte
 <!-- 학생폰 v1.39 (12-22 본부): 💬 쌤이랑 대화 견본 — 오른쪽 아래 둥근 단추 · 학부모 코드 있으면 학부모방, 아니면 학생방 · rpc fam_chat / fam_chat_send · 쌤 답장 = ssam.html(데일리에 붙이는 건 비서) · ?m=chat 이면 바로 열림(알림 누르면) -->
 <style>
 #chFab{position:fixed;right:14px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:9990;width:56px;height:56px;border-radius:28px;border:0;background:#1e3a5f;color:#fff;font-size:26px;box-shadow:0 4px 14px rgba(0,0,0,.25);display:none}
-body.bzTalk #chFab,body.bzTalk #alFab{display:none!important}
+body.bzTalk #chFab,body.bzTalk #alFab,body.bzKb #chFab,body.bzKb #alFab{display:none!important}
 #chFab b{position:absolute;top:-4px;right:-4px;background:#e5484d;color:#fff;border-radius:10px;font-size:12px;padding:1px 6px;display:none}
 #chBox{position:fixed;inset:0;z-index:9995;background:#f4f6fb;display:none;flex-direction:column}
 #chHd{background:#1e3a5f;color:#fff;padding:calc(12px + env(safe-area-inset-top)) 14px 12px;display:flex;align-items:center;gap:10px;font-size:17px;font-weight:800}
@@ -2934,6 +2934,10 @@ body.bzTalk #chFab,body.bzTalk #alFab{display:none!important}
  var open=function(){box.style.display='flex';last='';load();clearInterval(timer);timer=setInterval(load,8000);};
  var close=function(){box.style.display='none';clearInterval(timer);};
  fab.onclick=open;document.getElementById('chBack').onclick=close;
+ /* 12-28 비서 형 「둥근 버튼이 따라와 보내기 버튼을 가림 — 학부모 앱도 문제 있을 듯」 → ① 글 쓰는 칸을 누르면(자판 올라옴) 둥근 버튼 전부 숨김 ② 아이폰 자판이 올라오면 대화창을 자판 위까지로 줄여 보내기 줄이 자판 바로 위에 */
+ document.addEventListener('focusin',function(e){var t=e.target;if(t&&(t.tagName==='TEXTAREA'||(t.tagName==='INPUT'&&/^(text|search|tel|number|email|)$/.test(t.type||''))))document.body.classList.add('bzKb');});
+ document.addEventListener('focusout',function(){setTimeout(function(){var a=document.activeElement;if(!a||(a.tagName!=='TEXTAREA'&&a.tagName!=='INPUT'))document.body.classList.remove('bzKb');},150);});
+ var VV=window.visualViewport;if(VV){var fitB=function(){if(box.style.display!=='flex'){box.style.height='';box.style.top='';return;}if(VV.height<window.innerHeight*0.85){box.style.top=VV.offsetTop+'px';box.style.height=VV.height+'px';box.style.bottom='auto';lst.scrollTop=lst.scrollHeight;}else{box.style.top='';box.style.height='';box.style.bottom='';}};VV.addEventListener('resize',fitB);VV.addEventListener('scroll',fitB);}
  document.getElementById('chGo').onclick=function(){var r=who(),t=inp.value.trim();if(!r||!t)return;inp.value='';SB.rpc('fam_chat_send',{p_role:r[0],p_code:r[1],p_body:t}).then(function(x){if(!(x&&x.data===true)){inp.value=t;alert('안 보내졌어요 — 잠시 뒤 다시');}load();});};
  var SA=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true;try{if(new URLSearchParams(location.search).get('beta')==='1')localStorage.setItem('bz_beta','1');}catch(e){}
  var tick=function(){var w=who();if((SA||g('bz_beta')==='1')&&w&&w[0]==='parent'&&window.SB){fab.style.display='block';}else fab.style.display='none';};/* 12-28 비서 형 「💬 말풍선 없어도 돼, 여기 있을 필요 없어」 → 학생 앱은 홈 「💬 톡방」에 쌤과의 대화가 있어 둥근 버튼 뺌 · 학부모는 대화 들어가는 길이 이것뿐이라 남김 *//* 형 OK 전엔 홈 화면 앱(또는 ?beta=1)에서만 보임 — 지금 학생들 웹 화면엔 안 뜸 */
