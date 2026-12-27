@@ -44,7 +44,13 @@
   '.pn-st .ic{width:32px;height:32px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px}.pn-st span:last-child{font-size:12.5px;color:#2d3748}'+
   '.pn-st.soon{opacity:.55}'+
   '.pn-today{padding:14px 15px 10px}.pn-two div{font-size:19px;padding:13px 6px}.pn-rows{margin-top:6px}.pn-r{display:flex;gap:8px;align-items:flex-start;padding:9px 0;border-top:1px solid #eef0f5;font-size:15.5px}.pn-ri{width:24px;text-align:center;flex:none}.pn-rk{width:64px;flex:none;color:#6b7280;font-size:13.5px;padding-top:2px}.pn-rv{flex:1;line-height:1.5;color:#1c2033;word-break:keep-all}.pn-rv b{color:#1e3a5f}.pn-no{font-style:normal;color:#b0b5c3;font-size:14px}.pn-note{font-size:11.5px;color:#8a90a0;margin-top:4px;line-height:1.45}'+
-  '.pn-bt{height:118px}.pn-bt b{font-size:19px}';
+  '.pn-bt{height:118px}.pn-bt b{font-size:19px}'+
+  /* 12-28 형 「한 화면 안에 다 들어가게 · 스크롤 없게 — 학부형은 폰을 덜 만짐」 */
+  '.pnew #out{padding-bottom:6px}.pn-today{padding:10px 12px;margin-bottom:8px}.pn-th{margin-bottom:6px}.pn-two div{font-size:16px;padding:8px 4px}'+
+  '.pn-rows{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px}.pn-r{display:block;border:0;background:#f6f8fc;border-radius:10px;padding:5px 8px;min-width:0}'+
+  '.pn-rk{display:block;width:auto;font-size:11.5px;color:#6b7280;padding:0}.pn-rv{display:block;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.35}.pn-no{font-size:13px}'+
+  '.pn-big{gap:8px;margin-bottom:8px}.pn-bt{height:92px;padding:11px 12px;border-radius:18px}.pn-bt .ic{width:30px;height:30px;font-size:17px;border-radius:9px}.pn-bt b{font-size:17.5px}.pn-bt small{font-size:11.5px}'+
+  '.pn-sm{gap:7px;margin-bottom:4px}.pn-st{height:62px;border-radius:14px;gap:3px}.pn-st .ic{width:28px;height:28px;font-size:16px}.pn-st span:last-child{font-size:12px}';
  document.head.appendChild(st2);
  var E=function(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});};
  var wd='일월화수목금토';
@@ -81,21 +87,21 @@
   if(NEW){document.body.classList.add('pnew');
    var lv=d.leave,ar=d.arr,G=t&&t.grade,EX=(t&&t.exams)||[];
    /* 12-28 형 「제일 위를 더 크게 — 매일 알림장을 대신하는 거니까 일일 기록에 떴던 것들(등원·하원·숙제…)을 넣어야지 · 쌤 한마디는 매일 쌤이 못 쓰니 빼」 */
-   var R=function(ic,k,v){return '<div class="pn-r"><span class="pn-ri">'+ic+'</span><span class="pn-rk">'+k+'</span><span class="pn-rv">'+v+'</span></div>';},NO='<i class="pn-no">기록 없음</i>';
+   var R=function(ic,k,v){return '<div class="pn-r"><span class="pn-rk">'+ic+' '+k+'</span><span class="pn-rv">'+v+'</span></div>';},NO='<i class="pn-no">기록 없음</i>';
    var rws='';
-   rws+=R('📖','오늘 진도',d.prog?E(d.prog):NO);
-   rws+=R('📚','숙제 검사',(d.hw&&d.hw.length)?hwTxt(d.hw):NO);
-   rws+=R('✅','교재 채점',G?(+G.n?'<b>'+E(G.n)+'문제</b> <span class="ah-pill" style="background:#e3f4ea;color:#1e7e45">⭕ '+E(G.o)+'</span><span class="ah-pill" style="background:#fde8e8;color:#c0392b">❌ '+E(G.x)+'</span><span class="ah-pill" style="background:#fff4d6;color:#8a5a00">❓ '+E(G.q)+'</span>':NO):'<i class="pn-no">곧 켜져요</i>');
+   rws+=R('📖','진도',d.prog?E(d.prog):NO);
+   rws+=R('📚','숙제',(d.hw&&d.hw.length)?d.hw.map(function(x){return E(x.book||'')+(x.pct!=null&&x.pct!==''?' <b>'+E(x.pct)+'%</b>':'');}).join(' · '):NO);
+   rws+=R('✅','채점',G?(+G.n?'<b>'+E(G.n)+'</b> ⭕'+E(G.o)+' ❌'+E(G.x)+' ❓'+E(G.q):NO):'<i class="pn-no">곧 켜져요</i>');
    var tl=[];(d.tests||[]).forEach(function(x){tl.push(E(x.name||x.title||'')+' <b>'+E(x.score!=null?x.score:(x.s!=null?x.s:''))+'</b>');});EX.forEach(function(x){tl.push(E(x.l||'시험지')+' <b>'+E(x.s!=null?x.s+'점':(x.c+'/'+x.n))+'</b>');});if(!tl.length&&d.score)tl.push(E(d.score));
-   rws+=R('📝','테스트',tl.length?tl.join('<br>'):NO);
-   rws+=R('⏱','공부 시간',d.study?'<b>'+(Math.floor(d.study/60)?Math.floor(d.study/60)+'시간 ':'')+(d.study%60?d.study%60+'분':'')+'</b>':NO);
+   rws+=R('📝','테스트',tl.length?tl.join(' · '):NO);
+   rws+=R('⏱','공부',d.study?'<b>'+(Math.floor(d.study/60)?Math.floor(d.study/60)+'시간 ':'')+(d.study%60?d.study%60+'분':'')+'</b>':NO);
    rws+=R('📌','다음 숙제',d.hwt?E(d.hwt):NO);
    var BT=function(go,ic,tt,sm,bg,fg,bd){return '<button class="pn-bt" data-go="'+go+'" style="background:'+bg+';color:'+fg+'"><span class="ic">'+ic+'</span><span><b>'+tt+'</b><small>'+sm+'</small></span>'+(bd?'<span class="pn-bd">'+bd+'</span>':'')+'</button>';};
    var ST=function(go,ic,tt,bg,soon){return '<button class="pn-st'+(soon?' soon':'')+'" data-go="'+go+'"><span class="ic" style="background:'+bg+'">'+ic+'</span><span>'+tt+'</span></button>';};
    h=kids+'<div class="pn-today"><div class="pn-th"><b>오늘 '+E((t&&t.name)||(PCTX&&PCTX.name)||'')+'</b><span>'+E((PCTX&&PCTX.class_name)||'')+'</span><i>'+dstr+'</i></div>'+
     (!t?'<div style="color:#8a90a0;font-size:14px">오늘 기록 불러오는 중…</div>':
     '<div class="pn-two"><div style="background:'+(ar?'#bfe8d0;color:#1d5a3a':'#eef0f5;color:#8a90a0')+'">등원<small>'+(ar?E(ar)+(+d.late>0?' · 지각 '+E(d.late)+'분':''):'아직')+'</small></div><div style="background:'+(lv?'#bfe8d0;color:#1d5a3a':'#fde2c2;color:#7a4a12')+'">하원<small>'+(lv?E(lv):'아직')+'</small></div></div>'+
-    '<div class="pn-rows">'+rws+'</div>'+(ar||lv?'<div class="pn-note">※ '+E(t.note||'')+'</div>':''))+'</div>'+
+    '<div class="pn-rows">'+rws+'</div>')+'</div>'+
     '<div class="pn-big">'+BT('alim','📒','알림장','매일 · 주간 · 월간','#d6e9fb','#1f4f86')+BT('chat','💬','톡방','쌤이랑 대화','#d4f0df','#24603f',(t&&+t.chat_new)?t.chat_new:'')+
     BT('stat','📈','학습 리포트','진도 · 숙제 · 시험','#e6defb','#4c3290')+BT('pay','💳','원비',payS,'#fdefc3','#7a5410',(pay&&!pay.paid)?'!':'')+'</div>'+
     '<div class="pn-sm">'+ST('tt','🗓','시간표','#fde3e3')+ST('nt','📢','공지·일정','#fdeccc')+ST('ask','✉️','상담 요청','#dbeafb')+ST('absent','📅','빠지는 날','#e2f4ea',1)+
