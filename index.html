@@ -2899,6 +2899,7 @@ function scAWrap(after){var o=document.getElementById('out');if(!o||!after||afte
 <!-- 학생폰 v1.39 (12-22 본부): 💬 쌤이랑 대화 견본 — 오른쪽 아래 둥근 단추 · 학부모 코드 있으면 학부모방, 아니면 학생방 · rpc fam_chat / fam_chat_send · 쌤 답장 = ssam.html(데일리에 붙이는 건 비서) · ?m=chat 이면 바로 열림(알림 누르면) -->
 <style>
 #chFab{position:fixed;right:14px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:9990;width:56px;height:56px;border-radius:28px;border:0;background:#1e3a5f;color:#fff;font-size:26px;box-shadow:0 4px 14px rgba(0,0,0,.25);display:none}
+body.bzTalk #chFab,body.bzTalk #alFab{display:none!important}
 #chFab b{position:absolute;top:-4px;right:-4px;background:#e5484d;color:#fff;border-radius:10px;font-size:12px;padding:1px 6px;display:none}
 #chBox{position:fixed;inset:0;z-index:9995;background:#f4f6fb;display:none;flex-direction:column}
 #chHd{background:#1e3a5f;color:#fff;padding:calc(12px + env(safe-area-inset-top)) 14px 12px;display:flex;align-items:center;gap:10px;font-size:17px;font-weight:800}
@@ -2964,6 +2965,6 @@ function scAWrap(after){var o=document.getElementById('out');if(!o||!after||afte
 </script>
 <script src="app_alim2.js?v=1"></script>
 <!-- 12-23 본부: 앱 새 첫 화면 견본(BZAPP 일 때만) --><script src="app_home.js?v=2"></script>
-<!-- 12-23 본부: 학생 앱(아래 탭 오늘·대화·기록 · 아이콘 등원 → 목표 → 숙제% → 채점 → 오답 → 하원 · BZAPP 일 때만 · 저장은 웹과 같은 stu_submit · 학원 이름·색 = app_config.js) --><script src="app_config.js?v=1"></script><script src="app_ui.js?v=2"></script><script src="app_stu.js?v=47"></script>
+<!-- 12-23 본부: 학생 앱(아래 탭 오늘·대화·기록 · 아이콘 등원 → 목표 → 숙제% → 채점 → 오답 → 하원 · BZAPP 일 때만 · 저장은 웹과 같은 stu_submit · 학원 이름·색 = app_config.js) --><script src="app_config.js?v=1"></script><script src="app_ui.js?v=3"></script><script src="app_stu.js?v=48"></script>
 </body>
 </html>
