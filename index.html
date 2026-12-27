@@ -2875,9 +2875,9 @@ function scAWrap(after){var o=document.getElementById('out');if(!o||!after||afte
  var role=function(){var u=new URLSearchParams(location.search),up=u.get('p'),uk=u.get('k');if(up)return ['parent',up];var p=g('bzp_cur');if(p)return ['parent',p];if(uk)return ['student',uk];return g('bzs_code')?['student',g('bzs_code')]:null};/* 12-23: 주소의 p·k 도 봄(아이폰 홈 화면 앱은 저장소가 사파리와 따로라 처음엔 비어 있을 수 있음) */
  var b64=function(s){s=s.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';var r=atob(s),a=new Uint8Array(r.length);for(var i=0;i<r.length;i++)a[i]=r.charCodeAt(i);return a};
  var bar=document.getElementById('pushBar'),txt=document.getElementById('pushTxt');
- var show=function(){if(Notification.permission==='denied'){return;}if(g('bz_push_ok')===(role()||[])[1]&&Notification.permission==='granted')return;if(g('bz_push_x')===new Date().toDateString())return;if(!role())return;bar.style.display='block';};
+ var show=function(){if(g('bz_push_ok')===(role()||[])[1]&&Notification.permission==='granted')return;var sx=null;try{sx=sessionStorage.getItem('bz_push_x2')}catch(e){}if(sx)return;if(!role())return;if(Notification.permission==='denied'){txt.textContent='알림이 막혀 있어요 — 폰 설정 → 앱 → 백수학 → 알림 허용 후 다시 열어 주세요';}bar.style.display='block';};/* 12-28 비서 형 「껐다 켜도 알림 켜기 막대가 안 떠」 → ✕ 는 이번에 연 동안만 숨김(옛날엔 하루 종일 숨김), 막혀 있으면 숨기지 말고 푸는 법 안내 */
  setTimeout(show,2500);
- document.getElementById('pushX').onclick=function(){bar.style.display='none';try{localStorage.setItem('bz_push_x',new Date().toDateString())}catch(e){}};
+ document.getElementById('pushX').onclick=function(){bar.style.display='none';try{sessionStorage.setItem('bz_push_x2','1')}catch(e){}};
  document.getElementById('pushOn').onclick=function(){
   var r=role();if(!r||!window.SB){txt.textContent='먼저 학생·학부모 코드로 들어와 주세요';return;}
   txt.textContent='켜는 중…';
