@@ -88,7 +88,7 @@
    /* 단톡방 안 읽은 수 — 표(stu_rooms)가 아직 없으면 조용히 0 */R('stu_rooms',{p_code:V().CODE}).then(function(x){if(!x||x.error||!Array.isArray(x.data)){RMS=null;UR=0;ushow();return;}RMS=x.data;UR=0;RMS.forEach(function(r){UR+=(+r.unread||0);});ushow();},function(){});};
   /* 💬 톡방 — 형 12-23 04:5x 「톡방이 제목이고 들어가면 제일 위에 쌤과의 대화 · 그 밑에 단톡방」 · 방은 쌤만 만들고 학생은 들어가서 대화만(만들기·초대 없음) */
   var KAV={'반':'🏫','팀':'🏆','학교':'🎒'};
-  function talkTop(){document.body.classList.remove('shH');fab(false);try{var t=document.getElementById('hTtl');if(t)t.textContent='💬 톡방';var hb=document.getElementById('hBack');if(hb){hb.style.display='inline-block';hb.textContent='🏠 홈';hb.onclick=function(){home();};}window.dispatchEvent(new Event('resize'));}catch(e){}}
+  function talkTop(){document.body.classList.remove('shH');fab(false);document.body.classList.add('bzTalk');/* 12-28 비서 형 「단톡방에서 오른쪽 💬 둥근 버튼이 보내기 버튼을 가림」 → 톡방 화면에선 둥근 버튼 숨김 */try{var t=document.getElementById('hTtl');if(t)t.textContent='💬 톡방';var hb=document.getElementById('hBack');if(hb){hb.style.display='inline-block';hb.textContent='🏠 홈';hb.onclick=function(){home();};}window.dispatchEvent(new Event('resize'));}catch(e){}}
   function talk(){var o=ot();if(!o)return;talkTop();var one=null;
    var draw=function(){var L=(one&&one.msgs)||[],l=L.length?L[L.length-1]:null;
     var sec=[{items:[{k:'one',av:'💬',name:'쌤과의 대화',last:l?(l.me?'나: ':(l.who||'쌤')+': ')+l.b:'궁금한 것·전할 말을 남겨요',t:l&&l.t,unread:U1}]}];
@@ -116,7 +116,7 @@
     /* 형 12-23 05:04 「퀘스트·순위 틀이 깨지고 스크롤이 막혀 밑이 안 보임」 — 들어가는 화면은 늘 위아래 스크롤(첫 화면만 막음) */
     o.insertBefore(d,o.firstChild);if(g===GM2&&!o.querySelector('#shMeFt')){var ft=document.createElement('div');ft.id='shMeFt';ft.style.cssText='text-align:center;font-size:13px;color:#8a90a0;padding:14px 0 24px';ft.innerHTML='<a href="#" data-ft="ty">📝 나 소개</a> · <a href="#" data-ft="fb">💡 불편해요</a> · <a href="#" data-ft="hp">❓ 사용법</a>';o.appendChild(ft);ft.querySelectorAll('[data-ft]').forEach(function(a){a.onclick=function(e){e.preventDefault();var t=a.getAttribute('data-ft');if(t==='ty')H().svy();else{var x=document.getElementById(t==='fb'?'qFb':'qHelp');if(x)x.click();}};});}d.querySelectorAll('[data-mk]').forEach(function(b){b.onclick=function(){var nk=b.getAttribute('data-mk');if(nk!==k)H().gGo(PX+nk);};});
     if(PX==='wr_')return;/* 약점 연습은 웹 뒤로 버튼 그대로(전 단계로) */var hb=document.getElementById('hBack');if(hb){hb.style.display='inline-block';hb.textContent='🏠 홈';hb.onclick=function(){home();};}};
-  function home(){var o=ot();if(!o||!on())return false;document.body.classList.remove('apph');fab(false);/* 형 12-26 「홈 누르면 아직 흔들림」 → 앞 화면 바닥 저장 띠(저장 ✅·채점 시작 ▶)가 홈에 남아 홈이 줄었다 다시 그려지던 것 → 홈 그리기 전에 바닥 띠 비움 */try{var bm=document.getElementById('botMid');if(bm){bm.innerHTML='';bm.__t='';}o.classList.remove('hasFixB');document.documentElement.classList.add('noBot');}catch(e){}
+  function home(){var o=ot();if(!o||!on())return false;document.body.classList.remove('apph');document.body.classList.remove('bzTalk');fab(false);/* 형 12-26 「홈 누르면 아직 흔들림」 → 앞 화면 바닥 저장 띠(저장 ✅·채점 시작 ▶)가 홈에 남아 홈이 줄었다 다시 그려지던 것 → 홈 그리기 전에 바닥 띠 비움 */try{var bm=document.getElementById('botMid');if(bm){bm.innerHTML='';bm.__t='';}o.classList.remove('hasFixB');document.documentElement.classList.add('noBot');}catch(e){}
    try{var t=document.getElementById('hTtl');if(t)t.textContent='🏠 오늘';var hb=document.getElementById('hBack');if(hb)hb.style.display='none';}catch(e){}
    var X=V().CTX||{},m=mn(),d=new Date(),wd='일월화수목금토'[d.getDay()],a=m.arr,n=hwN(),S9=H().self9();
    var I=function(k){return '<span class="i">'+IC(k)+'</span>';};
