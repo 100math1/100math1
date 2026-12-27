@@ -50,6 +50,7 @@
   '.pn-rows{display:grid;grid-template-columns:1fr;gap:6px;margin-top:6px}.pn-r{display:block;border:0;background:#f6f8fc;border-radius:10px;padding:5px 8px;min-width:0}'+
   '.pn-rk{display:block;width:auto;font-size:11.5px;color:#6b7280;padding:0}.pn-rv{display:block;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.35}.pn-no{font-size:13px}'+
   '.pn-big{gap:8px;margin-bottom:8px}.pn-bt{height:92px;padding:11px 12px;border-radius:18px}.pn-bt .ic{width:30px;height:30px;font-size:17px;border-radius:9px}.pn-bt b{font-size:17.5px}.pn-bt small{font-size:11.5px}'+
+  '.pn-nav{display:flex;gap:4px;margin-left:6px}.pn-nav button{width:30px;height:28px;border:0;border-radius:8px;background:#eef3fb;color:#1e3a5f;font-size:18px;font-weight:800;line-height:1;cursor:pointer}.pn-nav button:disabled{opacity:.35}.pn-th{align-items:center}'+
   '.pn-sm{gap:7px;margin-bottom:4px}.pn-st{height:62px;border-radius:14px;gap:3px}.pn-st .ic{width:28px;height:28px;font-size:16px}.pn-st span:last-child{font-size:12px}';
  document.head.appendChild(st2);
  var E=function(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});};
@@ -57,7 +58,7 @@
  var click=function(id){var b=document.getElementById(id);if(b&&b.onclick)b.onclick();};
 
  /* ================= 학부모 ================= */
- var APPH=true,TD={};
+ var APPH=true,TD={},POFF=0,DAYC={};
  function homeBar(){var o=document.getElementById('out');if(!o||o.querySelector('.ah-homebar'))return;var d=document.createElement('div');d.className='ah-homebar';d.innerHTML='<button>🏠 처음으로</button>';d.firstChild.onclick=function(){APPH=true;H.s({PSUB:''});H.pMain();window.scrollTo(0,0);};o.insertBefore(d,o.firstChild);}
  function goSub(qm,sub){APPH=false;document.body.classList.remove('apph');H.s({QM:qm,PSUB:sub||'',PDOOR:qm==='pask'?'req':qm==='pstat'?'stat':'sv'});ORIG_P();homeBar();window.scrollTo(0,0);}
  function hwTxt(hw){if(!hw||!hw.length)return '';return hw.map(function(x){return '<b>'+E(x.book||'')+'</b> '+E(x.range||'')+(x.pct!=null&&x.pct!==''?' <span class="ah-pill" style="background:'+(+x.pct>=80?'#e3f4ea;color:#1e7e45':+x.pct>=50?'#fff4d6;color:#8a5a00':'#fde8e8;color:#c0392b')+'">'+E(x.pct)+'%</span>':'');}).join('<br>');}
@@ -85,6 +86,11 @@
    B('tt','🗓','시간표','우리 아이 수업 시간')+B('nt','📢','공지·일정','학원 소식')+
    B('sv','📝','설문·동의','아이 설문 · 동의서')+B('ref','💌','친구 소개','아는 집에 보내기')+'</div>';
   if(NEW){document.body.classList.add('pnew');
+   /* 12-28 형 「오늘 것 보이고, 조그만 좌우 버튼 — 왼쪽 = 전날, 오른쪽 = 다음 날(최근으로)」 */
+   var pad=function(n){return ('0'+n).slice(-2);},ymdOf=function(x){return x.getFullYear()+'-'+pad(x.getMonth()+1)+'-'+pad(x.getDate());};
+   if(POFF>0){var td2=new Date();td2.setDate(td2.getDate()-POFF);var yk=ymdOf(td2),ck=PCUR+'|'+yk;dstr=(td2.getMonth()+1)+'월 '+td2.getDate()+'일 ('+wd[td2.getDay()]+')';
+    if(DAYC[ck]!==undefined)d=DAYC[ck]||{};else{d={};var mon=new Date(td2);mon.setDate(mon.getDate()-((mon.getDay()+6)%7));var c3=PCUR;try{H.prpc('par_alim_week',{p_code:c3,p_week_start:ymdOf(mon)}).then(function(r){var dd=(r&&r.data&&r.data.days)||[];for(var k=0;k<7;k++){var x=new Date(mon);x.setDate(x.getDate()+k);DAYC[c3+'|'+ymdOf(x)]=null;}dd.forEach(function(z){DAYC[c3+'|'+z.d]=z;});if(APPH&&V().PCUR===c3)renderHome();},function(){DAYC[ck]=null;if(APPH)renderHome();});}catch(e){DAYC[ck]=null;}}}
+   var PAST=POFF>0,NAVB='<span class="pn-nav"><button data-dn="1" aria-label="전날">‹</button><button data-dn="-1" aria-label="다음 날"'+(POFF>0?'':' disabled')+'>›</button></span>';
    var lv=d.leave,ar=d.arr,G=t&&t.grade,EX=(t&&t.exams)||[];
    /* 12-28 형 「제일 위를 더 크게 — 매일 알림장을 대신하는 거니까 일일 기록에 떴던 것들(등원·하원·숙제…)을 넣어야지 · 쌤 한마디는 매일 쌤이 못 쓰니 빼」 */
    var R=function(ic,k,v){return '<div class="pn-r"><span class="pn-rk">'+ic+' '+k+'</span><span class="pn-rv">'+v+'</span></div>';},NO='<i class="pn-no">기록 없음</i>';
@@ -94,17 +100,18 @@
    /* 12-28 형 「교재 채점·그날 테스트·공부 시간·다음 숙제 다 필요 없어 — 알림장 보낼 때 받는 내용만」 → 출결·진도·숙제만 */
    var BT=function(go,ic,tt,sm,bg,fg,bd){return '<button class="pn-bt" data-go="'+go+'" style="background:'+bg+';color:'+fg+'"><span class="ic">'+ic+'</span><span><b>'+tt+'</b><small>'+sm+'</small></span>'+(bd?'<span class="pn-bd">'+bd+'</span>':'')+'</button>';};
    var ST=function(go,ic,tt,bg,soon){return '<button class="pn-st'+(soon?' soon':'')+'" data-go="'+go+'"><span class="ic" style="background:'+bg+'">'+ic+'</span><span>'+tt+'</span></button>';};
-   h=kids+'<div class="pn-today"><div class="pn-th"><b>오늘 '+E((t&&t.name)||(PCTX&&PCTX.name)||'')+'</b><span>'+E((PCTX&&PCTX.class_name)||'')+'</span><i>'+dstr+'</i></div>'+
-    (!t?'<div style="color:#8a90a0;font-size:14px">오늘 기록 불러오는 중…</div>':
-    '<div class="pn-two"><div style="background:'+(ar?'#bfe8d0;color:#1d5a3a':'#eef0f5;color:#8a90a0')+'">등원<small>'+(ar?E(ar)+(+d.late>0?' · 지각 '+E(d.late)+'분':''):'아직')+'</small></div><div style="background:'+(lv?'#bfe8d0;color:#1d5a3a':'#fde2c2;color:#7a4a12')+'">하원<small>'+(lv?E(lv):'아직')+'</small></div></div>'+
+   h=kids+'<div class="pn-today"><div class="pn-th"><b>'+E((t&&t.name)||(PCTX&&PCTX.name)||'')+'</b><span>'+E((PCTX&&PCTX.class_name)||'')+'</span><i>'+(PAST?'':'오늘 · ')+dstr+'</i>'+NAVB+'</div>'+
+    (!t&&!PAST?'<div style="color:#8a90a0;font-size:14px">오늘 기록 불러오는 중…</div>':
+    '<div class="pn-two"><div style="background:'+(ar?'#bfe8d0;color:#1d5a3a':'#eef0f5;color:#8a90a0')+'">등원<small>'+(ar?E(ar)+(+d.late>0?' · 지각 '+E(d.late)+'분':''):(PAST?'—':'아직'))+'</small></div><div style="background:'+(lv?'#bfe8d0;color:#1d5a3a':'#fde2c2;color:#7a4a12')+'">하원<small>'+(lv?E(lv):(PAST?'—':'아직'))+'</small></div></div>'+
     '<div class="pn-rows">'+rws+'</div>')+'</div>'+
-    '<div class="pn-big">'+BT('alim','📒','알림장','매일 · 주간 · 월간','#d6e9fb','#1f4f86')+BT('chat','💬','톡방','쌤이랑 대화','#d4f0df','#24603f',(t&&+t.chat_new)?t.chat_new:'')+
+    '<div class="pn-big">'+BT('alim','📒','알림장','주간 · 월간','#d6e9fb','#1f4f86')+BT('chat','💬','톡방','쌤이랑 대화','#d4f0df','#24603f',(t&&+t.chat_new)?t.chat_new:'')+
     BT('stat','📈','학습 리포트','진도 · 숙제 · 시험','#e6defb','#4c3290')+BT('pay','💳','원비',payS,'#fdefc3','#7a5410',(pay&&!pay.paid)?'!':'')+'</div>'+
     '<div class="pn-sm">'+ST('tt','🗓','시간표','#fde3e3')+ST('nt','📢','공지·일정','#fdeccc')+ST('ask','✉️','상담 요청','#dbeafb')+ST('absent','📅','빠지는 날','#e2f4ea',1)+
     ST('sv','📝','설문·동의','#ece4fb')+ST('ref','💌','친구 소개','#fde3ee')+ST('push','🔔','알림 설정','#fdf3c8')+ST('help','❓','사용법','#e6ecf5')+'</div>';
   }else document.body.classList.remove('pnew');
   o.innerHTML=h;
-  o.querySelectorAll('[data-kid]').forEach(function(b){b.onclick=function(){var c=b.getAttribute('data-kid');try{H.LS('bzp_cur',c);}catch(e){}H.s({PCUR:c,PMO:null,PSUB:''});delete TD[c];APPH=true;H.pLoad();};});
+  o.querySelectorAll('[data-dn]').forEach(function(b){b.onclick=function(){POFF=Math.max(0,POFF+(+b.getAttribute('data-dn')));renderHome();};});
+  o.querySelectorAll('[data-kid]').forEach(function(b){b.onclick=function(){var c=b.getAttribute('data-kid');try{H.LS('bzp_cur',c);}catch(e){}H.s({PCUR:c,PMO:null,PSUB:''});delete TD[c];POFF=0;APPH=true;H.pLoad();};});
   o.querySelectorAll('[data-go]').forEach(function(b){b.onclick=function(){var g=b.getAttribute('data-go');
    if(g==='chat')return click('chFab');if(g==='alim')return click('alFab');
    if(g==='absent'){try{H.toast?H.toast('📅 빠지는 날 신청은 곧 열려요'):alert('📅 빠지는 날 신청은 곧 열려요');}catch(e){}return;}

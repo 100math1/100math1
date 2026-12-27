@@ -13,7 +13,8 @@
     var ON='background:#1e3a5f;color:#fff;border-radius:16px;padding:6px 12px;font-size:14px;font-weight:700;cursor:pointer',
         OFF='background:#e3e6ee;color:#4b5263;border-radius:16px;padding:6px 12px;font-size:14px;cursor:pointer';
     var mode='d',off=0;lst.style.paddingBottom='calc(20px + env(safe-area-inset-bottom))';
-    function paint(){cD.style.cssText=mode==='d'?ON:OFF;cW.style.cssText=mode==='w'?ON:OFF;cM.style.cssText=mode==='m'?ON:OFF;}
+    var HIDED=false;try{HIDED=localStorage.getItem('bz_pnew')==='1';}catch(e){}/* 12-28 형 「알림장엔 매일 알림장 빼고 주간·월간만 — 매일 건 첫 화면 오늘 칸이 대신」 (새 학부모 화면 켠 폰만) */
+    function paint(){cD.style.cssText=mode==='d'?ON:OFF;cW.style.cssText=mode==='w'?ON:OFF;cM.style.cssText=mode==='m'?ON:OFF;if(HIDED)cD.style.display='none';}
     function g(k){try{return localStorage.getItem(k)}catch(e){return null}}
     function esc(t){return String(t==null?'':t).replace(/[&<>]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})}
     var WD='일월화수목금토';
@@ -59,6 +60,7 @@
     cW.onclick=function(){mode='w';off=0;paint();load();};
     cM.onclick=function(){mode='m';off=0;paint();load();};
     cD.onclick=function(){mode='d';paint();var f=document.getElementById('alFab');if(f&&f.onclick)f.onclick();};
+    if(HIDED){paint();try{new MutationObserver(function(){if(box.style.display!=='none'&&mode==='d'){mode='w';off=0;paint();load();}}).observe(box,{attributes:true,attributeFilter:['style']});}catch(e){}}
     var fab=document.getElementById('alFab');if(fab){var o=fab.onclick;fab.onclick=function(){mode='d';paint();if(o)o.apply(this,arguments);};}
     paint();
   }
