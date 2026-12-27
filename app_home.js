@@ -59,7 +59,7 @@
 
  /* ================= 학부모 ================= */
  var APPH=true,TD={},POFF=0,DAYC={};
- function homeBar(){var o=document.getElementById('out');if(!o||o.querySelector('.ah-homebar'))return;var d=document.createElement('div');d.className='ah-homebar';d.innerHTML='<button>🏠 처음으로</button>';d.firstChild.onclick=function(){APPH=true;H.s({PSUB:''});H.pMain();window.scrollTo(0,0);};o.insertBefore(d,o.firstChild);}
+ function homeBar(){var o=document.getElementById('out');if(!o||o.querySelector('.ah-homebar'))return;/* 12-28 형 「홈 바로 아래 처음으로 — 버튼 겹침」 → 새 화면은 안쪽 화면의 🏠 홈이 새 첫 화면으로 가니까 이 줄 안 띄움 */if(NEW)return;var d=document.createElement('div');d.className='ah-homebar';d.innerHTML='<button>🏠 처음으로</button>';d.firstChild.onclick=function(){APPH=true;H.s({PSUB:''});H.pMain();window.scrollTo(0,0);};o.insertBefore(d,o.firstChild);}
  function goSub(qm,sub){APPH=false;document.body.classList.remove('apph');H.s({QM:qm,PSUB:sub||'',PDOOR:qm==='pask'?'req':qm==='pstat'?'stat':'sv'});ORIG_P();homeBar();window.scrollTo(0,0);}
  function hwTxt(hw){if(!hw||!hw.length)return '';return hw.map(function(x){return '<b>'+E(x.book||'')+'</b> '+E(x.range||'')+(x.pct!=null&&x.pct!==''?' <span class="ah-pill" style="background:'+(+x.pct>=80?'#e3f4ea;color:#1e7e45':+x.pct>=50?'#fff4d6;color:#8a5a00':'#fde8e8;color:#c0392b')+'">'+E(x.pct)+'%</span>':'');}).join('<br>');}
  function renderHome(){
