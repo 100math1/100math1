@@ -288,7 +288,7 @@ html.fx #out{bottom:58px!important;padding-bottom:12px!important}/* v1.11 원장
    - 한 번 찍으면 폰에 기억 → 다음부턴 주소만 열면 바로
    - 저장 = student_reports (오늘 날짜) → 데일리알림 일일 기록에 자동 채움 → 쌤 확인 후 발송 */
 (function(){
-  var SB=null;try{SB=supabase.createClient('https://abjhmwvnnrnhlobxabat.supabase.co','sb_publishable_w0dHCw-JObpIn6U_Sjbjlg_OQcMdUAr',{auth:{persistSession:false}});}catch(e){}
+  var SB=null;try{SB=supabase.createClient('https://abjhmwvnnrnhlobxabat.supabase.co','sb_publishable_w0dHCw-JObpIn6U_Sjbjlg_OQcMdUAr',{auth:{persistSession:false}});}catch(e){}try{window.SB=SB;}catch(e){}/* 12-28 비서 형 「알림 켜기 누르면 『먼저 코드로 들어와 주세요』」 → 알림·대화 스크립트가 window.SB 를 찾는데 안쪽 변수라 못 찾던 것 */
   var DEMO=false;try{var _dq=new URLSearchParams(location.search).get('demo');if(_dq==='1')sessionStorage.setItem('bzs_demo','1');if(_dq==='0')sessionStorage.removeItem('bzs_demo');DEMO=sessionStorage.getItem('bzs_demo')==='1';}catch(e){}
   var DMW=null;function dmInit(){var T=function(d){return d;};DMW={open:[
       {id:'d1',book:'개념+유형 라이트 3-2',page:'P.24',no:3,tries:0,q:false,days:1,ans:'√3/2'},{id:'d2',book:'개념+유형 라이트 3-2',page:'P.27',no:11,tries:1,q:false,days:3,ans:'30°'},{id:'d3',book:'RPM 3-2',page:'P.18',no:7,tries:2,q:false,days:6,ans:'4√2 cm'},
