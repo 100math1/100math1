@@ -31,6 +31,11 @@
       var nav='<div style="display:flex;align-items:center;justify-content:space-between;margin:6px 2px"><button data-mv="-1" style="border:0;background:#e3e6ee;border-radius:10px;padding:8px 12px;font-size:15px">◀</button><b style="color:#1e3a5f;font-size:15.5px">'+
         (mode==='w'?md(d.from)+' ~ '+md(d.to):(new Date(d.from+'T00:00:00').getFullYear())+'년 '+(new Date(d.from+'T00:00:00').getMonth()+1)+'월')+'</b><button data-mv="1" style="border:0;background:#e3e6ee;border-radius:10px;padding:8px 12px;font-size:15px"'+(off>=0?' disabled':'')+'>▶</button></div>';
       h+=nav;
+      /* 12-28 비서 형 「쌤이 데일리에서 쓴 주간·월간 알림장이 금 20:00 · 월말 마지막 평일 20:00에 앱에 뜸」 → 그 기간 글을 맨 위에 */
+      h+='<div id="apPost"></div>';
+      (function(kind,from,to){var p=g('bzp_cur');if(!p||!window.SB)return;SB.rpc('par_alim_posts',{p_code:p,p_kind:kind}).then(function(r){var el=document.getElementById('apPost');if(!el)return;var L=(r&&r.data)||[],x=L.filter(function(z){return z.s>=from&&z.s<=to;})[0];
+        if(x){el.innerHTML='<div style="background:#fff;border-radius:16px;padding:14px 15px;margin:8px 0;box-shadow:0 2px 8px rgba(30,58,95,.08);border-left:0"><div style="font-size:13px;color:#6b7280;margin-bottom:6px">📨 '+(kind==='week'?'주간':'월간')+' 알림장'+(x.who?' · '+esc(x.who)+' 쌤':'')+'</div><div style="white-space:pre-wrap;font-size:15.5px;line-height:1.7;color:#1c2033">'+esc(x.m)+'</div></div>';}
+        else if(off===0)el.innerHTML='<div style="background:#fdf6e3;border-radius:14px;padding:12px 14px;margin:8px 0;font-size:14px;color:#7a5a12">'+(kind==='week'?'이번 주 알림장은 금요일 20:00에 올라와요':'이번 달 알림장은 그 달 마지막 평일 20:00에 올라와요')+'</div>';},function(){});})(mode==='w'?'week':'month',d.from,d.to);
       h+=card('<div style="display:flex;flex-wrap:wrap">'+stat('출석',s['출석'],'일')+stat('지각',s['지각'],'번')+stat('결석',s['결석'],'번')+stat('숙제 평균',s['숙제평균'],'%')+stat('공부 시간',s['공부분']==null?null:Math.round(s['공부분']/6)/10,'시간')+'</div><div style="font-size:12px;color:#8a90a0;margin-top:4px">출결 시각은 학원에 들어와서 버튼을 누르는 시간을 기준으로 하기 때문에 실제 시간과 차이가 있을 수 있습니다.</div>');
       var days=d.days||[];
       if(!days.length){h+=card('<div style="color:#8a90a0;text-align:center;padding:10px">이 기간 기록이 없어요</div>');}
