@@ -2870,7 +2870,7 @@ function scAWrap(after){var o=document.getElementById('out');if(!o||!after||afte
  var SA=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true;
  if(!('serviceWorker' in navigator))return;
  navigator.serviceWorker.register('sw.js').catch(function(){});
- if(!SA||!('PushManager' in window)||!('Notification' in window))return;
+ if(!SA||!('PushManager' in window)||!('Notification' in window)){/* 12-28 비서 형 「학부모 앱 알림 켜기 작동 안 해」 → 바탕화면 앱이 아니면(브라우저로 연 것) 켜기 눌러도 아무 일 없던 것 → 이유를 알려 줌 */var po0=document.getElementById('pushOn'),pt0=document.getElementById('pushTxt'),px0=document.getElementById('pushX'),pb0=document.getElementById('pushBar');if(po0)po0.onclick=function(){if(pt0)pt0.textContent=SA?'이 폰은 알림을 지원하지 않아요 (아이폰은 iOS 16.4 이상)':'바탕화면에 깐 백수학 앱으로 열어야 알림을 켤 수 있어요 — 공유 → 홈 화면에 추가';};if(px0)px0.onclick=function(){if(pb0)pb0.style.display='none';};return;}
  var g=function(k){try{return localStorage.getItem(k)}catch(e){return null}};
  var role=function(){var u=new URLSearchParams(location.search),up=u.get('p'),uk=u.get('k');if(up)return ['parent',up];var p=g('bzp_cur');if(p)return ['parent',p];if(uk)return ['student',uk];return g('bzs_code')?['student',g('bzs_code')]:null};/* 12-23: 주소의 p·k 도 봄(아이폰 홈 화면 앱은 저장소가 사파리와 따로라 처음엔 비어 있을 수 있음) */
  var b64=function(s){s=s.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';var r=atob(s),a=new Uint8Array(r.length);for(var i=0;i<r.length;i++)a[i]=r.charCodeAt(i);return a};
@@ -2968,7 +2968,7 @@ body.bzTalk #chFab,body.bzTalk #alFab,body.bzKb #chFab,body.bzKb #alFab{display:
 }catch(e){}})();
 </script>
 <script src="app_alim2.js?v=2"></script>
-<!-- 12-23 본부: 앱 새 첫 화면 견본(BZAPP 일 때만) --><script src="app_home.js?v=8"></script>
+<!-- 12-23 본부: 앱 새 첫 화면 견본(BZAPP 일 때만) --><script src="app_home.js?v=9"></script>
 <!-- 12-23 본부: 학생 앱(아래 탭 오늘·대화·기록 · 아이콘 등원 → 목표 → 숙제% → 채점 → 오답 → 하원 · BZAPP 일 때만 · 저장은 웹과 같은 stu_submit · 학원 이름·색 = app_config.js) --><script src="app_config.js?v=1"></script><script src="app_ui.js?v=6"></script><script src="app_stu.js?v=49"></script>
 </body>
 </html>

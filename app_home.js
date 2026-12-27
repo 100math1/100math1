@@ -122,7 +122,7 @@
   if(!t&&PCUR){var c=PCUR,pr;try{pr=H.prpc('par_today',{p_code:c});}catch(e){pr=Promise.reject(e);}pr.then(function(r){TD[c]=(r&&r.data)||{name:'',day:{}};if(APPH&&V().PCUR===c)renderHome();},function(){TD[c]={name:'',day:{}};if(APPH)renderHome();});}
  }
  var ORIG_P=null;
- function hookP(){H.hook('pMain',function(o){ORIG_P=o;return function(){if(APPH){renderHome();return;}document.body.classList.remove('apph');ORIG_P.apply(this,arguments);homeBar();};});}
+ function hookP(){H.hook('pMain',function(o){ORIG_P=o;return function(){/* 12-28 비서 형 「안에 들어갔다 나오면 옛날 6칸으로 가」 → 새 화면 켠 폰은, 안쪽 화면에서 처음 메뉴(PSUB 없음)로 돌아오면 새 첫 화면으로 */if(NEW&&!APPH){var v0=V();if(!v0.PSUB&&!(v0.QM==='pask'||v0.QM==='pstat'||v0.QM==='pnote'))APPH=true;}if(APPH){renderHome();return;}document.body.classList.remove('apph');ORIG_P.apply(this,arguments);homeBar();};});}
 
  /* ================= 학생 ================= */
  var ORIG_L=null;
