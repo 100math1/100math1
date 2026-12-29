@@ -102,7 +102,7 @@
    var ST=function(go,ic,tt,bg,soon){return '<button class="pn-st'+(soon?' soon':'')+'" data-go="'+go+'"><span class="ic" style="background:'+bg+'">'+ic+'</span><span>'+tt+'</span></button>';};
    h=kids+'<div class="pn-today"><div class="pn-th"><b>'+E((t&&t.name)||(PCTX&&PCTX.name)||'')+'</b><span>'+E((PCTX&&PCTX.class_name)||'')+'</span><i>'+(PAST?'':'오늘 · ')+dstr+'</i>'+NAVB+'</div>'+
     (!t&&!PAST?'<div style="color:#8a90a0;font-size:14px">오늘 기록 불러오는 중…</div>':
-    '<div class="pn-two"><div style="background:'+(ar?'#bfe8d0;color:#1d5a3a':'#eef0f5;color:#8a90a0')+'">등원<small>'+(ar?E(ar)+(+d.late>0?' · 지각 '+E(d.late)+'분':''):(PAST?'—':'아직'))+'</small></div><div style="background:'+(lv?'#bfe8d0;color:#1d5a3a':'#fde2c2;color:#7a4a12')+'">하원<small>'+(lv?E(lv):(PAST?'—':'아직'))+'</small></div></div>'+
+    '<div class="pn-two"><div style="background:'+(ar?'#bfe8d0;color:#1d5a3a':'#eef0f5;color:#8a90a0')+'">등원<small>'+(ar?E(ar)+(+d.late>0?' · 지각 '+E(d.late)+'분':''):(PAST?'—':'아직'))+'</small></div><div style="background:'+(lv?'#bfe8d0;color:#1d5a3a':'#fde2c2;color:#7a4a12')+'">하원<small>'+(lv?E(lv):(PAST?'—':'아직'))+'</small></div></div>'+'<div style="font-size:11.5px;color:#8a90a0;margin:-2px 2px 4px">※ 버튼 누른 시각 기준 — 실제와 조금 다를 수 있어요</div>'+/* 12-29 형 「등원·하원 근처 어디든 실제 시간과 차이 있을 수 있다는 안내」 */
     '<div class="pn-rows">'+rws+'</div>')+'</div>'+
     '<div class="pn-big">'+BT('alim','📒','알림장','주간 · 월간','#d6e9fb','#1f4f86')+BT('chat','💬','톡방','쌤이랑 대화','#d4f0df','#24603f',(t&&+t.chat_new)?t.chat_new:'')+
     BT('stat','📈','학습 리포트','진도 · 숙제 · 시험','#e6defb','#4c3290')+BT('pay','💳','원비',payS,'#fdefc3','#7a5410',(pay&&!pay.paid)?'!':'')+'</div>'+
